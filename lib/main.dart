@@ -2,48 +2,45 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 void main() {
-  runApp(ProportionsCalculator());
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitDown,
+    DeviceOrientation.portraitUp,
+  ]).then((_) {
+    runApp(const ProportionsCalculator());
+  });
 }
 
 void removeFocus(BuildContext context) {
   FocusScopeNode currentFocus = FocusScope.of(context);
-  if (!currentFocus.hasPrimaryFocus && currentFocus.focusedChild != null) {
-    currentFocus.focusedChild.unfocus();
+  if (!currentFocus.hasPrimaryFocus) {
+    currentFocus.focusedChild?.unfocus();
   }
 }
 
 class ProportionsCalculator extends StatelessWidget {
+  const ProportionsCalculator({super.key});
+
   @override
   Widget build(BuildContext context) {
-    
-    SystemChrome.setPreferredOrientations([
-      DeviceOrientation.portraitDown,
-      DeviceOrientation.portraitUp,
-    ]);
-
-    return GestureDetector(
-      onTap: () {
-        removeFocus(context);
-      },
-      child: MaterialApp(
-        title: 'Proportions Calculator',
-        debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          primaryColor: Colors.redAccent,
-          visualDensity: VisualDensity.adaptivePlatformDensity,
-        ),
-        home: HomePage(title: 'Proportions Calculator'),
+    return MaterialApp(
+      title: 'Proportions Calculator',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        primaryColor: Colors.redAccent,
+        visualDensity: VisualDensity.adaptivePlatformDensity,
       ),
+      home: const HomePage(title: 'Proportions Calculator'),
     );
   }
 }
 
 class HomePage extends StatefulWidget {
-  HomePage({Key key, this.title}) : super(key: key);
+  const HomePage({super.key, required this.title});
   final String title;
 
   @override
-  _HomePageState createState() => _HomePageState();
+  State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
@@ -132,7 +129,9 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return GestureDetector(
+      onTap: () => removeFocus(context),
+      child: Scaffold(
       resizeToAvoidBottomInset: false,
       backgroundColor: Color.fromRGBO(0xf2, 0xf4, 0xc6, 1),
       appBar: AppBar(
@@ -158,6 +157,7 @@ class _HomePageState extends State<HomePage> {
                   margin: EdgeInsets.symmetric(horizontal: _margin),
                   child: TextField(
                     controller: _aText,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
                         labelText: 'A',
                         border: OutlineInputBorder(
@@ -165,7 +165,7 @@ class _HomePageState extends State<HomePage> {
                         )),
                     onChanged: this.handleAChange,
                     inputFormatters: <TextInputFormatter>[
-                      WhitelistingTextInputFormatter(_pattern),
+                      FilteringTextInputFormatter.allow(_pattern),
                     ],
                   ),
                 ),
@@ -174,6 +174,7 @@ class _HomePageState extends State<HomePage> {
                   margin: EdgeInsets.symmetric(horizontal: _margin),
                   child: TextField(
                     controller: _bText,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
                         labelText: 'B',
                         border: OutlineInputBorder(
@@ -181,7 +182,7 @@ class _HomePageState extends State<HomePage> {
                         )),
                     onChanged: this.handleBChange,
                     inputFormatters: <TextInputFormatter>[
-                      WhitelistingTextInputFormatter(_pattern),
+                      FilteringTextInputFormatter.allow(_pattern),
                     ],
                   ),
                 ),
@@ -198,6 +199,7 @@ class _HomePageState extends State<HomePage> {
                   margin: EdgeInsets.symmetric(horizontal: _margin),
                   child: TextField(
                     controller: _cText,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
                         labelText: 'C',
                         border: OutlineInputBorder(
@@ -205,7 +207,7 @@ class _HomePageState extends State<HomePage> {
                         )),
                     onChanged: this.handleCChange,
                     inputFormatters: <TextInputFormatter>[
-                      WhitelistingTextInputFormatter(_pattern),
+                      FilteringTextInputFormatter.allow(_pattern),
                     ],
                   ),
                 ),
@@ -214,6 +216,7 @@ class _HomePageState extends State<HomePage> {
                   margin: EdgeInsets.symmetric(horizontal: _margin),
                   child: TextField(
                     controller: _dText,
+                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
                     decoration: InputDecoration(
                         labelText: 'D',
                         border: OutlineInputBorder(
@@ -221,7 +224,7 @@ class _HomePageState extends State<HomePage> {
                         )),
                     onChanged: this.handleDChange,
                     inputFormatters: <TextInputFormatter>[
-                      WhitelistingTextInputFormatter(_pattern),
+                      FilteringTextInputFormatter.allow(_pattern),
                     ],
                   ),
                 ),
@@ -235,7 +238,12 @@ class _HomePageState extends State<HomePage> {
                 Container(
                   width: 150.0,
                   margin: EdgeInsets.symmetric(horizontal: _margin),
-                  child: RaisedButton(
+                  child: ElevatedButton(
+                    onPressed: _calculate,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.redAccent,
+                      padding: EdgeInsets.symmetric(vertical: 15.0),
+                    ),
                     child: Text(
                       'Calculate',
                       style: TextStyle(
@@ -243,17 +251,17 @@ class _HomePageState extends State<HomePage> {
                         color: Colors.white,
                       ),
                     ),
-                    onPressed: _calculate,
-                    padding: EdgeInsets.symmetric(
-                      vertical: 15.0,
-                    ),
-                    color: Colors.redAccent,
                   ),
                 ),
                 Container(
                   width: 150.0,
                   margin: EdgeInsets.symmetric(horizontal: _margin),
-                  child: RaisedButton(
+                  child: ElevatedButton(
+                    onPressed: _reset,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.teal,
+                      padding: EdgeInsets.symmetric(vertical: 15.0),
+                    ),
                     child: Text(
                       'Reset',
                       style: TextStyle(
@@ -261,11 +269,6 @@ class _HomePageState extends State<HomePage> {
                         color: Colors.white,
                       ),
                     ),
-                    onPressed: _reset,
-                    padding: EdgeInsets.symmetric(
-                      vertical: 15.0,
-                    ),
-                    color: Colors.teal,
                   ),
                 ),
               ],
@@ -304,6 +307,7 @@ class _HomePageState extends State<HomePage> {
                 )),
           ),
         ]),
+      ),
       ),
     );
   }

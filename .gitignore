@@ -43,3 +43,9 @@ app.*.map.json
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 
 .vscode/
+
+key.properties
+**/*.jks
+**/*.keystore
+**/*.pem
+key copy.properties
