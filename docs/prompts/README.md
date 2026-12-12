@@ -57,8 +57,8 @@ Product decisions (name, audience, versioning, scope) are in [decisions.md](deci
 | #  | Prompt | Status |
 |----|--------|--------|
 | 01 | [Foundations & security](01-foundations.md): repo hygiene, toolchain, architecture, domain logic + tests, logic bug fixes | Done ([review](reviews/01-foundations.review.md)) |
-| 01a | [Number formatting for non-Latin-digit locales](01a-number-locale.md) | **Ready** |
-| 02 | [Design system, settings & number input](02-design-system.md): tokens, light/dark, fonts, l10n setup, settings (theme / currency / number format / decimals), number input field, component gallery | Ready after 01a |
+| 01a | [Number formatting for non-Latin-digit locales](01a-number-locale.md) | Done ([review](reviews/01a-number-locale.review.md)) |
+| 02 | [Design system, settings & number input](02-design-system.md): tokens, light/dark, fonts, l10n setup, settings (theme / currency / number format / decimals), number input field, component gallery | **Ready** |
 | 03 | App shell: tool registry, home with search & favourites, navigation, responsive phone/tablet layout, host existing screens | Planned |
 | 04 | Screen redesign: Percent change (Stock) & Split | Planned |
 | 05 | Screen redesign: Rule of Three & Loan EMI (charts, lazy yearly/monthly schedule) | Planned |
