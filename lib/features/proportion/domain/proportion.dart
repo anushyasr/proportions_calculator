@@ -76,3 +76,26 @@ ProportionOutcome solve(double? a, double? b, double? c, double? d) {
     value: value,
   );
 }
+
+/// The term the solution divides by: solving for D divides by A, A by D,
+/// B by C and C by B.
+ProportionTerm divisorOf(ProportionTerm missing) => switch (missing) {
+  ProportionTerm.a => ProportionTerm.d,
+  ProportionTerm.b => ProportionTerm.c,
+  ProportionTerm.c => ProportionTerm.b,
+  ProportionTerm.d => ProportionTerm.a,
+};
+
+/// [a] : [b] in lowest terms, or `null` when either is not a whole number
+/// (or both are 0, which has no lowest terms).
+(int, int)? simplifyRatio(double a, double b) {
+  const limit = 9007199254740992.0; // 2^53
+  bool whole(double v) =>
+      v.isFinite && v == v.roundToDouble() && v.abs() < limit;
+  if (!whole(a) || !whole(b)) return null;
+  final x = a.toInt();
+  final y = b.toInt();
+  final g = x.abs().gcd(y.abs());
+  if (g == 0) return null;
+  return (x ~/ g, y ~/ g);
+}

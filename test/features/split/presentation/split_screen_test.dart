@@ -254,7 +254,7 @@ void main() {
         expect(t.takeException(), isNull);
         for (var i = 0; i < 6; i++) {
           await t.drag(
-            find.byType(SingleChildScrollView).first,
+            find.byType(CustomScrollView).first,
             const Offset(0, -700),
           );
           await t.pump();

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../features/emi/presentation/emi_screen.dart';
-import '../../features/proportion/presentation/proportion_screen.dart';
+import '../../features/emi/presentation/loan_screen.dart';
+import '../../features/proportion/presentation/rule_of_three_screen.dart';
 import '../../features/split/presentation/split_screen.dart';
 import '../../features/stock_change/presentation/price_change_screen.dart';
 import 'tool_category.dart';
@@ -36,7 +36,8 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolRuleOfThreeKeywords,
     category: ToolCategory.everyday,
     icon: Icons.functions,
-    builder: (_) => const ProportionScreen(),
+    builder: (_) => const RuleOfThreeScreen(),
+    maxBodyWidth: 1040,
   ),
   ToolDefinition(
     id: 'loan-emi',
@@ -44,8 +45,9 @@ final List<ToolDefinition> toolRegistry = [
     description: (l) => l.toolLoanEmiDescription,
     keywords: (l) => l.toolLoanEmiKeywords,
     category: ToolCategory.loans,
-    icon: Icons.request_quote_outlined,
-    builder: (_) => const EmiScreen(),
+    icon: Icons.account_balance_outlined,
+    builder: (_) => const LoanScreen(),
+    maxBodyWidth: 1040,
   ),
 ];
 

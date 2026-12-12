@@ -819,6 +819,403 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {amount}'**
   String splitShareAmount(String name, String amount);
+
+  /// No description provided for @ruleHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in any three values. The empty one is calculated.'**
+  String get ruleHelp;
+
+  /// No description provided for @ruleTermA.
+  ///
+  /// In en, this message translates to:
+  /// **'A'**
+  String get ruleTermA;
+
+  /// No description provided for @ruleTermB.
+  ///
+  /// In en, this message translates to:
+  /// **'B'**
+  String get ruleTermB;
+
+  /// No description provided for @ruleTermC.
+  ///
+  /// In en, this message translates to:
+  /// **'C'**
+  String get ruleTermC;
+
+  /// No description provided for @ruleTermD.
+  ///
+  /// In en, this message translates to:
+  /// **'D'**
+  String get ruleTermD;
+
+  /// No description provided for @ruleTermSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'{term} (solved)'**
+  String ruleTermSolved(String term);
+
+  /// No description provided for @ruleHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{term} ='**
+  String ruleHeroLabel(String term);
+
+  /// No description provided for @ruleHeroSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{term} equals {value}'**
+  String ruleHeroSemantics(String term, String value);
+
+  /// No description provided for @ruleProportion.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} : {b} = {c} : {d}'**
+  String ruleProportion(String a, String b, String c, String d);
+
+  /// No description provided for @ruleHowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'How it\'s solved'**
+  String get ruleHowTitle;
+
+  /// No description provided for @ruleSolvedLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{term} = {x} × {y} ÷ {z} = {xv} × {yv} ÷ {zv}'**
+  String ruleSolvedLine(
+    String term,
+    String x,
+    String y,
+    String z,
+    String xv,
+    String yv,
+    String zv,
+  );
+
+  /// No description provided for @ruleStatRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratio A : B'**
+  String get ruleStatRatio;
+
+  /// No description provided for @ruleStatScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale factor'**
+  String get ruleStatScale;
+
+  /// No description provided for @ruleRatioValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{a} : {b}'**
+  String ruleRatioValue(String a, String b);
+
+  /// No description provided for @ruleAllFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'All four values are filled. Clear one to solve for it.'**
+  String get ruleAllFilled;
+
+  /// No description provided for @ruleDivideByZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t solve: this would divide by zero. {term} is 0.'**
+  String ruleDivideByZero(String term);
+
+  /// No description provided for @ruleTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers are too large to calculate'**
+  String get ruleTooLarge;
+
+  /// No description provided for @ruleEmptyMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in {count, plural, =1{one more value} other{{count} more values}} to solve'**
+  String ruleEmptyMore(int count);
+
+  /// No description provided for @loanPrincipalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan amount'**
+  String get loanPrincipalLabel;
+
+  /// No description provided for @loanPrincipalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan amount must be greater than 0'**
+  String get loanPrincipalError;
+
+  /// No description provided for @loanRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest rate'**
+  String get loanRateLabel;
+
+  /// No description provided for @loanRateSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'% per year'**
+  String get loanRateSuffix;
+
+  /// No description provided for @loanRateError.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate can\'t be more than 100%'**
+  String get loanRateError;
+
+  /// No description provided for @loanTenureLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenure'**
+  String get loanTenureLabel;
+
+  /// No description provided for @loanUnitYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years'**
+  String get loanUnitYears;
+
+  /// No description provided for @loanUnitMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get loanUnitMonths;
+
+  /// No description provided for @loanTenureAsMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'= {count, plural, =1{1 month} other{{count} months}}'**
+  String loanTenureAsMonths(int count);
+
+  /// No description provided for @loanTenureAsYears.
+  ///
+  /// In en, this message translates to:
+  /// **'= {years} years'**
+  String loanTenureAsYears(String years);
+
+  /// No description provided for @loanTenureErrorMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenure must be at least 1 month'**
+  String get loanTenureErrorMin;
+
+  /// No description provided for @loanTenureErrorMaxYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenure can\'t be more than 50 years'**
+  String get loanTenureErrorMaxYears;
+
+  /// No description provided for @loanTenureErrorMaxMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Tenure can\'t be more than 600 months'**
+  String get loanTenureErrorMaxMonths;
+
+  /// No description provided for @loanMoreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get loanMoreOptions;
+
+  /// No description provided for @loanStartToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Show real dates in the schedule'**
+  String get loanStartToggle;
+
+  /// No description provided for @loanStartMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Start month'**
+  String get loanStartMonth;
+
+  /// No description provided for @loanStartYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Start year'**
+  String get loanStartYear;
+
+  /// No description provided for @loanStartHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'The month of the first instalment.'**
+  String get loanStartHelp;
+
+  /// No description provided for @loanEmptyPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a loan amount above 0 to begin'**
+  String get loanEmptyPrincipal;
+
+  /// No description provided for @loanEmptyRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an interest rate (0 to 100) to continue'**
+  String get loanEmptyRate;
+
+  /// No description provided for @loanEmptyTenure.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a tenure to see the instalment'**
+  String get loanEmptyTenure;
+
+  /// No description provided for @loanHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly instalment'**
+  String get loanHeroLabel;
+
+  /// No description provided for @loanHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'for {count, plural, =1{1 month} other{{count} months}}'**
+  String loanHeroSub(int count);
+
+  /// No description provided for @loanChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal {principal}, interest {interest}'**
+  String loanChartSemantics(String principal, String interest);
+
+  /// No description provided for @loanLegendPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal'**
+  String get loanLegendPrincipal;
+
+  /// No description provided for @loanLegendInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get loanLegendInterest;
+
+  /// No description provided for @loanStatInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Total interest'**
+  String get loanStatInterest;
+
+  /// No description provided for @loanStatPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'Total payable'**
+  String get loanStatPayable;
+
+  /// No description provided for @loanStatRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest vs loan'**
+  String get loanStatRatio;
+
+  /// No description provided for @loanStatRatioValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} of the loan amount'**
+  String loanStatRatioValue(String percent);
+
+  /// No description provided for @loanLastInstalment.
+  ///
+  /// In en, this message translates to:
+  /// **'Last instalment: {amount}'**
+  String loanLastInstalment(String amount);
+
+  /// No description provided for @scheduleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment schedule'**
+  String get scheduleTitle;
+
+  /// No description provided for @scheduleYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get scheduleYearly;
+
+  /// No description provided for @scheduleMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get scheduleMonthly;
+
+  /// No description provided for @scheduleColYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get scheduleColYear;
+
+  /// No description provided for @scheduleColMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get scheduleColMonth;
+
+  /// No description provided for @scheduleColPrincipal.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal'**
+  String get scheduleColPrincipal;
+
+  /// No description provided for @scheduleColInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get scheduleColInterest;
+
+  /// No description provided for @scheduleColBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get scheduleColBalance;
+
+  /// No description provided for @scheduleMonthCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String scheduleMonthCount(int count);
+
+  /// No description provided for @schedulePrincipalValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal {amount}'**
+  String schedulePrincipalValue(String amount);
+
+  /// No description provided for @scheduleInterestValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Interest {amount}'**
+  String scheduleInterestValue(String amount);
+
+  /// No description provided for @scheduleBalanceValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance {amount}'**
+  String scheduleBalanceValue(String amount);
+
+  /// No description provided for @scheduleRowSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: principal {principal}, interest {interest}, balance {balance}'**
+  String scheduleRowSemantics(
+    String label,
+    String principal,
+    String interest,
+    String balance,
+  );
+
+  /// No description provided for @scheduleShowMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Show months'**
+  String get scheduleShowMonths;
+
+  /// No description provided for @scheduleHideMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide months'**
+  String get scheduleHideMonths;
 }
 
 class _AppLocalizationsDelegate

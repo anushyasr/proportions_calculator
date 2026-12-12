@@ -30,6 +30,7 @@ class AppNumberField extends StatefulWidget {
     this.focusNode,
     this.enabled = true,
     this.autofocus = false,
+    this.highlighted = false,
   });
 
   final String label;
@@ -73,6 +74,10 @@ class AppNumberField extends StatefulWidget {
   final FocusNode? focusNode;
   final bool enabled;
   final bool autofocus;
+
+  /// Shows the field as a computed answer: tinted fill, and the [hintText]
+  /// stays visible under a raised label while the field is empty.
+  final bool highlighted;
 
   @override
   State<AppNumberField> createState() => _AppNumberFieldState();
@@ -233,6 +238,16 @@ class _AppNumberFieldState extends State<AppNumberField> {
       decoration: InputDecoration(
         labelText: widget.label,
         hintText: widget.hintText,
+        hintStyle: widget.highlighted
+            ? Theme.of(context).textTheme.bodyLarge?.copyWith(
+                color: scheme.onPrimaryContainer,
+                fontWeight: FontWeight.w600,
+              )
+            : null,
+        floatingLabelBehavior: widget.highlighted
+            ? FloatingLabelBehavior.always
+            : null,
+        fillColor: widget.highlighted ? scheme.primaryContainer : null,
         helperText: widget.helperText,
         errorText: _error(l10n),
         errorMaxLines: 2,

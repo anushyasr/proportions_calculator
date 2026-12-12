@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:proportions_calculator/core/widgets/calculator_layout.dart';
-import 'package:proportions_calculator/features/emi/presentation/emi_screen.dart';
+import 'package:proportions_calculator/features/emi/presentation/loan_screen.dart';
 import 'package:proportions_calculator/features/shell/list_detail.dart';
 import 'package:proportions_calculator/features/stock_change/presentation/price_change_screen.dart';
 
@@ -19,14 +19,14 @@ void main() {
   group('router', () {
     testWidgets('/tool/loan-emi opens the EMI tool', (t) async {
       await pumpShell(t, location: '/tool/loan-emi');
-      expect(find.byType(EmiScreen), findsOneWidget);
+      expect(find.byType(LoanScreen), findsOneWidget);
       expect(inAppBar('Loan instalment (EMI)'), findsOneWidget);
     });
 
     testWidgets('an unknown tool id redirects home', (t) async {
       await pumpShell(t, location: '/tool/nope');
       expect(find.text('Calculators'), findsWidgets);
-      expect(find.byType(EmiScreen), findsNothing);
+      expect(find.byType(LoanScreen), findsNothing);
       expect(find.byType(PriceChangeScreen), findsNothing);
     });
 
@@ -39,7 +39,7 @@ void main() {
       await pumpShell(t, location: '/tool/loan-emi');
       await t.binding.handlePopRoute();
       await t.pumpAndSettle();
-      expect(find.byType(EmiScreen), findsNothing);
+      expect(find.byType(LoanScreen), findsNothing);
       expect(find.text('Search calculators'), findsOneWidget);
     });
 
@@ -109,7 +109,7 @@ void main() {
         size: tabletLandscape,
         favourites: ['loan-emi', 'split'],
       );
-      expect(find.byType(EmiScreen), findsOneWidget);
+      expect(find.byType(LoanScreen), findsOneWidget);
     });
 
     testWidgets('expanded: tapping a tool shows it in the right pane', (
@@ -118,7 +118,7 @@ void main() {
       await pumpShell(t, size: tabletLandscape);
       await t.tap(find.text('Loan instalment (EMI)'));
       await t.pumpAndSettle();
-      expect(find.byType(EmiScreen), findsOneWidget);
+      expect(find.byType(LoanScreen), findsOneWidget);
       expect(find.byType(PriceChangeScreen), findsNothing);
       expect(inAppBar('Loan instalment (EMI)'), findsOneWidget);
       // Still one list-detail, not a second page on top.

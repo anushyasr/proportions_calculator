@@ -142,17 +142,29 @@ class _PriceChangeScreenState extends State<PriceChangeScreen> {
             ),
             const SizedBox(height: Gap.m),
             Wrap(
-              spacing: Gap.s,
+              spacing: Gap.xs,
               runSpacing: Gap.s,
               children: [
                 for (final p in _chips)
                   ActionChip(
-                    avatar: Icon(
-                      p > 0 ? Icons.arrow_upward : Icons.arrow_downward,
-                      size: 16,
-                      color: p > 0 ? colors.gain : colors.loss,
+                    // Tight on purpose: all five fit one line at 412 dp. The
+                    // arrow is part of the label, so no avatar spacing.
+                    visualDensity: VisualDensity.compact,
+                    padding: EdgeInsets.zero,
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                    labelStyle: Theme.of(context).textTheme.labelMedium,
+                    label: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          p > 0 ? Icons.arrow_upward : Icons.arrow_downward,
+                          size: 12,
+                          color: p > 0 ? colors.gain : colors.loss,
+                        ),
+                        const SizedBox(width: 2),
+                        Text(f.signedPercent(p, decimals: 0)),
+                      ],
                     ),
-                    label: Text(f.signedPercent(p, decimals: 0)),
                     onPressed: () => _form.applyPercent(p),
                   ),
               ],

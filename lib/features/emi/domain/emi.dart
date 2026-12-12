@@ -39,10 +39,18 @@ final class EmiYearSummary {
     required this.principalPaid,
     required this.interestPaid,
     required this.closingBalance,
+    required this.firstMonth,
+    required this.monthCount,
   });
 
-  /// 1-based loan year.
+  /// 1-based loan year, or the calendar year for [scheduleByCalendarYear].
   final int year;
+
+  /// 1-based schedule month of the first instalment in this group.
+  final int firstMonth;
+
+  /// Instalments in this group (12, or fewer for a partial year).
+  final int monthCount;
   final double principalPaid;
   final double interestPaid;
   final double closingBalance;
@@ -131,18 +139,42 @@ EmiOutcome calculate(double principal, double annualRatePercent, int months) {
 }
 
 /// Groups a monthly [schedule] into loan years (months 1–12 = year 1, ...).
-List<EmiYearSummary> scheduleByYear(List<EmiInstalment> schedule) {
+List<EmiYearSummary> scheduleByYear(List<EmiInstalment> schedule) =>
+    _group(schedule, (month) => (month - 1) ~/ 12 + 1);
+
+/// Groups a monthly [schedule] into calendar years, where month 1 is
+/// [startMonth] (1–12) of [startYear]. A loan starting in October has a
+/// first group of 3 months.
+List<EmiYearSummary> scheduleByCalendarYear(
+  List<EmiInstalment> schedule, {
+  required int startYear,
+  required int startMonth,
+}) {
+  assert(startMonth >= 1 && startMonth <= 12);
+  return _group(
+    schedule,
+    (month) => startYear + (startMonth - 1 + month - 1) ~/ 12,
+  );
+}
+
+List<EmiYearSummary> _group(
+  List<EmiInstalment> schedule,
+  int Function(int month) yearOf,
+) {
   final years = <EmiYearSummary>[];
   var i = 0;
   while (i < schedule.length) {
-    final year = (schedule[i].month - 1) ~/ 12 + 1;
+    final year = yearOf(schedule[i].month);
+    final first = schedule[i].month;
+    var count = 0;
     var principal = 0.0;
     var interest = 0.0;
     var closing = 0.0;
-    while (i < schedule.length && (schedule[i].month - 1) ~/ 12 + 1 == year) {
+    while (i < schedule.length && yearOf(schedule[i].month) == year) {
       principal += schedule[i].principalPart;
       interest += schedule[i].interestPart;
       closing = schedule[i].closingBalance;
+      count++;
       i++;
     }
     years.add(
@@ -151,6 +183,8 @@ List<EmiYearSummary> scheduleByYear(List<EmiInstalment> schedule) {
         principalPaid: principal,
         interestPaid: interest,
         closingBalance: closing,
+        firstMonth: first,
+        monthCount: count,
       ),
     );
   }

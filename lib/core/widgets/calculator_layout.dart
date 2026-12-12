@@ -15,6 +15,7 @@ class CalculatorLayout extends StatelessWidget {
     required this.results,
     super.key,
     this.mode,
+    this.belowSlivers = const [],
     this.padding = const EdgeInsets.all(Gap.l),
   });
 
@@ -24,6 +25,11 @@ class CalculatorLayout extends StatelessWidget {
   final Widget? mode;
   final Widget inputs;
   final Widget results;
+
+  /// Long content under the results (e.g. a schedule), as slivers so rows
+  /// are built only when visible. One column: after the results. Two columns:
+  /// under the results in the right-hand column.
+  final List<Widget> belowSlivers;
   final EdgeInsets padding;
 
   @override
@@ -31,17 +37,33 @@ class CalculatorLayout extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, c) {
         if (c.maxWidth < twoColumnFrom) {
-          return SingleChildScrollView(
-            padding: padding,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                if (mode != null) ...[mode!, const SizedBox(height: Gap.l)],
-                inputs,
-                const SizedBox(height: Gap.l),
-                results,
-              ],
-            ),
+          return CustomScrollView(
+            slivers: [
+              SliverPadding(
+                padding: padding.copyWith(
+                  bottom: belowSlivers.isEmpty ? padding.bottom : 0,
+                ),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      if (mode != null) ...[
+                        mode!,
+                        const SizedBox(height: Gap.l),
+                      ],
+                      inputs,
+                      const SizedBox(height: Gap.l),
+                      results,
+                    ],
+                  ),
+                ),
+              ),
+              if (belowSlivers.isNotEmpty)
+                SliverPadding(
+                  padding: padding.copyWith(top: Gap.l),
+                  sliver: SliverMainAxisGroup(slivers: belowSlivers),
+                ),
+            ],
           );
         }
         return Row(
@@ -70,9 +92,21 @@ class CalculatorLayout extends StatelessWidget {
             Expanded(
               child: SizedBox(
                 height: c.maxHeight,
-                child: SingleChildScrollView(
-                  padding: padding.copyWith(left: Gap.s),
-                  child: results,
+                child: CustomScrollView(
+                  slivers: [
+                    SliverPadding(
+                      padding: padding.copyWith(
+                        left: Gap.s,
+                        bottom: belowSlivers.isEmpty ? padding.bottom : 0,
+                      ),
+                      sliver: SliverToBoxAdapter(child: results),
+                    ),
+                    if (belowSlivers.isNotEmpty)
+                      SliverPadding(
+                        padding: padding.copyWith(left: Gap.s, top: Gap.l),
+                        sliver: SliverMainAxisGroup(slivers: belowSlivers),
+                      ),
+                  ],
                 ),
               ),
             ),

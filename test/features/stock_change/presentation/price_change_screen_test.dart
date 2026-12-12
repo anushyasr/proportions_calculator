@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:proportions_calculator/features/stock_change/presentation/price_change_screen.dart';
@@ -40,9 +41,15 @@ void main() {
     await pumpScreen(t);
     await type(t, 'Start price', '100');
     await type(t, 'End price', '112.5');
-    expect(find.bySemanticsLabel(RegExp('Change: up 12.5 percent')), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Change: up 12.5 percent')),
+      findsOneWidget,
+    );
     await type(t, 'End price', '90');
-    expect(find.bySemanticsLabel(RegExp('Change: down 10 percent')), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp('Change: down 10 percent')),
+      findsOneWidget,
+    );
     handle.dispose();
   });
 
@@ -137,7 +144,7 @@ void main() {
       await type(t, 'Start price', '123456789.5');
       await type(t, mode == 'Compare prices' ? 'End price' : '% change', '9');
       expect(t.takeException(), isNull);
-      await t.drag(find.byType(SingleChildScrollView), const Offset(0, -600));
+      await t.drag(find.byType(CustomScrollView), const Offset(0, -600));
       await t.pump();
       expect(t.takeException(), isNull);
     });
@@ -155,5 +162,27 @@ void main() {
     final hero = t.getTopLeft(find.text('+25.00%'));
     expect(hero.dx, greaterThan(input.dx + 300));
     expect(hero.dy, lessThan(500));
+  });
+
+  testWidgets('the five quick chips share one line at 412 dp', (t) async {
+    // Tests draw with a square test font unless the real one is loaded; the
+    // chips only fit with real glyph widths.
+    final inter = FontLoader('Inter')
+      ..addFont(rootBundle.load('assets/fonts/InterVariable.ttf'));
+    await t.runAsync(() async {
+      await inter.load();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+    });
+    await t.pump();
+    await pumpScreen(t);
+    await t.tap(find.text('Apply a % change'));
+    await t.pump();
+    final tops = {
+      for (final c in t.widgetList(find.byType(ActionChip)))
+        t.getTopLeft(find.byWidget(c)).dy,
+    };
+    expect(find.byType(ActionChip), findsNWidgets(5));
+    expect(tops, hasLength(1));
+    await t.pumpAndSettle();
   });
 }

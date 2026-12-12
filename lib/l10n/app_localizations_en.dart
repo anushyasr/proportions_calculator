@@ -429,4 +429,274 @@ class AppLocalizationsEn extends AppLocalizations {
   String splitShareAmount(String name, String amount) {
     return '$name: $amount';
   }
+
+  @override
+  String get ruleHelp =>
+      'Fill in any three values. The empty one is calculated.';
+
+  @override
+  String get ruleTermA => 'A';
+
+  @override
+  String get ruleTermB => 'B';
+
+  @override
+  String get ruleTermC => 'C';
+
+  @override
+  String get ruleTermD => 'D';
+
+  @override
+  String ruleTermSolved(String term) {
+    return '$term (solved)';
+  }
+
+  @override
+  String ruleHeroLabel(String term) {
+    return '$term =';
+  }
+
+  @override
+  String ruleHeroSemantics(String term, String value) {
+    return '$term equals $value';
+  }
+
+  @override
+  String ruleProportion(String a, String b, String c, String d) {
+    return '$a : $b = $c : $d';
+  }
+
+  @override
+  String get ruleHowTitle => 'How it\'s solved';
+
+  @override
+  String ruleSolvedLine(
+    String term,
+    String x,
+    String y,
+    String z,
+    String xv,
+    String yv,
+    String zv,
+  ) {
+    return '$term = $x × $y ÷ $z = $xv × $yv ÷ $zv';
+  }
+
+  @override
+  String get ruleStatRatio => 'Ratio A : B';
+
+  @override
+  String get ruleStatScale => 'Scale factor';
+
+  @override
+  String ruleRatioValue(String a, String b) {
+    return '$a : $b';
+  }
+
+  @override
+  String get ruleAllFilled =>
+      'All four values are filled. Clear one to solve for it.';
+
+  @override
+  String ruleDivideByZero(String term) {
+    return 'Can\'t solve: this would divide by zero. $term is 0.';
+  }
+
+  @override
+  String get ruleTooLarge => 'These numbers are too large to calculate';
+
+  @override
+  String ruleEmptyMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more values',
+      one: 'one more value',
+    );
+    return 'Fill in $_temp0 to solve';
+  }
+
+  @override
+  String get loanPrincipalLabel => 'Loan amount';
+
+  @override
+  String get loanPrincipalError => 'Loan amount must be greater than 0';
+
+  @override
+  String get loanRateLabel => 'Interest rate';
+
+  @override
+  String get loanRateSuffix => '% per year';
+
+  @override
+  String get loanRateError => 'Rate can\'t be more than 100%';
+
+  @override
+  String get loanTenureLabel => 'Tenure';
+
+  @override
+  String get loanUnitYears => 'Years';
+
+  @override
+  String get loanUnitMonths => 'Months';
+
+  @override
+  String loanTenureAsMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '= $_temp0';
+  }
+
+  @override
+  String loanTenureAsYears(String years) {
+    return '= $years years';
+  }
+
+  @override
+  String get loanTenureErrorMin => 'Tenure must be at least 1 month';
+
+  @override
+  String get loanTenureErrorMaxYears => 'Tenure can\'t be more than 50 years';
+
+  @override
+  String get loanTenureErrorMaxMonths =>
+      'Tenure can\'t be more than 600 months';
+
+  @override
+  String get loanMoreOptions => 'More options';
+
+  @override
+  String get loanStartToggle => 'Show real dates in the schedule';
+
+  @override
+  String get loanStartMonth => 'Start month';
+
+  @override
+  String get loanStartYear => 'Start year';
+
+  @override
+  String get loanStartHelp => 'The month of the first instalment.';
+
+  @override
+  String get loanEmptyPrincipal => 'Enter a loan amount above 0 to begin';
+
+  @override
+  String get loanEmptyRate => 'Enter an interest rate (0 to 100) to continue';
+
+  @override
+  String get loanEmptyTenure => 'Enter a tenure to see the instalment';
+
+  @override
+  String get loanHeroLabel => 'Monthly instalment';
+
+  @override
+  String loanHeroSub(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return 'for $_temp0';
+  }
+
+  @override
+  String loanChartSemantics(String principal, String interest) {
+    return 'Principal $principal, interest $interest';
+  }
+
+  @override
+  String get loanLegendPrincipal => 'Principal';
+
+  @override
+  String get loanLegendInterest => 'Interest';
+
+  @override
+  String get loanStatInterest => 'Total interest';
+
+  @override
+  String get loanStatPayable => 'Total payable';
+
+  @override
+  String get loanStatRatio => 'Interest vs loan';
+
+  @override
+  String loanStatRatioValue(String percent) {
+    return '$percent of the loan amount';
+  }
+
+  @override
+  String loanLastInstalment(String amount) {
+    return 'Last instalment: $amount';
+  }
+
+  @override
+  String get scheduleTitle => 'Repayment schedule';
+
+  @override
+  String get scheduleYearly => 'Yearly';
+
+  @override
+  String get scheduleMonthly => 'Monthly';
+
+  @override
+  String get scheduleColYear => 'Year';
+
+  @override
+  String get scheduleColMonth => 'Month';
+
+  @override
+  String get scheduleColPrincipal => 'Principal';
+
+  @override
+  String get scheduleColInterest => 'Interest';
+
+  @override
+  String get scheduleColBalance => 'Balance';
+
+  @override
+  String scheduleMonthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String schedulePrincipalValue(String amount) {
+    return 'Principal $amount';
+  }
+
+  @override
+  String scheduleInterestValue(String amount) {
+    return 'Interest $amount';
+  }
+
+  @override
+  String scheduleBalanceValue(String amount) {
+    return 'Balance $amount';
+  }
+
+  @override
+  String scheduleRowSemantics(
+    String label,
+    String principal,
+    String interest,
+    String balance,
+  ) {
+    return '$label: principal $principal, interest $interest, balance $balance';
+  }
+
+  @override
+  String get scheduleShowMonths => 'Show months';
+
+  @override
+  String get scheduleHideMonths => 'Hide months';
 }
