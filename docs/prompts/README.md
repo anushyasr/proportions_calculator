@@ -19,7 +19,7 @@ This folder drives the v2 revamp of the app. The work is split into numbered pro
 
 - **If you were asked to implement, run or "do" a prompt, you are the coder: write the code.** The "don't write app code" rule applies only to the reviewer session.
 
-- Do only what the prompt asks. If something is out of scope, list it under "Follow-ups" in the report instead of doing it.
+- Do only what the prompt asks. Don't edit `docs/prompts/README.md` or other prompt files: the reviewer owns them. If something is out of scope, list it under "Follow-ups" in the report instead of doing it.
 - Never print, copy or commit secrets: keystores, passwords, `key.properties` contents.
 - Before writing the report, these must pass: `flutter analyze` (0 errors, 0 warnings), `flutter test`, and `flutter build apk --debug`.
 - If a requirement turns out to be wrong or impossible, stop at a sensible point and explain it in the report. Don't work around it silently.
@@ -54,16 +54,18 @@ This folder drives the v2 revamp of the app. The work is split into numbered pro
 
 ## Roadmap
 
+Prompt files are deleted once their prompt is done; they stay in git history. Reports and reviews are kept.
+
 Product decisions (name, audience, versioning, scope) are in [decisions.md](decisions.md). Read them before any prompt.
 
 | #  | Prompt | Status |
 |----|--------|--------|
-| 01 | [Foundations & security](01-foundations.md): repo hygiene, toolchain, architecture, domain logic + tests, logic bug fixes | Done ([review](reviews/01-foundations.review.md)) |
-| 01a | [Number formatting for non-Latin-digit locales](01a-number-locale.md) | Done ([review](reviews/01a-number-locale.review.md)) |
-| 02 | [Design system, settings & number input](02-design-system.md): tokens, light/dark, fonts, l10n setup, settings (theme / currency / number format / decimals), number input field, component gallery | Done ([review](reviews/02-design-system.review.md)) |
-| 03 | [App shell](03-app-shell.md): tool registry, home with search & favourites, navigation, responsive phone/tablet layout, host existing screens, carry-over fixes from 02 | Done ([review](reviews/03-app-shell.review.md)) |
-| 04 | [Redesign: Price change & Split](04-price-change-split.md) | Report ready for review |
-| 05 | Screen redesign: Rule of Three & Loan EMI (charts, lazy yearly/monthly schedule) | Planned |
+| 01 | Foundations & security: repo hygiene, toolchain, architecture, domain logic + tests, logic bug fixes | Done ([review](reviews/01-foundations.review.md)) |
+| 01a | Number formatting for non-Latin-digit locales | Done ([review](reviews/01a-number-locale.review.md)) |
+| 02 | Design system, settings & number input: tokens, light/dark, fonts, l10n setup, settings (theme / currency / number format / decimals), number input field, component gallery | Done ([review](reviews/02-design-system.review.md)) |
+| 03 | App shell: tool registry, home with search & favourites, navigation, responsive phone/tablet layout, host existing screens, carry-over fixes from 02 | Done ([review](reviews/03-app-shell.review.md)) |
+| 04 | Redesign: Price change & Split | Done ([review](reviews/04-price-change-split.review.md)) |
+| 05 | [Redesign: Rule of three & Loan instalment](05-rule-of-three-loan.md) | **Ready** |
 | 06 | Persistence & history: remember inputs, recent and saved calculations, copy/share result | Planned · **device review after this** |
 | 07 | New tools, set 1 (trading): Average price (average down/up), Profit & loss with fees + break-even, Position size & risk/reward | Planned |
 | 08 | New tools, set 2 (investing & everyday): CAGR, Compound growth & recurring investment (SIP, with step-up), Percentage calculator | Planned |

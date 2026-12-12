@@ -1,6 +1,6 @@
 # Review 01 – Foundations & security
 
-**Verdict:** Accepted, with one fix-up ([01a](../01a-number-locale.md)) for a correctness bug in number formatting.
+**Verdict:** Accepted, with one fix-up (01a) for a correctness bug in number formatting.
 
 ## Verified by reviewer
 
