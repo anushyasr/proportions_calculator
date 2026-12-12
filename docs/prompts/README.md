@@ -66,7 +66,7 @@ Product decisions (name, audience, versioning, scope) are in [decisions.md](deci
 | 03 | App shell: tool registry, home with search & favourites, navigation, responsive phone/tablet layout, host existing screens, carry-over fixes from 02 | Done ([review](reviews/03-app-shell.review.md)) |
 | 04 | Redesign: Price change & Split | Done ([review](reviews/04-price-change-split.review.md)) |
 | 05 | Redesign: Rule of three & Loan instalment | Done ([review](reviews/05-rule-of-three-loan.review.md)) |
-| 06 | [Visual refresh: "Soft · Berry" theme, components, home tiles, tool pages](06-visual-refresh.md) | **Ready** · **device review after this** |
+| 06 | Visual refresh: "Soft · Berry" theme, components, home tiles, tool pages | Done ([review](reviews/06-visual-refresh.review.md)) |
 | 07 | Persistence & history: remember inputs, recent and saved calculations, copy/share result | Planned |
 | 08 | New tools, set 1 (trading): Average price (average down/up), Profit & loss with fees + break-even, Position size & risk/reward | Planned |
 | 09 | New tools, set 2 (investing & everyday): CAGR, Compound growth & recurring investment (SIP, with step-up), Percentage calculator | Planned |
