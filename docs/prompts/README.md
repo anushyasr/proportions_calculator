@@ -17,6 +17,8 @@ This folder drives the v2 revamp of the app. The work is split into numbered pro
 
 ## Ground rules for the coder
 
+- **If you were asked to implement, run or "do" a prompt, you are the coder: write the code.** The "don't write app code" rule applies only to the reviewer session.
+
 - Do only what the prompt asks. If something is out of scope, list it under "Follow-ups" in the report instead of doing it.
 - Never print, copy or commit secrets: keystores, passwords, `key.properties` contents.
 - Before writing the report, these must pass: `flutter analyze` (0 errors, 0 warnings), `flutter test`, and `flutter build apk --debug`.

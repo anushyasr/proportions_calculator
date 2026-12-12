@@ -1,5 +1,7 @@
 # Prompt 02 – Design system, settings & number input
 
+> **To the coder:** you implement this prompt. Write the code, run the checks, and write the report.
+
 Read first:
 - `docs/prompts/README.md` (workflow, report template)
 - `docs/prompts/decisions.md` (global audience, l10n, naming)
