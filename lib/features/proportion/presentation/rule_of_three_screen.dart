@@ -59,7 +59,7 @@ class _RuleOfThreeScreenState extends State<RuleOfThreeScreen> {
               solved: outcome is domain.ProportionSolved ? outcome : null,
             ),
           ),
-          results: SectionCard(child: _results(l10n, outcome)),
+          results: _results(l10n, outcome),
         );
       },
     );
@@ -72,7 +72,7 @@ class _RuleOfThreeScreenState extends State<RuleOfThreeScreen> {
       case domain.ProportionFailure(:final error):
         switch (error) {
           case domain.ProportionError.allFilled:
-            return InlineMessage(text: l10n.ruleAllFilled);
+            return SectionCard(child: InlineMessage(text: l10n.ruleAllFilled));
           case domain.ProportionError.cannotSolve:
             final missing = [
               for (final t in domain.ProportionTerm.values)
@@ -82,18 +82,22 @@ class _RuleOfThreeScreenState extends State<RuleOfThreeScreen> {
                 ? domain.divisorOf(missing.single)
                 : null;
             final zero = divisor != null && _form.valueOf(divisor) == 0;
-            return InlineMessage(
-              kind: MessageKind.warning,
-              text: zero
-                  ? l10n.ruleDivideByZero(_termName(l10n, divisor))
-                  : l10n.ruleTooLarge,
+            return SectionCard(
+              child: InlineMessage(
+                kind: MessageKind.warning,
+                text: zero
+                    ? l10n.ruleDivideByZero(_termName(l10n, divisor))
+                    : l10n.ruleTooLarge,
+              ),
             );
           case domain.ProportionError.tooFewValues:
             final filled = [
               for (final t in domain.ProportionTerm.values)
                 if (_form.valueOf(t) != null) t,
             ].length;
-            return EmptyState(message: l10n.ruleEmptyMore(3 - filled));
+            return SectionCard(
+              child: EmptyState(message: l10n.ruleEmptyMore(3 - filled)),
+            );
         }
     }
   }
@@ -246,32 +250,28 @@ class _Results extends StatelessWidget {
             text(domain.ProportionTerm.d),
           ),
         ),
-        const Divider(height: Gap.xxl),
-        Text(
-          l10n.ruleHowTitle,
-          style: theme.textTheme.labelMedium?.copyWith(
-            color: theme.colorScheme.onSurfaceVariant,
-          ),
-        ),
-        const SizedBox(height: Gap.xs),
-        Text(
-          l10n.ruleSolvedLine(
-            term,
-            _termName(l10n, x),
-            _termName(l10n, y),
-            _termName(l10n, divisor),
-            text(x),
-            text(y),
-            text(divisor),
-          ),
-          style: theme.textTheme.bodyMedium,
-        ),
-        const Divider(height: Gap.xxl),
+        const SizedBox(height: Gap.m),
         StatRow(
           children: [
             StatTile(label: l10n.ruleStatRatio, value: _ratio(l10n, f, a, b)),
             StatTile(label: l10n.ruleStatScale, value: _scale(f, a, b, c, d)),
           ],
+        ),
+        const SizedBox(height: Gap.m),
+        SectionCard(
+          title: l10n.ruleHowTitle,
+          child: Text(
+            l10n.ruleSolvedLine(
+              term,
+              _termName(l10n, x),
+              _termName(l10n, y),
+              _termName(l10n, divisor),
+              text(x),
+              text(y),
+              text(divisor),
+            ),
+            style: theme.textTheme.bodyMedium,
+          ),
         ),
       ],
     );

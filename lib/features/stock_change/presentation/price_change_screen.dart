@@ -60,11 +60,11 @@ class _PriceChangeScreenState extends State<PriceChangeScreen> {
             ],
           ),
           inputs: _inputs(context, l10n, compare),
-          results: SectionCard(
-            child: outcome is domain.StockChange
-                ? _Results(result: outcome, compare: compare)
-                : EmptyState(message: _hint(l10n, outcome, compare)),
-          ),
+          results: outcome is domain.StockChange
+              ? _Results(result: outcome, compare: compare)
+              : SectionCard(
+                  child: EmptyState(message: _hint(l10n, outcome, compare)),
+                ),
         );
       },
     );
@@ -186,13 +186,12 @@ class _Results extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final f = context.numberFormat;
-    final colors = context.appColors;
     final pct = result.percentChange;
-    final (color, icon) = pct > 0
-        ? (colors.gain, Icons.arrow_upward)
+    final icon = pct > 0
+        ? Icons.arrow_upward
         : pct < 0
-        ? (colors.loss, Icons.arrow_downward)
-        : (colors.neutral, Icons.remove);
+        ? Icons.arrow_downward
+        : Icons.remove;
     final absPercent = f.plain(pct.abs(), maxDecimals: 2);
     final recovery = domain.recoveryPercent(result.initial, result.current);
 
@@ -200,7 +199,6 @@ class _Results extends StatelessWidget {
         ? ResultHero(
             label: l10n.priceChangeHeroChange,
             value: f.signedPercent(pct),
-            valueColor: color,
             valueIcon: icon,
             semanticsLabel: pct > 0
                 ? l10n.priceChangeSemanticsUp(absPercent)
@@ -233,7 +231,7 @@ class _Results extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         hero,
-        const Divider(height: Gap.xxl),
+        const SizedBox(height: Gap.m),
         StatRow(
           children: [
             StatTile(

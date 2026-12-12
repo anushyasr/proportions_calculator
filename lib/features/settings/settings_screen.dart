@@ -11,6 +11,7 @@ import '../../core/settings/settings_scope.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/choice_segment.dart';
 import '../../core/widgets/section_card.dart';
+import '../../core/widgets/square_icon_button.dart';
 import '../../l10n/app_localizations.dart';
 import 'currency_picker.dart';
 
@@ -40,7 +41,13 @@ class SettingsScreen extends StatelessWidget {
               '${settings.numberStyle.example}';
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.settingsTitle)),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leadingWidth: AppBarBackButton.leadingWidth,
+        leading: const AppBarBackButton(),
+        titleSpacing: Gap.s,
+        title: Text(l10n.settingsTitle),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(Gap.l),
         children: [

@@ -2,18 +2,23 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_spacing.dart';
 
-/// A small label above a value.
+/// A small label above a value, on its own white (dark: card) tile. An
+/// optional colour [dot] marks a chart series.
 class StatTile extends StatelessWidget {
   const StatTile({
     required this.label,
     required this.value,
     super.key,
     this.valueColor,
+    this.dot,
   });
 
   final String label;
   final String value;
   final Color? valueColor;
+
+  /// A small leading colour dot, used for chart legends.
+  final Color? dot;
 
   @override
   Widget build(BuildContext context) {
@@ -21,21 +26,45 @@ class StatTile extends StatelessWidget {
     return Semantics(
       label: '$label: $value',
       excludeSemantics: true,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            style: theme.textTheme.labelMedium?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: Gap.l, vertical: 14),
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainerLowest,
+          borderRadius: BorderRadius.circular(Radii.stat),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                if (dot != null) ...[
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: dot,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  const SizedBox(width: Gap.s),
+                ],
+                Flexible(
+                  child: Text(
+                    label,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
             ),
-          ),
-          const SizedBox(height: Gap.xs),
-          Text(
-            value,
-            style: theme.textTheme.titleMedium?.copyWith(color: valueColor),
-          ),
-        ],
+            const SizedBox(height: Gap.xs),
+            Text(
+              value,
+              style: theme.textTheme.titleMedium?.copyWith(color: valueColor),
+            ),
+          ],
+        ),
       ),
     );
   }

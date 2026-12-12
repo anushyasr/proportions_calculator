@@ -14,9 +14,13 @@ abstract final class Gap {
 
 /// Corner radii.
 abstract final class Radii {
-  static const double card = 20;
+  static const double card = 24;
+  static const double hero = 28;
+  static const double tile = 24;
+  static const double stat = 20;
   static const double input = 14;
   static const double button = 14;
+  static const double iconButton = 14;
   static const double pill = 999;
 }
 

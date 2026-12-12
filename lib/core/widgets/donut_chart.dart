@@ -17,9 +17,28 @@ class DonutChart extends StatefulWidget {
     this.size = 160,
     this.thickness = 22,
     this.semanticsLabel,
-  });
+    this.track,
+  }) : _onHero = false;
+
+  /// Ring only (no centre text), 84 dp, drawn in the hero card's colours:
+  /// the first value in `heroRing` over a `heroTrack` ring. For use as
+  /// `ResultHero.trailing`.
+  const DonutChart.compact({
+    required this.values,
+    required String this.semanticsLabel,
+    super.key,
+  }) : colors = null,
+       center = null,
+       size = 84,
+       thickness = 10,
+       track = null,
+       _onHero = true;
 
   final List<double> values;
+  final bool _onHero;
+
+  /// Ring colour behind the segments; defaults to `surfaceContainer`.
+  final Color? track;
   final List<Color>? colors;
 
   /// Widget in the hole, e.g. a total.
@@ -86,8 +105,14 @@ class _DonutChartState extends State<DonutChart>
   @override
   Widget build(BuildContext context) {
     final app = context.appColors;
-    final palette = widget.colors ?? app.chart;
-    final track = Theme.of(context).colorScheme.surfaceContainer;
+    final onHero = widget._onHero;
+    final palette =
+        widget.colors ?? (onHero ? [app.heroRing, app.heroTrack] : app.chart);
+    final track =
+        widget.track ??
+        (onHero
+            ? app.heroTrack
+            : Theme.of(context).colorScheme.surfaceContainer);
     return Semantics(
       label: widget.semanticsLabel,
       image: true,

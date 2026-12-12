@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/square_icon_button.dart';
 import '../../l10n/app_localizations.dart';
 import 'tool_browser.dart';
 
@@ -45,13 +46,13 @@ class ListDetail extends StatelessWidget {
                               header: true,
                               child: Text(
                                 l10n.homeTitle,
-                                style: theme.textTheme.headlineSmall,
+                                style: theme.textTheme.titleLarge,
                               ),
                             ),
                           ),
-                          IconButton(
+                          SquareIconButton(
                             tooltip: l10n.settingsTitle,
-                            icon: const Icon(Icons.settings_outlined),
+                            icon: Icons.settings_outlined,
                             onPressed: () => context.push('/settings'),
                           ),
                         ],

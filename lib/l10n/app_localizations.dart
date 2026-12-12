@@ -352,6 +352,12 @@ abstract class AppLocalizations {
   /// **'Calculators'**
   String get homeTitle;
 
+  /// Large headline at the top of the home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you want to work out?'**
+  String get homeHeadline;
+
   /// No description provided for @searchHint.
   ///
   /// In en, this message translates to:
@@ -364,11 +370,17 @@ abstract class AppLocalizations {
   /// **'No calculators match \"{query}\"'**
   String searchNoMatches(String query);
 
-  /// No description provided for @favouritesTitle.
+  /// Section of favourite tools on the home screen.
   ///
   /// In en, this message translates to:
-  /// **'Favourites'**
+  /// **'Pinned'**
   String get favouritesTitle;
+
+  /// Home filter chip that shows every category.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get categoryAll;
 
   /// No description provided for @favouriteAdd.
   ///
@@ -1071,8 +1083,38 @@ abstract class AppLocalizations {
   /// No description provided for @loanHeroSub.
   ///
   /// In en, this message translates to:
-  /// **'for {count, plural, =1{1 month} other{{count} months}}'**
-  String loanHeroSub(int count);
+  /// **'for {count, plural, =1{1 month} other{{count} months}} · total {total}'**
+  String loanHeroSub(int count, String total);
+
+  /// No description provided for @loanDonutSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Principal {principal} percent, interest {interest} percent'**
+  String loanDonutSemantics(String principal, String interest);
+
+  /// No description provided for @loanBalanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance over time'**
+  String get loanBalanceTitle;
+
+  /// No description provided for @loanBalanceStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Year 1'**
+  String get loanBalanceStart;
+
+  /// No description provided for @loanBalanceEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Year {count}'**
+  String loanBalanceEnd(int count);
+
+  /// No description provided for @loanBalanceSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance over time: {start} at the start, {end} after year {count}'**
+  String loanBalanceSemantics(String start, String end, int count);
 
   /// No description provided for @loanChartSemantics.
   ///

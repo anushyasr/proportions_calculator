@@ -65,12 +65,11 @@ void main() {
 
     expect(find.text('Monthly instalment'), findsOneWidget);
     expect(find.text('\$8,678.23'), findsOneWidget);
-    expect(find.text('for 240 months'), findsOneWidget);
-    expect(find.text('Total interest'), findsOneWidget);
+    expect(find.text('for 240 months · total \$2,082,775.76'), findsOneWidget);
+    expect(find.text('Interest · 52%'), findsOneWidget);
+    expect(find.text('Principal · 48%'), findsOneWidget);
     expect(find.text('\$1,082,775.76'), findsWidgets);
     expect(find.text('108% of the loan amount'), findsOneWidget);
-    expect(find.text('Principal'), findsWidgets);
-    expect(find.text('Interest'), findsWidgets);
     // The last instalment equals the regular one, so no note.
     expect(find.textContaining('Last instalment'), findsNothing);
   });
@@ -81,7 +80,7 @@ void main() {
     await type(t, 'Interest rate', '0');
     await type(t, 'Tenure', '1');
     expect(find.text('\$1,000.00'), findsOneWidget);
-    expect(find.text('for 12 months'), findsOneWidget);
+    expect(find.text('for 12 months · total \$12,000.00'), findsOneWidget);
     expect(find.text('0% of the loan amount'), findsOneWidget);
   });
 

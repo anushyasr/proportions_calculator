@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/layout/window_size.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/tools/favourites_controller.dart';
+import '../../core/tools/tool_category.dart';
 import '../../core/tools/tool_definition.dart';
 import '../../core/tools/tool_registry.dart';
 import '../../core/widgets/empty_state.dart';
@@ -12,15 +13,15 @@ import '../../l10n/app_localizations.dart';
 import 'tool_item.dart';
 
 enum ToolListStyle {
-  /// Cards (1 or 2 columns): home on phones and small tablets.
+  /// A grid of tinted tiles (2 columns on phones, 3 on small tablets): home.
   cards,
 
   /// Compact rows: the list pane of the list-detail layout.
   rows,
 }
 
-/// Search, favourites and the categories. Shared by the home screen and the
-/// list pane of the expanded layout.
+/// Search, category chips, pinned tools and the categories. Shared by the
+/// home screen and the list pane of the expanded layout.
 class ToolBrowser extends StatefulWidget {
   const ToolBrowser({
     required this.style,
@@ -34,7 +35,7 @@ class ToolBrowser extends StatefulWidget {
   final ValueChanged<String> onOpen;
   final String? selectedId;
 
-  /// Slivers above the search field (the large app bar, or the pane header).
+  /// Slivers above the search field (the large header, or the pane header).
   final List<Widget> headerSlivers;
 
   @override
@@ -46,6 +47,9 @@ class _ToolBrowserState extends State<ToolBrowser> {
 
   final _search = TextEditingController();
   String _query = '';
+
+  /// The selected filter chip; `null` is "All".
+  ToolCategory? _category;
 
   @override
   void initState() {
@@ -61,67 +65,46 @@ class _ToolBrowserState extends State<ToolBrowser> {
     super.dispose();
   }
 
-  Widget _item(ToolDefinition t, {required int columns}) {
+  Widget _item(ToolDefinition t) {
     void open() => widget.onOpen(t.id);
     return widget.style == ToolListStyle.rows
         ? ToolRow(tool: t, onOpen: open, selected: t.id == widget.selectedId)
-        : ToolCard(tool: t, onOpen: open);
+        : ToolTile(key: ValueKey('tile-${t.id}'), tool: t, onOpen: open);
   }
 
-  /// 1 or 2 columns of equal-height cards.
+  /// Tiles in [columns] columns of equal-height rows, or plain rows.
   Widget _grid(List<ToolDefinition> tools, int columns) {
-    if (widget.style == ToolListStyle.rows || columns == 1) {
+    if (widget.style == ToolListStyle.rows) {
       return Column(
         children: [
           for (var i = 0; i < tools.length; i++) ...[
-            if (i > 0)
-              SizedBox(height: widget.style == ToolListStyle.rows ? 2 : Gap.m),
-            _item(tools[i], columns: columns),
+            if (i > 0) const SizedBox(height: 2),
+            _item(tools[i]),
           ],
         ],
       );
     }
     return Column(
       children: [
-        for (var i = 0; i < tools.length; i += 2) ...[
+        for (var i = 0; i < tools.length; i += columns) ...[
           if (i > 0) const SizedBox(height: Gap.m),
           IntrinsicHeight(
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Expanded(child: _item(tools[i], columns: columns)),
-                const SizedBox(width: Gap.m),
-                Expanded(
-                  child: i + 1 < tools.length
-                      ? _item(tools[i + 1], columns: columns)
-                      : const SizedBox.shrink(),
-                ),
+                for (var j = 0; j < columns; j++) ...[
+                  if (j > 0) const SizedBox(width: Gap.m),
+                  Expanded(
+                    child: i + j < tools.length
+                        ? _item(tools[i + j])
+                        : const SizedBox.shrink(),
+                  ),
+                ],
               ],
             ),
           ),
         ],
       ],
-    );
-  }
-
-  Widget _favourites(List<ToolDefinition> tools) {
-    if (widget.style == ToolListStyle.rows) return _grid(tools, 1);
-    final scale = MediaQuery.textScalerOf(context);
-    final height = math.max(64.0, scale.scale(20) * 2 + 24 + 4);
-    final width = 176 * math.min(scale.scale(1), 1.5).toDouble();
-    return SizedBox(
-      height: height,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        itemCount: tools.length,
-        separatorBuilder: (_, _) => const SizedBox(width: Gap.m),
-        itemBuilder: (_, i) => FavouriteCard(
-          tool: tools[i],
-          width: width,
-          height: height,
-          onOpen: () => widget.onOpen(tools[i].id),
-        ),
-      ),
     );
   }
 
@@ -140,7 +123,7 @@ class _ToolBrowserState extends State<ToolBrowser> {
             Expanded(
               child: Text(
                 title,
-                style: theme.textTheme.titleSmall?.copyWith(
+                style: theme.textTheme.labelMedium?.copyWith(
                   color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
@@ -151,18 +134,52 @@ class _ToolBrowserState extends State<ToolBrowser> {
     );
   }
 
+  Widget _chips(AppLocalizations l10n) {
+    final scheme = Theme.of(context).colorScheme;
+    final labelStyle = Theme.of(context).textTheme.labelLarge;
+    Widget chip(String label, ToolCategory? value) {
+      final on = _category == value;
+      return ChoiceChip(
+        label: Text(label),
+        selected: on,
+        showCheckmark: false,
+        labelStyle: labelStyle?.copyWith(
+          color: on ? scheme.onPrimary : scheme.onSurface,
+        ),
+        onSelected: (_) => setState(() => _category = value),
+      );
+    }
+
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          chip(l10n.categoryAll, null),
+          for (final c in usedCategories) ...[
+            const SizedBox(width: Gap.s),
+            chip(c.title(l10n), c),
+          ],
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final favourites = context.favourites;
     final query = _query.trim().toLowerCase();
+    final searching = query.isNotEmpty;
+    // Searching ignores the chip.
+    final filter = searching ? null : _category;
     final matching = [
       for (final t in toolRegistry)
-        if (t.matches(l10n, query)) t,
+        if (t.matches(l10n, query) && (filter == null || t.category == filter))
+          t,
     ];
-    final favTools = query.isEmpty
-        ? [for (final id in favourites.ids) ?toolById(id)]
-        : const <ToolDefinition>[];
+    final favTools = searching
+        ? const <ToolDefinition>[]
+        : [for (final id in favourites.ids) ?toolById(id)];
 
     return LayoutBuilder(
       builder: (context, c) {
@@ -170,13 +187,15 @@ class _ToolBrowserState extends State<ToolBrowser> {
         final isCards = widget.style == ToolListStyle.cards;
         final columns =
             isCards && WindowSize.fromWidth(c.maxWidth) != WindowSize.compact
-            ? 2
-            : 1;
+            ? 3
+            : 2;
         final side = isCards ? (c.maxWidth - _maxContentWidth) / 2 : 0.0;
         final left = math.max(Gap.l + inset.left, side);
         final right = math.max(Gap.l + inset.right, side);
         EdgeInsets pad([double top = 0, double bottom = 0]) =>
             EdgeInsets.fromLTRB(left, top, right, bottom);
+        // Headers over groups when the list is not narrowed to one chip.
+        final showHeaders = filter == null;
 
         return CustomScrollView(
           slivers: [
@@ -184,6 +203,10 @@ class _ToolBrowserState extends State<ToolBrowser> {
             SliverPadding(
               padding: pad(Gap.s, Gap.s),
               sliver: SliverToBoxAdapter(child: _searchField(l10n)),
+            ),
+            SliverPadding(
+              padding: pad(Gap.xs),
+              sliver: SliverToBoxAdapter(child: _chips(l10n)),
             ),
             if (favTools.isNotEmpty)
               SliverPadding(
@@ -193,7 +216,7 @@ class _ToolBrowserState extends State<ToolBrowser> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       _header(l10n.favouritesTitle, icon: Icons.star_outline),
-                      _favourites(favTools),
+                      _grid(favTools, columns),
                     ],
                   ),
                 ),
@@ -201,12 +224,12 @@ class _ToolBrowserState extends State<ToolBrowser> {
             for (final cat in usedCategories)
               if (matching.any((t) => t.category == cat))
                 SliverPadding(
-                  padding: pad(),
+                  padding: pad(showHeaders ? 0 : Gap.l),
                   sliver: SliverToBoxAdapter(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        _header(cat.title(l10n), icon: cat.icon),
+                        if (showHeaders) _header(cat.title(l10n)),
                         _grid([
                           for (final t in matching)
                             if (t.category == cat) t,
@@ -232,19 +255,35 @@ class _ToolBrowserState extends State<ToolBrowser> {
     );
   }
 
-  Widget _searchField(AppLocalizations l10n) => TextField(
-    controller: _search,
-    textInputAction: TextInputAction.search,
-    decoration: InputDecoration(
-      hintText: l10n.searchHint,
-      prefixIcon: const Icon(Icons.search),
-      suffixIcon: _query.isEmpty
-          ? null
-          : IconButton(
-              tooltip: l10n.actionClear,
-              icon: const Icon(Icons.cancel),
-              onPressed: _search.clear,
-            ),
-    ),
-  );
+  Widget _searchField(AppLocalizations l10n) {
+    final scheme = Theme.of(context).colorScheme;
+    OutlineInputBorder none() => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide.none,
+    );
+    return TextField(
+      controller: _search,
+      textInputAction: TextInputAction.search,
+      decoration: InputDecoration(
+        hintText: l10n.searchHint,
+        filled: true,
+        fillColor: scheme.surfaceContainerLowest,
+        contentPadding: const EdgeInsets.symmetric(vertical: 13),
+        prefixIcon: const Icon(Icons.search),
+        border: none(),
+        enabledBorder: none(),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(16),
+          borderSide: BorderSide(color: scheme.primary, width: 2),
+        ),
+        suffixIcon: _query.isEmpty
+            ? null
+            : IconButton(
+                tooltip: l10n.actionClear,
+                icon: const Icon(Icons.cancel),
+                onPressed: _search.clear,
+              ),
+      ),
+    );
+  }
 }

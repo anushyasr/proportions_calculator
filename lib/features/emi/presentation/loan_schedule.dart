@@ -129,25 +129,20 @@ List<Widget> repaymentScheduleSlivers(
   ];
 }
 
+/// The schedule card: header, rows and closing edge share one borderless
+/// shape, so expanded month rows sit inside the same rounded card.
 BoxDecoration _frame(
   BuildContext context, {
   bool top = false,
   bool bottom = false,
 }) {
   final theme = Theme.of(context);
-  final side = BorderSide(color: theme.colorScheme.outline);
   const r = Radius.circular(Radii.card);
   return BoxDecoration(
-    color: theme.cardTheme.color ?? theme.colorScheme.surface,
+    color: theme.cardTheme.color ?? theme.colorScheme.surfaceContainerLowest,
     borderRadius: BorderRadius.vertical(
       top: top ? r : Radius.zero,
       bottom: bottom ? r : Radius.zero,
-    ),
-    border: Border(
-      left: side,
-      right: side,
-      top: top ? side : BorderSide.none,
-      bottom: bottom ? side : BorderSide.none,
     ),
   );
 }
@@ -502,7 +497,7 @@ class _Row extends StatelessWidget {
             border: Border(
               top: BorderSide(color: theme.colorScheme.outlineVariant),
             ),
-            color: indented ? theme.colorScheme.surfaceContainerLow : null,
+            color: indented ? theme.colorScheme.surfaceContainer : null,
           ),
           child: row,
         ),

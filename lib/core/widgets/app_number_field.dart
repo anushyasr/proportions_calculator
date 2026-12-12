@@ -234,15 +234,13 @@ class _AppNumberFieldState extends State<AppNumberField> {
       textInputAction: widget.textInputAction,
       inputFormatters: [_formatter],
       onSubmitted: (_) => widget.onSubmitted?.call(_value),
-      style: Theme.of(context).textTheme.bodyLarge,
+      style: Theme.of(context).textTheme.titleMedium,
       decoration: InputDecoration(
         labelText: widget.label,
         hintText: widget.hintText,
         hintStyle: widget.highlighted
-            ? Theme.of(context).textTheme.bodyLarge?.copyWith(
-                color: scheme.onPrimaryContainer,
-                fontWeight: FontWeight.w600,
-              )
+            ? Theme.of(context).textTheme.titleMedium
+                  ?.copyWith(color: scheme.onPrimaryContainer)
             : null,
         floatingLabelBehavior: widget.highlighted
             ? FloatingLabelBehavior.always

@@ -1,29 +1,30 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/tools/favourites_controller.dart';
 import '../../core/tools/tool_definition.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Tool icon in a tonal rounded square.
-class ToolIconTile extends StatelessWidget {
-  const ToolIconTile({required this.icon, this.size = 48, super.key});
+/// The tool icon in a rounded square tinted by its category.
+class ToolBadge extends StatelessWidget {
+  const ToolBadge({required this.tool, this.size = 42, super.key});
 
-  final IconData icon;
+  final ToolDefinition tool;
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
+    final tint = context.appColors.tint(tool.category);
     return ExcludeSemantics(
       child: Container(
         width: size,
         height: size,
         decoration: BoxDecoration(
-          color: scheme.primaryContainer,
-          borderRadius: BorderRadius.circular(size / 3.5),
+          color: tint.badge,
+          borderRadius: BorderRadius.circular(Radii.iconButton),
         ),
-        child: Icon(icon, size: size * 0.5, color: scheme.onPrimaryContainer),
+        child: Icon(tool.icon, size: size * 0.5, color: tint.onBadge),
       ),
     );
   }
@@ -94,9 +95,12 @@ class _ToolInkWellState extends State<ToolInkWell> {
   );
 }
 
-/// Full-width card: icon, title, two-line description, chevron.
-class ToolCard extends StatelessWidget {
-  const ToolCard({required this.tool, required this.onOpen, super.key});
+/// A pastel tool tile for the home grid: badge, title and description on a
+/// card tinted by the tool's category. Grows with the text size.
+class ToolTile extends StatelessWidget {
+  const ToolTile({required this.tool, required this.onOpen, super.key});
+
+  static const double minHeight = 150;
 
   final ToolDefinition tool;
   final VoidCallback onOpen;
@@ -105,96 +109,54 @@ class ToolCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return Card(
+    final tint = context.appColors.tint(tool.category);
+    final pinned = context.favourites.isFavourite(tool.id);
+    return Material(
+      color: tint.tile,
+      borderRadius: BorderRadius.circular(Radii.tile),
       clipBehavior: Clip.antiAlias,
       child: ToolInkWell(
         tool: tool,
         onTap: onOpen,
-        borderRadius: BorderRadius.circular(Radii.card),
+        borderRadius: BorderRadius.circular(Radii.tile),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minHeight: 72),
-          child: Padding(
-            padding: const EdgeInsets.all(Gap.l),
-            child: Row(
-              children: [
-                ToolIconTile(icon: tool.icon),
-                const SizedBox(width: Gap.l),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
+          constraints: const BoxConstraints(minHeight: minHeight),
+          child: IntrinsicHeight(
+            child: Padding(
+              padding: const EdgeInsets.all(Gap.l),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
                     children: [
-                      Text(
-                        tool.title(l10n),
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        tool.description(l10n),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: theme.colorScheme.onSurfaceVariant,
+                      ToolBadge(tool: tool),
+                      const Spacer(),
+                      // Decorative: the star toggles from the tool page or
+                      // the long-press menu.
+                      if (pinned)
+                        ExcludeSemantics(
+                          child: Icon(
+                            Icons.star,
+                            size: 22,
+                            color: theme.colorScheme.onSurface,
+                          ),
                         ),
-                      ),
                     ],
                   ),
-                ),
-                const SizedBox(width: Gap.s),
-                Icon(
-                  Icons.chevron_right,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// Small card for the horizontal favourites row.
-class FavouriteCard extends StatelessWidget {
-  const FavouriteCard({
-    required this.tool,
-    required this.onOpen,
-    required this.width,
-    required this.height,
-    super.key,
-  });
-
-  final ToolDefinition tool;
-  final VoidCallback onOpen;
-  final double width;
-  final double height;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return SizedBox(
-      width: width,
-      height: height,
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: ToolInkWell(
-          tool: tool,
-          onTap: onOpen,
-          borderRadius: BorderRadius.circular(Radii.card),
-          child: Padding(
-            padding: const EdgeInsets.all(Gap.m),
-            child: Row(
-              children: [
-                ToolIconTile(icon: tool.icon, size: 40),
-                const SizedBox(width: Gap.m),
-                Expanded(
-                  child: Text(
-                    tool.title(l10n),
+                  const SizedBox(height: Gap.m),
+                  const Expanded(child: SizedBox.shrink()),
+                  Text(tool.title(l10n), style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 2),
+                  Text(
+                    tool.description(l10n),
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.titleSmall,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: tint.onTileMuted,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
@@ -203,7 +165,8 @@ class FavouriteCard extends StatelessWidget {
   }
 }
 
-/// Compact row for the list-detail pane; highlights the selected tool.
+/// Compact row for the list-detail pane; the selected tool gets a
+/// `primaryContainer` pill.
 class ToolRow extends StatelessWidget {
   const ToolRow({
     required this.tool,
@@ -220,13 +183,12 @@ class ToolRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final radius = BorderRadius.circular(Radii.input);
+    final radius = BorderRadius.circular(Radii.pill);
+    final scheme = theme.colorScheme;
     return Semantics(
       selected: selected,
       child: Material(
-        color: selected
-            ? theme.colorScheme.primaryContainer
-            : Colors.transparent,
+        color: selected ? scheme.primaryContainer : Colors.transparent,
         borderRadius: radius,
         clipBehavior: Clip.antiAlias,
         child: ToolInkWell(
@@ -242,7 +204,7 @@ class ToolRow extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  ToolIconTile(icon: tool.icon, size: 36),
+                  ToolBadge(tool: tool, size: 36),
                   const SizedBox(width: Gap.m),
                   Expanded(
                     child: Column(
@@ -252,21 +214,18 @@ class ToolRow extends StatelessWidget {
                           tool.title(l10n),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodyLarge?.copyWith(
-                            fontWeight: selected ? FontWeight.w600 : null,
-                            color: selected
-                                ? theme.colorScheme.onPrimaryContainer
-                                : null,
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            color: selected ? scheme.onPrimaryContainer : null,
                           ),
                         ),
                         Text(
                           tool.description(l10n),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: theme.textTheme.bodySmall?.copyWith(
+                          style: theme.textTheme.labelMedium?.copyWith(
                             color: selected
-                                ? theme.colorScheme.onPrimaryContainer
-                                : theme.colorScheme.onSurfaceVariant,
+                                ? scheme.onPrimaryContainer
+                                : scheme.onSurfaceVariant,
                           ),
                         ),
                       ],

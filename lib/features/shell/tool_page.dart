@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/layout/window_size.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/tools/tool_definition.dart';
+import '../../core/widgets/square_icon_button.dart';
 import '../../core/tools/tool_registry.dart';
 import '../../l10n/app_localizations.dart';
 import 'favourite_star.dart';
@@ -54,7 +56,7 @@ class _ToolPageState extends State<ToolPage> {
   }
 }
 
-class _ToolScaffold extends StatelessWidget {
+class _ToolScaffold extends StatefulWidget {
   const _ToolScaffold({
     required this.tool,
     required this.showBack,
@@ -66,22 +68,53 @@ class _ToolScaffold extends StatelessWidget {
   final Widget body;
 
   @override
+  State<_ToolScaffold> createState() => _ToolScaffoldState();
+}
+
+class _ToolScaffoldState extends State<_ToolScaffold> {
+  bool _scrolled = false;
+
+  bool _onScroll(ScrollNotification n) {
+    if (n.metrics.axis != Axis.vertical) return false;
+    final scrolled = n.metrics.pixels > 0;
+    if (scrolled != _scrolled) setState(() => _scrolled = scrolled);
+    return false;
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final tool = widget.tool;
+    final showBack = widget.showBack;
     final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(
-        automaticallyImplyLeading: showBack,
+        automaticallyImplyLeading: false,
+        leadingWidth: showBack ? AppBarBackButton.leadingWidth : 0,
+        leading: showBack ? const AppBarBackButton() : null,
+        titleSpacing: showBack ? Gap.s : Gap.l,
         title: Text(tool.title(l10n)),
+        actionsPadding: const EdgeInsetsDirectional.only(end: Gap.l),
         actions: [
           FavouriteStar(toolId: tool.id),
-          IconButton(
+          const SizedBox(width: Gap.xs),
+          SquareIconButton(
             tooltip: l10n.settingsTitle,
-            icon: const Icon(Icons.settings_outlined),
+            icon: Icons.settings_outlined,
             onPressed: () => context.push('/settings'),
           ),
         ],
+        // Scrolling changes no colour: just a thin divider.
+        shape: Border(
+          bottom: BorderSide(
+            color: _scrolled ? theme.colorScheme.outline : Colors.transparent,
+          ),
+        ),
       ),
-      body: body,
+      body: NotificationListener<ScrollNotification>(
+        onNotification: _onScroll,
+        child: widget.body,
+      ),
     );
   }
 }

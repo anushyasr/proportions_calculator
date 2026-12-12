@@ -13,6 +13,7 @@ import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/stat_tile.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/emi.dart' as domain;
+import 'loan_balance_chart.dart';
 import 'loan_form.dart';
 import 'loan_schedule.dart';
 
@@ -65,11 +66,9 @@ class _LoanScreenState extends State<LoanScreen> {
             ),
             child: _Inputs(form: _form),
           ),
-          results: SectionCard(
-            child: result == null
-                ? EmptyState(message: _hint(l10n))
-                : _Results(result: result, months: _form.tenureMonths!),
-          ),
+          results: result == null
+              ? SectionCard(child: EmptyState(message: _hint(l10n)))
+              : _Results(result: result, months: _form.tenureMonths!),
           belowSlivers: result == null
               ? const []
               : repaymentScheduleSlivers(
@@ -295,11 +294,12 @@ class _Results extends StatelessWidget {
     final theme = Theme.of(context);
     final f = context.numberFormat;
     final colors = context.appColors;
-    final principalColor = colors.chartColor(0);
-    final interestColor = colors.chartColor(2);
 
     final total = result.totalPayment;
     final interestShare = total <= 0 ? 0.0 : result.totalInterest / total * 100;
+    // Whole percents that add up to 100.
+    final principalPercent = (100 - interestShare).roundToDouble();
+    final interestPercent = 100 - principalPercent;
     final unit = 1 / _pow10(f.amountDecimals);
     final last = result.schedule.last.payment;
     final lastDiffers = (last - result.emi).abs() >= unit - 1e-9;
@@ -311,7 +311,14 @@ class _Results extends StatelessWidget {
         ResultHero(
           label: l10n.loanHeroLabel,
           value: f.currencyAmount(result.emi),
-          subLine: l10n.loanHeroSub(months),
+          subLine: l10n.loanHeroSub(months, f.currencyAmount(total)),
+          trailing: DonutChart.compact(
+            values: [result.principal, result.totalInterest],
+            semanticsLabel: l10n.loanDonutSemantics(
+              f.plain(principalPercent, maxDecimals: 0),
+              f.plain(interestPercent, maxDecimals: 0),
+            ),
+          ),
         ),
         if (lastDiffers) ...[
           const SizedBox(height: Gap.s),
@@ -322,46 +329,20 @@ class _Results extends StatelessWidget {
             ),
           ),
         ],
-        const Divider(height: Gap.xxl),
-        Center(
-          child: DonutChart(
-            size: 200,
-            values: [result.principal, result.totalInterest],
-            colors: [principalColor, interestColor],
-            semanticsLabel: l10n.loanChartSemantics(
-              f.currencyAmount(result.principal),
-              f.currencyAmount(result.totalInterest),
-            ),
-            center: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                f.currencyAmount(total),
-                maxLines: 1,
-                style: theme.textTheme.titleMedium,
-              ),
-            ),
-          ),
-        ),
-        const SizedBox(height: Gap.l),
-        _LegendRow(
-          color: principalColor,
-          name: l10n.loanLegendPrincipal,
-          percent: f.percent(100 - interestShare),
-          amount: f.currencyAmount(result.principal),
-        ),
-        _LegendRow(
-          color: interestColor,
-          name: l10n.loanLegendInterest,
-          percent: f.percent(interestShare),
-          amount: f.currencyAmount(result.totalInterest),
-        ),
-        const Divider(height: Gap.xxl),
+        const SizedBox(height: Gap.m),
         StatRow(
-          // Wide amounts: two tiles to a row on a phone, not three.
           minTileWidth: 150,
           children: [
             StatTile(
-              label: l10n.loanStatInterest,
+              dot: colors.chartColor(0),
+              label:
+                  '${l10n.loanLegendPrincipal} · ${f.percent(principalPercent, decimals: 0)}',
+              value: f.currencyAmount(result.principal),
+            ),
+            StatTile(
+              dot: colors.chartColor(2),
+              label:
+                  '${l10n.loanLegendInterest} · ${f.percent(interestPercent, decimals: 0)}',
               value: f.currencyAmount(result.totalInterest),
             ),
             StatTile(
@@ -374,6 +355,8 @@ class _Results extends StatelessWidget {
             ),
           ],
         ),
+        const SizedBox(height: Gap.m),
+        BalanceOverTime(result: result),
       ],
     );
   }
@@ -384,71 +367,5 @@ class _Results extends StatelessWidget {
       v *= 10;
     }
     return v;
-  }
-}
-
-class _LegendRow extends StatelessWidget {
-  const _LegendRow({
-    required this.color,
-    required this.name,
-    required this.percent,
-    required this.amount,
-  });
-
-  final Color color;
-  final String name;
-  final String percent;
-  final String amount;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Gap.xs),
-      child: Semantics(
-        label: '$name: $percent, $amount',
-        excludeSemantics: true,
-        child: Row(
-          children: [
-            Container(
-              width: 12,
-              height: 12,
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-            ),
-            const SizedBox(width: Gap.m),
-            Expanded(
-              flex: 5,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(name, style: theme.textTheme.bodyMedium),
-                  Text(
-                    percent,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            const SizedBox(width: Gap.s),
-            Expanded(
-              flex: 4,
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(
-                  amount,
-                  maxLines: 1,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
   }
 }

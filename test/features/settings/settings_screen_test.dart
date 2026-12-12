@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:proportions_calculator/core/format/number_style.dart';
+import 'package:proportions_calculator/core/widgets/choice_segment.dart';
 import 'package:proportions_calculator/features/settings/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -87,7 +88,7 @@ void polishTests() {
         t
             .getCenter(
               find.descendant(
-                of: find.byType(SegmentedButton<int?>),
+                of: find.byType(ChoiceSegment<int?>),
                 matching: find.text(label),
               ),
             )

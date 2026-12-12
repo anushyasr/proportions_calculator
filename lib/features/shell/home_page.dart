@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/layout/window_size.dart';
 import '../../core/tools/favourites_controller.dart';
 import '../../core/tools/tool_registry.dart';
-import '../../l10n/app_localizations.dart';
+import 'home_header.dart';
 import 'list_detail.dart';
 import 'tool_browser.dart';
 
@@ -42,7 +42,6 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
     if (WindowSize.of(context) == WindowSize.expanded) {
       final id = _defaultToolId(context.favourites);
       _forwardOnce(id);
@@ -52,18 +51,7 @@ class _HomePageState extends State<HomePage> {
       body: ToolBrowser(
         style: ToolListStyle.cards,
         onOpen: (id) => context.go('/tool/$id'),
-        headerSlivers: [
-          SliverAppBar.large(
-            title: Text(l10n.homeTitle),
-            actions: [
-              IconButton(
-                tooltip: l10n.settingsTitle,
-                icon: const Icon(Icons.settings_outlined),
-                onPressed: () => context.push('/settings'),
-              ),
-            ],
-          ),
-        ],
+        headerSlivers: const [HomeHeader()],
       ),
     );
   }

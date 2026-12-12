@@ -1,0 +1,115 @@
+import 'dart:math' as math;
+
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/app_info.dart';
+import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/square_icon_button.dart';
+import '../../l10n/app_localizations.dart';
+
+/// The home header: a large headline with the settings button that scrolls
+/// away and collapses into a normal app bar showing the app name.
+class HomeHeader extends StatelessWidget {
+  const HomeHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final top = MediaQuery.paddingOf(context).top;
+    final scaler = MediaQuery.textScalerOf(context);
+    final style = theme.textTheme.headlineMedium!;
+
+    // Room for the headline (up to 3 lines) beside the settings button.
+    final textWidth =
+        MediaQuery.sizeOf(context).width -
+        Gap.l * 2 -
+        minTouchTarget -
+        Gap.s -
+        MediaQuery.paddingOf(context).horizontal;
+    final painter = TextPainter(
+      text: TextSpan(text: l10n.homeHeadline, style: style),
+      textDirection: Directionality.of(context),
+      textScaler: scaler,
+      maxLines: 3,
+    )..layout(maxWidth: math.max(textWidth, 100));
+    final expanded = math.max(kToolbarHeight, painter.height + Gap.l);
+    painter.dispose();
+
+    return SliverAppBar(
+      pinned: true,
+      automaticallyImplyLeading: false,
+      expandedHeight: expanded,
+      collapsedHeight: kToolbarHeight,
+      backgroundColor: theme.colorScheme.surface,
+      scrolledUnderElevation: 0,
+      shape: const Border(),
+      actionsPadding: const EdgeInsetsDirectional.only(end: Gap.l),
+      actions: [
+        SquareIconButton(
+          tooltip: l10n.settingsTitle,
+          icon: Icons.settings_outlined,
+          onPressed: () => context.push('/settings'),
+        ),
+      ],
+      flexibleSpace: LayoutBuilder(
+        builder: (context, c) {
+          final min = kToolbarHeight + top;
+          final max = expanded + top;
+          final t = max <= min
+              ? 1.0
+              : (1 - (c.maxHeight - min) / (max - min)).clamp(0.0, 1.0);
+          return Stack(
+            children: [
+              PositionedDirectional(
+                start: Gap.l,
+                end: Gap.l + minTouchTarget + Gap.s,
+                top: top,
+                bottom: 0,
+                child: Opacity(
+                  opacity: 1 - t,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Semantics(
+                      header: true,
+                      child: Text(l10n.homeHeadline, style: style),
+                    ),
+                  ),
+                ),
+              ),
+              PositionedDirectional(
+                start: Gap.l,
+                end: Gap.l + minTouchTarget + Gap.s,
+                top: top,
+                height: kToolbarHeight,
+                child: Opacity(
+                  opacity: t,
+                  child: Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: Text(
+                      appName,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.appBarTheme.titleTextStyle,
+                    ),
+                  ),
+                ),
+              ),
+              // A thin divider once collapsed.
+              Positioned(
+                left: 0,
+                right: 0,
+                bottom: 0,
+                child: Opacity(
+                  opacity: t,
+                  child: Divider(height: 1, color: theme.colorScheme.outline),
+                ),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
+}

@@ -158,6 +158,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTitle => 'Calculators';
 
   @override
+  String get homeHeadline => 'What do you want to work out?';
+
+  @override
   String get searchHint => 'Search calculators';
 
   @override
@@ -166,7 +169,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get favouritesTitle => 'Favourites';
+  String get favouritesTitle => 'Pinned';
+
+  @override
+  String get categoryAll => 'All';
 
   @override
   String get favouriteAdd => 'Add to favourites';
@@ -594,14 +600,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loanHeroLabel => 'Monthly instalment';
 
   @override
-  String loanHeroSub(int count) {
+  String loanHeroSub(int count, String total) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count months',
       one: '1 month',
     );
-    return 'for $_temp0';
+    return 'for $_temp0 · total $total';
+  }
+
+  @override
+  String loanDonutSemantics(String principal, String interest) {
+    return 'Principal $principal percent, interest $interest percent';
+  }
+
+  @override
+  String get loanBalanceTitle => 'Balance over time';
+
+  @override
+  String get loanBalanceStart => 'Year 1';
+
+  @override
+  String loanBalanceEnd(int count) {
+    return 'Year $count';
+  }
+
+  @override
+  String loanBalanceSemantics(String start, String end, int count) {
+    return 'Balance over time: $start at the start, $end after year $count';
   }
 
   @override

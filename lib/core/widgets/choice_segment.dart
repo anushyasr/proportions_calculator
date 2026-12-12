@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_spacing.dart';
+
 /// One option of a [ChoiceSegment].
 class ChoiceOption<T> {
   const ChoiceOption(this.value, this.label, {this.icon});
@@ -8,7 +10,8 @@ class ChoiceOption<T> {
   final IconData? icon;
 }
 
-/// The themed segmented control used to pick a mode.
+/// The themed segmented control used to pick a mode: a pill track with a
+/// `primary` pill on the selected segment (44 dp or taller).
 class ChoiceSegment<T> extends StatelessWidget {
   const ChoiceSegment({
     required this.options,
@@ -27,26 +30,75 @@ class ChoiceSegment<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SegmentedButton<T>(
-      showSelectedIcon: false,
-      style: compact
-          ? const ButtonStyle(
-              minimumSize: WidgetStatePropertyAll(Size(0, 48)),
-              padding: WidgetStatePropertyAll(
-                EdgeInsets.symmetric(horizontal: 4),
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainer,
+        borderRadius: BorderRadius.circular(Radii.pill),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(Gap.xs),
+        child: Row(
+          children: [
+            for (final o in options)
+              Expanded(
+                child: Semantics(
+                  button: true,
+                  selected: o.value == selected,
+                  inMutuallyExclusiveGroup: true,
+                  child: Material(
+                    color: o.value == selected
+                        ? scheme.primary
+                        : Colors.transparent,
+                    shape: const StadiumBorder(),
+                    clipBehavior: Clip.antiAlias,
+                    child: InkWell(
+                      onTap: () => onChanged(o.value),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: compact ? 4 : Gap.m,
+                            vertical: Gap.xs,
+                          ),
+                          child: Center(
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (o.icon != null) ...[
+                                  Icon(
+                                    o.icon,
+                                    size: 18,
+                                    color: o.value == selected
+                                        ? scheme.onPrimary
+                                        : scheme.onSurface,
+                                  ),
+                                  const SizedBox(width: Gap.xs),
+                                ],
+                                Flexible(
+                                  child: Text(
+                                    o.label,
+                                    textAlign: TextAlign.center,
+                                    style: theme.textTheme.labelLarge?.copyWith(
+                                      color: o.value == selected
+                                          ? scheme.onPrimary
+                                          : scheme.onSurface,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            )
-          : null,
-      segments: [
-        for (final o in options)
-          ButtonSegment<T>(
-            value: o.value,
-            icon: o.icon == null ? null : Icon(o.icon),
-            label: Text(o.label, textAlign: TextAlign.center),
-          ),
-      ],
-      selected: {selected},
-      onSelectionChanged: (s) => onChanged(s.first),
+          ],
+        ),
+      ),
     );
   }
 }

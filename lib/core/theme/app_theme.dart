@@ -5,7 +5,7 @@ import 'app_colors.dart';
 import 'app_spacing.dart';
 import 'app_typography.dart';
 
-/// Light and dark themes. Calm, flat, neutral surfaces with one accent.
+/// Light and dark themes. "Soft · Berry": a grey page, borderless cards, one berry accent.
 abstract final class AppTheme {
   /// Transparent status and navigation bars with icons that contrast with
   /// the theme's surface.
@@ -24,71 +24,76 @@ abstract final class AppTheme {
     );
   }
 
+  /// Chip and icon-button fill: the card colour in light, a step up in dark.
+  static Color chipBackground(ColorScheme s) => s.brightness == Brightness.light
+      ? s.surfaceContainerLowest
+      : s.surfaceContainer;
+
   static ThemeData get light => _build(_lightScheme, AppColors.light);
   static ThemeData get dark => _build(_darkScheme, AppColors.dark);
 
   static const _lightScheme = ColorScheme(
     brightness: Brightness.light,
-    primary: Color(0xFF2F54EB),
+    primary: Color(0xFFA0185E),
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFE5EAFF),
-    onPrimaryContainer: Color(0xFF0F2280),
-    secondary: Color(0xFF2F54EB),
+    primaryContainer: Color(0xFFFFE0EF),
+    onPrimaryContainer: Color(0xFF6E0F40),
+    secondary: Color(0xFFA0185E),
     onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFE5EAFF),
-    onSecondaryContainer: Color(0xFF0F2280),
+    secondaryContainer: Color(0xFFFFE0EF),
+    onSecondaryContainer: Color(0xFF6E0F40),
     error: Color(0xFFC5302E),
     onError: Color(0xFFFFFFFF),
     errorContainer: Color(0xFFFDE4E3),
     onErrorContainer: Color(0xFFC5302E),
-    surface: Color(0xFFF6F7FB),
-    onSurface: Color(0xFF0E1525),
-    onSurfaceVariant: Color(0xFF5B6478),
-    outline: Color(0xFFD9DEEA),
-    outlineVariant: Color(0xFFD9DEEA),
+    surface: Color(0xFFF5F5F7),
+    onSurface: Color(0xFF16151F),
+    onSurfaceVariant: Color(0xFF6B6880),
+    outline: Color(0xFFE4E2EA),
+    outlineVariant: Color(0xFFE4E2EA),
     surfaceContainerLowest: Color(0xFFFFFFFF),
     surfaceContainerLow: Color(0xFFFFFFFF),
-    surfaceContainer: Color(0xFFEEF1F8),
-    surfaceContainerHigh: Color(0xFFEEF1F8),
-    surfaceContainerHighest: Color(0xFFEEF1F8),
+    surfaceContainer: Color(0xFFF0EFF4),
+    surfaceContainerHigh: Color(0xFFF0EFF4),
+    surfaceContainerHighest: Color(0xFFE9E7EF),
     surfaceTint: Colors.transparent,
     shadow: Color(0xFF000000),
     scrim: Color(0xFF000000),
-    inverseSurface: Color(0xFF0E1525),
-    onInverseSurface: Color(0xFFF6F7FB),
-    inversePrimary: Color(0xFF8EA6FF),
+    inverseSurface: Color(0xFF16151F),
+    onInverseSurface: Color(0xFFF5F5F7),
+    inversePrimary: Color(0xFFFF8CC6),
   );
 
   static const _darkScheme = ColorScheme(
     brightness: Brightness.dark,
-    primary: Color(0xFF8EA6FF),
-    onPrimary: Color(0xFF0A1A66),
-    primaryContainer: Color(0xFF22336F),
-    onPrimaryContainer: Color(0xFFDCE3FF),
-    secondary: Color(0xFF8EA6FF),
-    onSecondary: Color(0xFF0A1A66),
-    secondaryContainer: Color(0xFF22336F),
-    onSecondaryContainer: Color(0xFFDCE3FF),
+    primary: Color(0xFFFF8CC6),
+    onPrimary: Color(0xFF4D0A2E),
+    primaryContainer: Color(0xFF5C1238),
+    onPrimaryContainer: Color(0xFFFFD9EB),
+    secondary: Color(0xFFFF8CC6),
+    onSecondary: Color(0xFF4D0A2E),
+    secondaryContainer: Color(0xFF5C1238),
+    onSecondaryContainer: Color(0xFFFFD9EB),
     error: Color(0xFFFF8A80),
     onError: Color(0xFF0B0F19),
     errorContainer: Color(0xFF4A1A1A),
     onErrorContainer: Color(0xFFFF8A80),
-    surface: Color(0xFF0B0F19),
-    onSurface: Color(0xFFE8ECF5),
-    onSurfaceVariant: Color(0xFF9AA3B8),
-    outline: Color(0xFF2A3247),
-    outlineVariant: Color(0xFF2A3247),
-    surfaceContainerLowest: Color(0xFF121826),
-    surfaceContainerLow: Color(0xFF121826),
-    surfaceContainer: Color(0xFF1A2133),
-    surfaceContainerHigh: Color(0xFF1A2133),
-    surfaceContainerHighest: Color(0xFF1A2133),
+    surface: Color(0xFF141218),
+    onSurface: Color(0xFFF3EFF6),
+    onSurfaceVariant: Color(0xFFB4ADC0),
+    outline: Color(0xFF3A3542),
+    outlineVariant: Color(0xFF3A3542),
+    surfaceContainerLowest: Color(0xFF1E1B23),
+    surfaceContainerLow: Color(0xFF1E1B23),
+    surfaceContainer: Color(0xFF2A2630),
+    surfaceContainerHigh: Color(0xFF2A2630),
+    surfaceContainerHighest: Color(0xFF332E3A),
     surfaceTint: Colors.transparent,
     shadow: Color(0xFF000000),
     scrim: Color(0xFF000000),
-    inverseSurface: Color(0xFFE8ECF5),
-    onInverseSurface: Color(0xFF0B0F19),
-    inversePrimary: Color(0xFF2F54EB),
+    inverseSurface: Color(0xFFF3EFF6),
+    onInverseSurface: Color(0xFF141218),
+    inversePrimary: Color(0xFFA0185E),
   );
 
   static ThemeData _build(ColorScheme s, AppColors colors) {
@@ -130,7 +135,11 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         elevation: 0,
         centerTitle: false,
-        titleTextStyle: text.titleLarge,
+        titleTextStyle: text.titleLarge?.copyWith(
+          fontWeight: FontWeight.w800,
+          fontVariations: const [FontVariation('wght', 800)],
+          color: s.onSurface,
+        ),
         systemOverlayStyle: overlayStyle(s.brightness),
       ),
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -145,7 +154,6 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Radii.card),
-          side: BorderSide(color: s.outline),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -201,19 +209,18 @@ abstract final class AppTheme {
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
         style: ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size(64, minTouchTarget)),
+          minimumSize: const WidgetStatePropertyAll(Size(64, 44)),
           shape: const WidgetStatePropertyAll(StadiumBorder()),
-          side: WidgetStatePropertyAll(BorderSide(color: s.outline)),
+          side: const WidgetStatePropertyAll(BorderSide.none),
           textStyle: WidgetStatePropertyAll(text.labelLarge),
           backgroundColor: WidgetStateProperty.resolveWith(
             (st) => st.contains(WidgetState.selected)
-                ? s.primaryContainer
+                ? s.primary
                 : Colors.transparent,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
-            (st) => st.contains(WidgetState.selected)
-                ? s.onPrimaryContainer
-                : s.onSurface,
+            (st) =>
+                st.contains(WidgetState.selected) ? s.onPrimary : s.onSurface,
           ),
         ),
       ),
@@ -234,13 +241,12 @@ abstract final class AppTheme {
       ),
       chipTheme: ChipThemeData(
         shape: const StadiumBorder(),
-        side: BorderSide(color: s.outline),
-        backgroundColor: Colors.transparent,
-        selectedColor: s.primaryContainer,
+        side: BorderSide.none,
+        backgroundColor: chipBackground(s),
+        selectedColor: s.primary,
+        checkmarkColor: s.onPrimary,
         labelStyle: text.labelLarge?.copyWith(color: s.onSurface),
-        secondaryLabelStyle: text.labelLarge?.copyWith(
-          color: s.onPrimaryContainer,
-        ),
+        secondaryLabelStyle: text.labelLarge?.copyWith(color: s.onPrimary),
         padding: const EdgeInsets.symmetric(horizontal: Gap.s),
       ),
       dividerTheme: DividerThemeData(color: s.outline, thickness: 1, space: 1),
@@ -270,7 +276,6 @@ abstract final class AppTheme {
         contentTextStyle: text.bodyMedium,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(Radii.card),
-          side: BorderSide(color: s.outline),
         ),
       ),
       listTileTheme: ListTileThemeData(

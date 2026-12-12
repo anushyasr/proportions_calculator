@@ -167,10 +167,10 @@ void main() {
   testWidgets('the five quick chips share one line at 412 dp', (t) async {
     // Tests draw with a square test font unless the real one is loaded; the
     // chips only fit with real glyph widths.
-    final inter = FontLoader('Inter')
-      ..addFont(rootBundle.load('assets/fonts/InterVariable.ttf'));
+    final font = FontLoader('PlusJakartaSans')
+      ..addFont(rootBundle.load('assets/fonts/PlusJakartaSans-Variable.ttf'));
     await t.runAsync(() async {
-      await inter.load();
+      await font.load();
       await Future<void>.delayed(const Duration(milliseconds: 100));
     });
     await t.pump();

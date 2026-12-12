@@ -14,7 +14,9 @@ import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/inline_message.dart';
 import '../../core/widgets/result_hero.dart';
 import '../../core/widgets/section_card.dart';
+import '../../core/widgets/square_icon_button.dart';
 import '../../core/widgets/stat_tile.dart';
+import '../../core/tools/tool_category.dart';
 
 /// Debug-only: every shared component in every variant and state. Strings
 /// here are intentionally not localised (developer tool, never shipped).
@@ -57,21 +59,59 @@ class _ComponentGalleryState extends State<ComponentGallery> {
           const SectionCard(child: Text('No title')),
 
           h('ResultHero'),
-          SectionCard(
-            child: Column(
-              children: [
-                ResultHero(
-                  label: 'Monthly instalment',
-                  value: f.currencyAmount(8678.23),
-                  subLine: 'for 240 months',
-                ),
-                const Divider(height: Gap.xxl),
-                ResultHero(
-                  label: 'Very large value',
-                  value: f.currencyAmount(123456789012.34),
-                ),
-              ],
+          ResultHero(
+            label: 'Monthly instalment',
+            value: f.currencyAmount(8678.23),
+            subLine: 'for 240 months · total ${f.currencyAmount(2082775.76)}',
+            trailing: const DonutChart.compact(
+              values: [48, 52],
+              semanticsLabel: 'Principal 48 percent, interest 52 percent',
             ),
+          ),
+          const SizedBox(height: Gap.m),
+          ResultHero(
+            label: 'New price',
+            value: f.currencyAmount(112.5),
+            badge: ChangeBadge(value: 12.5, text: f.signedPercent(12.5)),
+          ),
+          const SizedBox(height: Gap.m),
+          ResultHero(
+            label: 'Change',
+            value: f.signedPercent(-12.5),
+            valueIcon: Icons.arrow_downward,
+          ),
+          const SizedBox(height: Gap.m),
+          ResultHero(
+            label: 'Very large value',
+            value: f.currencyAmount(123456789012.34),
+          ),
+
+          h('Hero and tool-tint tokens'),
+          _Swatches(colors: colors),
+
+          h('App-bar icon buttons'),
+          Row(
+            children: [
+              SquareIconButton(
+                icon: Icons.arrow_back,
+                tooltip: 'Back',
+                onPressed: () {},
+              ),
+              const SizedBox(width: Gap.s),
+              SquareIconButton(
+                icon: Icons.star_outline,
+                selectedIcon: Icons.star,
+                isSelected: true,
+                tooltip: 'Favourite',
+                onPressed: () {},
+              ),
+              const SizedBox(width: Gap.s),
+              SquareIconButton(
+                icon: Icons.settings_outlined,
+                tooltip: 'Settings',
+                onPressed: () {},
+              ),
+            ],
           ),
 
           h('StatRow (2, 3 and 4 tiles)'),
@@ -82,11 +122,13 @@ class _ComponentGalleryState extends State<ComponentGallery> {
                 StatRow(
                   children: [
                     StatTile(
-                      label: 'Principal',
+                      dot: colors.chartColor(0),
+                      label: 'Principal · 48%',
                       value: f.currencyAmount(1000000),
                     ),
                     StatTile(
-                      label: 'Interest',
+                      dot: colors.chartColor(2),
+                      label: 'Interest · 52%',
                       value: f.currencyAmount(1082775.76),
                     ),
                   ],
@@ -251,8 +293,15 @@ class _ComponentGalleryState extends State<ComponentGallery> {
               TextButton(onPressed: () {}, child: const Text('Text')),
               const Chip(label: Text('Chip')),
               ChoiceChip(
-                label: const Text('Selected'),
+                label: const Text('All'),
                 selected: true,
+                showCheckmark: false,
+                labelStyle: TextStyle(color: theme.colorScheme.onPrimary),
+                onSelected: (_) {},
+              ),
+              ChoiceChip(
+                label: const Text('Loans'),
+                selected: false,
                 showCheckmark: false,
                 onSelected: (_) {},
               ),
@@ -391,6 +440,88 @@ class _LayoutDemo extends StatelessWidget {
         ),
         results: block('Results', 200),
       ),
+    );
+  }
+}
+
+/// Swatches of the hero tokens and the four tool tints.
+class _Swatches extends StatelessWidget {
+  const _Swatches({required this.colors});
+
+  final AppColors colors;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    Widget chip(String label, Color bg, Color fg) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: Gap.m, vertical: Gap.s),
+      decoration: BoxDecoration(
+        color: bg,
+        borderRadius: BorderRadius.circular(Radii.input),
+      ),
+      child: Text(
+        label,
+        style: theme.textTheme.labelMedium?.copyWith(color: fg),
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: Gap.s,
+          runSpacing: Gap.s,
+          children: [
+            chip('heroContainer / onHero', colors.heroContainer, colors.onHero),
+            chip('onHeroMuted', colors.heroContainer, colors.onHeroMuted),
+            chip('heroTrack', colors.heroTrack, colors.onHero),
+            chip('heroRing', colors.heroRing, colors.heroContainer),
+          ],
+        ),
+        const SizedBox(height: Gap.m),
+        for (final c in ToolCategory.values) ...[
+          Builder(
+            builder: (context) {
+              final t = colors.tint(c);
+              return Container(
+                padding: const EdgeInsets.all(Gap.m),
+                decoration: BoxDecoration(
+                  color: t.tile,
+                  borderRadius: BorderRadius.circular(Radii.tile),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 42,
+                      height: 42,
+                      decoration: BoxDecoration(
+                        color: t.badge,
+                        borderRadius: BorderRadius.circular(Radii.iconButton),
+                      ),
+                      child: Icon(c.icon, color: t.onBadge),
+                    ),
+                    const SizedBox(width: Gap.m),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(c.name, style: theme.textTheme.titleMedium),
+                          Text(
+                            'Muted description text',
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: t.onTileMuted,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: Gap.s),
+        ],
+      ],
     );
   }
 }
