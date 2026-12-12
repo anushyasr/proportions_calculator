@@ -3,8 +3,8 @@ import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
-import '../../../core/format/number_format.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/settings/settings_scope.dart';
+import '../../../core/theme/app_colors.dart';
 import '../domain/emi.dart' as domain;
 
 class EmiScreen extends StatefulWidget {
@@ -23,9 +23,6 @@ class _EmiScreenState extends State<EmiScreen> {
   bool _showSchedule = false;
 
   domain.EmiOutcome? _outcome;
-
-  static const Color principalColor = Color(0xFF0284C7); // Sky Blue
-  static const Color interestColor = Color(0xFFF59E0B); // Amber
 
   @override
   void initState() {
@@ -74,6 +71,12 @@ class _EmiScreenState extends State<EmiScreen> {
         outcome is domain.EmiFailure &&
         outcome.error == domain.EmiError.monthsTooMany;
     final schedule = result?.schedule ?? const <domain.EmiInstalment>[];
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final colors = context.appColors;
+    final f = context.numberFormat;
+    final principalColor = colors.chartColor(0);
+    final interestColor = colors.chartColor(2);
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
@@ -93,10 +96,7 @@ class _EmiScreenState extends State<EmiScreen> {
                     ),
                     decoration: const InputDecoration(
                       labelText: 'Principal Amount *',
-                      prefixIcon: Icon(
-                        Icons.payments_outlined,
-                        color: AppTheme.primaryBlue,
-                      ),
+                      prefixIcon: Icon(Icons.payments_outlined),
                     ),
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
@@ -110,10 +110,7 @@ class _EmiScreenState extends State<EmiScreen> {
                     ),
                     decoration: const InputDecoration(
                       labelText: 'Interest Rate % (per annum) *',
-                      prefixIcon: Icon(
-                        Icons.percent,
-                        color: AppTheme.primaryBlue,
-                      ),
+                      prefixIcon: Icon(Icons.percent),
                     ),
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
@@ -130,10 +127,7 @@ class _EmiScreenState extends State<EmiScreen> {
                             labelText: _isTenureInYears
                                 ? 'Tenure (Years) *'
                                 : 'Tenure (Months) *',
-                            prefixIcon: const Icon(
-                              Icons.calendar_month,
-                              color: AppTheme.primaryBlue,
-                            ),
+                            prefixIcon: const Icon(Icons.calendar_month),
                           ),
                           inputFormatters: [
                             FilteringTextInputFormatter.digitsOnly,
@@ -148,22 +142,18 @@ class _EmiScreenState extends State<EmiScreen> {
                           _calculate();
                         },
                         borderRadius: BorderRadius.circular(12),
-                        selectedColor: Colors.white,
-                        fillColor: AppTheme.primaryBlue,
-                        color: AppTheme.primaryBlue,
+                        selectedColor: cs.onPrimaryContainer,
+                        fillColor: cs.primaryContainer,
+                        color: cs.onSurface,
+                        borderColor: cs.outline,
+                        selectedBorderColor: cs.outline,
                         constraints: const BoxConstraints(
                           minHeight: 48,
                           minWidth: 50,
                         ),
-                        children: const [
-                          Text(
-                            'Yr',
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
-                          Text(
-                            'Mo',
-                            style: TextStyle(fontWeight: FontWeight.bold),
-                          ),
+                        children: [
+                          Text('Yr', style: theme.textTheme.labelLarge),
+                          Text('Mo', style: theme.textTheme.labelLarge),
                         ],
                       ),
                     ],
@@ -173,14 +163,8 @@ class _EmiScreenState extends State<EmiScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton.icon(
                       onPressed: _reset,
-                      icon: const Icon(
-                        Icons.clear_all,
-                        color: Color(0xFF64748B),
-                      ),
-                      label: const Text(
-                        'Reset',
-                        style: TextStyle(color: Color(0xFF64748B)),
-                      ),
+                      icon: const Icon(Icons.clear_all),
+                      label: const Text('Reset'),
                     ),
                   ),
                 ],
@@ -188,15 +172,12 @@ class _EmiScreenState extends State<EmiScreen> {
             ),
           ),
           if (tooLong)
-            const Padding(
-              padding: EdgeInsets.only(bottom: 12),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
               child: Text(
                 'Tenure can be at most 600 months (50 years).',
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: Colors.redAccent,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: theme.textTheme.labelLarge?.copyWith(color: colors.loss),
               ),
             ),
           const SizedBox(height: 14),
@@ -208,24 +189,19 @@ class _EmiScreenState extends State<EmiScreen> {
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
                   children: [
-                    const Text(
+                    Text(
                       'MONTHLY REPAYMENT (EMI)',
-                      style: TextStyle(
-                        color: Color(0xFF64748B),
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        letterSpacing: 0.5,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: cs.onSurfaceVariant,
                       ),
                     ),
                     const SizedBox(height: 4),
                     FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Text(
-                        formatAmount(result.emi),
-                        style: const TextStyle(
-                          color: AppTheme.primaryBlue,
-                          fontSize: 32,
-                          fontWeight: FontWeight.w900,
+                        f.currencyAmount(result.emi),
+                        style: theme.textTheme.displaySmall?.copyWith(
+                          color: cs.primary,
                         ),
                       ),
                     ),
@@ -254,23 +230,23 @@ class _EmiScreenState extends State<EmiScreen> {
                               _LegendTile(
                                 color: principalColor,
                                 title: 'Principal Amount',
-                                percentage: formatPlain(
+                                percentage: f.plain(
                                   result.principal / result.totalPayment * 100,
                                   maxDecimals: 1,
                                 ),
-                                amount: formatAmount(result.principal),
+                                amount: f.currencyAmount(result.principal),
                               ),
                               const SizedBox(height: 10),
                               _LegendTile(
                                 color: interestColor,
                                 title: 'Total Interest',
-                                percentage: formatPlain(
+                                percentage: f.plain(
                                   result.totalInterest /
                                       result.totalPayment *
                                       100,
                                   maxDecimals: 1,
                                 ),
-                                amount: formatAmount(result.totalInterest),
+                                amount: f.currencyAmount(result.totalInterest),
                               ),
                             ],
                           ),
@@ -283,12 +259,9 @@ class _EmiScreenState extends State<EmiScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        Text(
                           'Total Amount Payable:',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.textDark,
-                          ),
+                          style: theme.textTheme.titleSmall,
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -296,11 +269,9 @@ class _EmiScreenState extends State<EmiScreen> {
                             fit: BoxFit.scaleDown,
                             alignment: Alignment.centerRight,
                             child: Text(
-                              formatAmount(result.totalPayment),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                                fontSize: 16,
-                                color: AppTheme.primaryBlue,
+                              f.currencyAmount(result.totalPayment),
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: cs.primary,
                               ),
                             ),
                           ),
@@ -326,11 +297,6 @@ class _EmiScreenState extends State<EmiScreen> {
                     ? 'Hide Repayment Schedule'
                     : 'View Repayment Schedule',
               ),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: AppTheme.primaryBlue,
-                side: const BorderSide(color: AppTheme.primaryBlue, width: 1.5),
-                padding: const EdgeInsets.symmetric(vertical: 12),
-              ),
             ),
             const SizedBox(height: 12),
 
@@ -341,13 +307,9 @@ class _EmiScreenState extends State<EmiScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Repayment Schedule',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                          color: AppTheme.primaryBlue,
-                        ),
+                        style: theme.textTheme.titleMedium,
                       ),
                       const SizedBox(height: 8),
                       SingleChildScrollView(
@@ -355,29 +317,29 @@ class _EmiScreenState extends State<EmiScreen> {
                         child: DataTable(
                           columnSpacing: 22,
                           headingRowHeight: 38,
-                          columns: const [
+                          columns: [
                             DataColumn(
                               label: Text(
                                 '#',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                                style: theme.textTheme.labelLarge,
                               ),
                             ),
                             DataColumn(
                               label: Text(
                                 'Principal',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                                style: theme.textTheme.labelLarge,
                               ),
                             ),
                             DataColumn(
                               label: Text(
                                 'Interest',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                                style: theme.textTheme.labelLarge,
                               ),
                             ),
                             DataColumn(
                               label: Text(
                                 'Balance',
-                                style: TextStyle(fontWeight: FontWeight.bold),
+                                style: theme.textTheme.labelLarge,
                               ),
                             ),
                           ],
@@ -387,15 +349,17 @@ class _EmiScreenState extends State<EmiScreen> {
                                 DataCell(
                                   Text(
                                     'M${row.month}',
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                    style: theme.textTheme.labelLarge,
                                   ),
                                 ),
-                                DataCell(Text(formatAmount(row.principalPart))),
-                                DataCell(Text(formatAmount(row.interestPart))),
                                 DataCell(
-                                  Text(formatAmount(row.closingBalance)),
+                                  Text(f.currencyAmount(row.principalPart)),
+                                ),
+                                DataCell(
+                                  Text(f.currencyAmount(row.interestPart)),
+                                ),
+                                DataCell(
+                                  Text(f.currencyAmount(row.closingBalance)),
                                 ),
                               ],
                             );
@@ -428,6 +392,7 @@ class _LegendTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Row(
       children: [
         Container(
@@ -442,10 +407,8 @@ class _LegendTile extends StatelessWidget {
             children: [
               Text(
                 '$title ($percentage%)',
-                style: const TextStyle(
-                  fontSize: 11,
-                  color: Color(0xFF64748B),
-                  fontWeight: FontWeight.w600,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
@@ -453,14 +416,7 @@ class _LegendTile extends StatelessWidget {
               FittedBox(
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
-                child: Text(
-                  amount,
-                  style: const TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.bold,
-                    color: AppTheme.textDark,
-                  ),
-                ),
+                child: Text(amount, style: theme.textTheme.labelLarge),
               ),
             ],
           ),

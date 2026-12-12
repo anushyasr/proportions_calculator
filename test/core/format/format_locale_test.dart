@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:intl/intl.dart';
 import 'package:proportions_calculator/core/format/format_locale.dart';
-import 'package:proportions_calculator/core/format/number_format.dart';
+import 'package:proportions_calculator/core/format/app_number_format.dart';
 
 class _Case {
   const _Case(
@@ -36,12 +35,13 @@ void main() {
     test(c.tag, () {
       final l = resolveFormatLocale(c.tag);
       expect(l, c.locale);
+      final f = AppNumberFormat.resolve(deviceLocale: c.tag);
       final out = {
-        'amount': formatAmount(2500000, locale: l),
-        'plus': formatSignedPercent(5, locale: l),
-        'minus': formatSignedPercent(-3.1, locale: l),
-        'tiny': formatSignedPercent(-0.001, locale: l),
-        'plain': formatPlain(2.5, locale: l),
+        'amount': f.amount(2500000),
+        'plus': f.signedPercent(5),
+        'minus': f.signedPercent(-3.1),
+        'tiny': f.signedPercent(-0.001),
+        'plain': f.plain(2.5),
       };
       out.forEach((k, v) {
         expect(latin.hasMatch(v), isTrue, reason: '$k=$v');
@@ -57,16 +57,6 @@ void main() {
     });
   }
 
-  test(
-    'works as Intl.defaultLocale for formatters without explicit locale',
-    () {
-      final old = Intl.defaultLocale;
-      addTearDown(() => Intl.defaultLocale = old);
-      Intl.defaultLocale = resolveFormatLocale('mr-IN');
-      expect(formatSignedPercent(-12.5), '−12.50%');
-    },
-  );
-
   test('never throws on junk', () {
     for (final t in ['', 'x', '---', 'und', 'zz_ZZ_ZZ']) {
       expect(() => resolveFormatLocale(t), returnsNormally);
@@ -74,7 +64,8 @@ void main() {
   });
 
   test('zero after rounding has no sign', () {
-    expect(formatSignedAmount(-0.004, locale: 'en'), '0.00');
-    expect(formatSignedAmount(-0.005, locale: 'en'), '−0.01');
+    final f = AppNumberFormat.resolve(deviceLocale: 'en-US');
+    expect(f.signedAmount(-0.004), '0.00');
+    expect(f.signedAmount(-0.005), '\u22120.01');
   });
 }

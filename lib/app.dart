@@ -1,21 +1,44 @@
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 
+import 'core/app_info.dart';
+import 'core/settings/settings_controller.dart';
+import 'core/settings/settings_scope.dart';
 import 'core/theme/app_theme.dart';
+import 'features/settings/settings_screen.dart';
+import 'l10n/app_localizations.dart';
 import 'features/emi/presentation/emi_screen.dart';
 import 'features/proportion/presentation/proportion_screen.dart';
 import 'features/split/presentation/split_screen.dart';
 import 'features/stock_change/presentation/stock_change_screen.dart';
 
 class FinancialCalculatorApp extends StatelessWidget {
-  const FinancialCalculatorApp({super.key});
+  const FinancialCalculatorApp({required this.settings, super.key});
+
+  final SettingsController settings;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Stock & Finance Calculator',
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.lightTheme,
-      home: const MainNavigationScreen(),
+    return SettingsScope(
+      controller: settings,
+      child: Builder(
+        builder: (context) => MaterialApp(
+          onGenerateTitle: (_) => appName,
+          title: appName,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: context.settings.themeMode,
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const MainNavigationScreen(),
+        ),
+      ),
     );
   }
 }
@@ -52,10 +75,16 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
         appBar: AppBar(
-          title: Text(
-            _titles[_currentIndex],
-            style: const TextStyle(fontWeight: FontWeight.bold),
-          ),
+          title: Text(_titles[_currentIndex]),
+          actions: [
+            IconButton(
+              tooltip: AppLocalizations.of(context).settingsTitle,
+              icon: const Icon(Icons.settings_outlined),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+              ),
+            ),
+          ],
         ),
         body: IndexedStack(index: _currentIndex, children: _pages),
         bottomNavigationBar: BottomNavigationBar(

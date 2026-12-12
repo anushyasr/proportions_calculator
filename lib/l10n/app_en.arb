@@ -1,0 +1,87 @@
+{
+  "@@locale": "en",
+
+  "settingsTitle": "Settings",
+  "@settingsTitle": {"description": "Title of the settings screen and its entry-point button tooltip."},
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {"description": "Settings section heading for theme."},
+  "settingsTheme": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "settingsNumbersCurrency": "Numbers & currency",
+  "@settingsNumbersCurrency": {"description": "Settings section heading."},
+  "settingsCurrency": "Currency",
+  "currencyAuto": "Auto",
+  "currencyNone": "None",
+  "currencyAutoValue": "Auto ({code})",
+  "@currencyAutoValue": {
+    "description": "Currency setting when it follows the device region.",
+    "placeholders": {"code": {"type": "String", "example": "GBP"}}
+  },
+  "currencyNoneValue": "None (no symbol)",
+  "currencySearchHint": "Search currency",
+  "currencyNoResults": "No matching currency",
+  "settingsNumberFormat": "Number format",
+  "numberFormatAuto": "Auto (device)",
+  "numberFormatAutoValue": "Auto ({example})",
+  "@numberFormatAutoValue": {
+    "description": "Number format setting when it follows the device locale.",
+    "placeholders": {"example": {"type": "String", "example": "1,234,567.89"}}
+  },
+  "settingsDecimals": "Decimal places",
+  "decimalsAuto": "Auto (currency standard)",
+  "decimalsAutoValue": "Auto ({count})",
+  "@decimalsAutoValue": {
+    "description": "Decimal places setting when it follows the currency.",
+    "placeholders": {"count": {"type": "int", "example": "2"}}
+  },
+  "settingsPreview": "Preview: {sample}",
+  "@settingsPreview": {
+    "description": "Live preview line under the number settings.",
+    "placeholders": {"sample": {"type": "String", "example": "$1,234,567.89 · +12.50%"}}
+  },
+  "settingsAbout": "About",
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "description": "App version line in About.",
+    "placeholders": {"version": {"type": "String", "example": "2.0.0 (11)"}}
+  },
+  "aboutLicences": "Open-source licences",
+  "aboutPrivacy": "All calculations happen on your device. No data is collected.",
+  "settingsGallery": "Component gallery",
+  "@settingsGallery": {"description": "Debug-only entry in settings."},
+
+  "actionCopy": "Copy",
+  "actionCopied": "Copied",
+  "actionCopyValue": "Copy {label}",
+  "@actionCopyValue": {
+    "description": "Accessibility label of a copy button.",
+    "placeholders": {"label": {"type": "String", "example": "Monthly instalment"}}
+  },
+  "actionClear": "Clear",
+  "actionClose": "Close",
+
+  "errorMin": "Must be at least {min}",
+  "@errorMin": {"placeholders": {"min": {"type": "String", "example": "0"}}},
+  "errorMax": "Must be at most {max}",
+  "@errorMax": {"placeholders": {"max": {"type": "String", "example": "100"}}},
+  "errorNotNumber": "That isn't a number",
+  "@errorNotNumber": {"description": "Shown when pasted text contains no number."},
+
+  "emptyStateHint": "Enter values to see the result",
+  "changeUp": "Up",
+  "changeDown": "Down",
+  "changeFlat": "No change",
+  "@changeUp": {"description": "Accessibility label of the arrow in a gain badge."},
+  "@changeDown": {"description": "Accessibility label of the arrow in a loss badge."},
+  "@changeFlat": {"description": "Accessibility label of a zero-change badge."},
+  "messageInfo": "Information",
+  "messageWarning": "Warning",
+  "messageError": "Error",
+  "chartShare": "{label}: {percent}",
+  "@chartShare": {
+    "description": "Accessibility label of a donut chart segment.",
+    "placeholders": {"label": {"type": "String", "example": "Interest"}, "percent": {"type": "String", "example": "35.2%"}}
+  }
+}

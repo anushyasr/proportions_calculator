@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
-import '../../../core/format/number_format.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/settings/settings_scope.dart';
+import '../../../core/theme/app_colors.dart';
 import '../domain/split.dart' as domain;
 
 class SplitScreen extends StatefulWidget {
@@ -83,6 +83,10 @@ class _SplitScreenState extends State<SplitScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final colors = context.appColors;
+    final f = context.numberFormat;
     final total = double.tryParse(_totalController.text) ?? 0;
     final inputs = _partControllers
         .map((c) => double.tryParse(c.text) ?? 0)
@@ -95,7 +99,7 @@ class _SplitScreenState extends State<SplitScreen> {
     var warningMessage = '';
     if (result != null && !result.isBalanced) {
       warningMessage =
-          'Total is ${formatPlain(result.percentSum, maxDecimals: 2)}%. Adjust values to equal 100%.';
+          'Total is ${f.plain(result.percentSum, maxDecimals: 2)}%. Adjust values to equal 100%.';
     }
 
     return SingleChildScrollView(
@@ -138,10 +142,7 @@ class _SplitScreenState extends State<SplitScreen> {
                 decoration: const InputDecoration(
                   labelText: 'Total Pool / Amount to Split',
                   hintText: 'e.g. 1000.00',
-                  prefixIcon: Icon(
-                    Icons.account_balance_wallet_outlined,
-                    color: AppTheme.primaryBlue,
-                  ),
+                  prefixIcon: Icon(Icons.account_balance_wallet_outlined),
                 ),
                 inputFormatters: [
                   FilteringTextInputFormatter.allow(_numPattern),
@@ -164,19 +165,12 @@ class _SplitScreenState extends State<SplitScreen> {
                         _isPercentageMode
                             ? 'Percentage Breakdown'
                             : 'Share Weights / Ratios',
-                        style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: AppTheme.textDark,
-                        ),
+                        style: theme.textTheme.titleMedium,
                       ),
                       OutlinedButton.icon(
                         onPressed: _addPart,
                         icon: const Icon(Icons.add, size: 16),
                         label: const Text('Add Share'),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppTheme.primaryBlue,
-                        ),
                       ),
                     ],
                   ),
@@ -190,7 +184,7 @@ class _SplitScreenState extends State<SplitScreen> {
                     itemBuilder: (context, i) {
                       final valText =
                           (result != null && i < result.shares.length)
-                          ? formatAmount(result.shares[i].amount)
+                          ? f.currencyAmount(result.shares[i].amount)
                           : '--';
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 10.0),
@@ -226,7 +220,7 @@ class _SplitScreenState extends State<SplitScreen> {
                                   vertical: 12,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: AppTheme.lightBg,
+                                  color: cs.surfaceContainer,
                                   borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: FittedBox(
@@ -234,11 +228,8 @@ class _SplitScreenState extends State<SplitScreen> {
                                   alignment: Alignment.centerRight,
                                   child: Text(
                                     valText,
-                                    style: const TextStyle(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: 16,
-                                      color: AppTheme.primaryBlue,
-                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(color: cs.primary),
                                   ),
                                 ),
                               ),
@@ -247,8 +238,8 @@ class _SplitScreenState extends State<SplitScreen> {
                               icon: Icon(
                                 Icons.remove_circle_outline,
                                 color: _partControllers.length <= 2
-                                    ? Colors.grey
-                                    : Colors.redAccent,
+                                    ? cs.onSurfaceVariant
+                                    : colors.loss,
                               ),
                               onPressed: _partControllers.length <= 2
                                   ? null
@@ -266,10 +257,8 @@ class _SplitScreenState extends State<SplitScreen> {
                       padding: const EdgeInsets.only(top: 8.0),
                       child: Text(
                         warningMessage,
-                        style: const TextStyle(
-                          color: Colors.orange,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 12,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: colors.warning,
                         ),
                         textAlign: TextAlign.center,
                       ),
@@ -280,14 +269,8 @@ class _SplitScreenState extends State<SplitScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton.icon(
                       onPressed: _reset,
-                      icon: const Icon(
-                        Icons.clear_all,
-                        color: Color(0xFF64748B),
-                      ),
-                      label: const Text(
-                        'Reset',
-                        style: TextStyle(color: Color(0xFF64748B)),
-                      ),
+                      icon: const Icon(Icons.clear_all),
+                      label: const Text('Reset'),
                     ),
                   ),
                 ],

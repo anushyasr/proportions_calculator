@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
-import '../../../core/format/number_format.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/settings/settings_scope.dart';
+import '../../../core/theme/app_colors.dart';
 import '../domain/proportion.dart' as domain;
 
 class ProportionScreen extends StatefulWidget {
@@ -76,6 +76,11 @@ class _ProportionScreenState extends State<ProportionScreen> {
         }
     }
 
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final colors = context.appColors;
+    final f = context.numberFormat;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -92,7 +97,7 @@ class _ProportionScreenState extends State<ProportionScreen> {
                     final text = _controllers[i].text.isNotEmpty
                         ? _controllers[i].text
                         : (isMissing && result != null
-                              ? formatPlain(result, maxDecimals: 2)
+                              ? f.plain(result, maxDecimals: 2)
                               : '?');
 
                     return Row(
@@ -108,46 +113,36 @@ class _ProportionScreenState extends State<ProportionScreen> {
                             horizontal: 10,
                           ),
                           decoration: BoxDecoration(
-                            color: isMissing
-                                ? AppTheme.primaryBlue
-                                : AppTheme.lightBg,
+                            color: isMissing ? cs.primary : cs.surfaceContainer,
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
                             child: Text(
                               text,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: isMissing
-                                    ? Colors.white
-                                    : AppTheme.textDark,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: isMissing ? cs.onPrimary : cs.onSurface,
                               ),
                             ),
                           ),
                         ),
                         if (i == 0 || i == 2)
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 6),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
                             child: Text(
                               ':',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: Colors.grey,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: cs.onSurfaceVariant,
                               ),
                             ),
                           ),
                         if (i == 1)
-                          const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 8),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: Text(
                               '=',
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.primaryBlue,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: cs.primary,
                               ),
                             ),
                           ),
@@ -187,10 +182,8 @@ class _ProportionScreenState extends State<ProportionScreen> {
                       child: Text(
                         errorMessage,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                          color: Colors.redAccent,
-                          fontWeight: FontWeight.w600,
-                          fontSize: 13,
+                        style: theme.textTheme.labelLarge?.copyWith(
+                          color: colors.loss,
                         ),
                       ),
                     ),
@@ -199,15 +192,8 @@ class _ProportionScreenState extends State<ProportionScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton.icon(
                       onPressed: _reset,
-                      icon: const Icon(
-                        Icons.clear_all,
-                        size: 18,
-                        color: Color(0xFF64748B),
-                      ),
-                      label: const Text(
-                        'Reset',
-                        style: TextStyle(color: Color(0xFF64748B)),
-                      ),
+                      icon: const Icon(Icons.clear_all, size: 18),
+                      label: const Text('Reset'),
                     ),
                   ),
                 ],
@@ -220,9 +206,9 @@ class _ProportionScreenState extends State<ProportionScreen> {
           if (result != null && missingIndex != null)
             Container(
               decoration: BoxDecoration(
-                color: const Color(0xFFF1F5F9),
+                color: cs.surfaceContainer,
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFCBD5E1), width: 1.5),
+                border: Border.all(color: cs.outline, width: 1.5),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
               child: Row(
@@ -233,11 +219,8 @@ class _ProportionScreenState extends State<ProportionScreen> {
                       children: [
                         Text(
                           'RESULT FOR VALUE ${labels[missingIndex]}',
-                          style: const TextStyle(
-                            color: Color(0xFF475569),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 11,
-                            letterSpacing: 0.5,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: cs.onSurfaceVariant,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -245,23 +228,15 @@ class _ProportionScreenState extends State<ProportionScreen> {
                           fit: BoxFit.scaleDown,
                           alignment: Alignment.centerLeft,
                           child: Text(
-                            formatPlain(result, maxDecimals: 4),
-                            style: const TextStyle(
-                              fontSize: 28,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFF0F172A),
-                            ),
+                            f.plain(result, maxDecimals: 4),
+                            style: theme.textTheme.headlineMedium,
                           ),
                         ),
                       ],
                     ),
                   ),
                   const SizedBox(width: 12),
-                  const Icon(
-                    Icons.check_circle,
-                    color: AppTheme.primaryBlue,
-                    size: 30,
-                  ),
+                  Icon(Icons.check_circle, color: cs.primary, size: 30),
                 ],
               ),
             ),
@@ -279,11 +254,7 @@ class _ProportionScreenState extends State<ProportionScreen> {
       inputFormatters: [FilteringTextInputFormatter.allow(_numPattern)],
       decoration: InputDecoration(
         labelText: 'Value $label',
-        prefixIcon: const Icon(
-          Icons.edit,
-          size: 18,
-          color: AppTheme.primaryBlue,
-        ),
+        prefixIcon: const Icon(Icons.edit, size: 18),
       ),
     );
   }

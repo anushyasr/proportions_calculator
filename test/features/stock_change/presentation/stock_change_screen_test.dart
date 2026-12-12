@@ -1,12 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+
+import '../../../helpers/pump_app.dart';
+
 import 'package:proportions_calculator/features/stock_change/presentation/stock_change_screen.dart';
 
 void main() {
   testWidgets('entering only V1 shows no % result', (t) async {
-    await t.pumpWidget(
-      const MaterialApp(home: Scaffold(body: StockChangeScreen())),
-    );
+    await t.pumpWidget(testApp(const Scaffold(body: StockChangeScreen())));
 
     await t.enterText(find.byType(TextField).first, '100');
     await t.pump();
@@ -20,9 +21,7 @@ void main() {
   });
 
   testWidgets('switching mode keeps V1', (t) async {
-    await t.pumpWidget(
-      const MaterialApp(home: Scaffold(body: StockChangeScreen())),
-    );
+    await t.pumpWidget(testApp(const Scaffold(body: StockChangeScreen())));
     await t.enterText(find.byType(TextField).first, '80');
     await t.tap(find.text('Target % Mode'));
     await t.pump();

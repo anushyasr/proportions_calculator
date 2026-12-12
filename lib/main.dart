@@ -1,20 +1,18 @@
-import 'dart:ui' show PlatformDispatcher;
-
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
-import 'core/format/format_locale.dart';
+import 'core/settings/settings_controller.dart';
+import 'core/theme/font_license.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  Intl.defaultLocale = resolveFormatLocale(
-    PlatformDispatcher.instance.locale.toLanguageTag(),
-  );
+  registerFontLicenses();
+  // Load settings first so the first frame already has the right theme.
+  final settings = await SettingsController.load();
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
-  runApp(const FinancialCalculatorApp());
+  runApp(FinancialCalculatorApp(settings: settings));
 }

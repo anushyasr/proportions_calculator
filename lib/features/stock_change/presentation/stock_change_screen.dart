@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
-import '../../../core/format/number_format.dart';
-import '../../../core/theme/app_theme.dart';
+import '../../../core/settings/settings_scope.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/change_badge.dart';
 import '../domain/stock_change.dart' as domain;
 
 class StockChangeScreen extends StatefulWidget {
@@ -60,6 +61,10 @@ class _StockChangeScreenState extends State<StockChangeScreen> {
         outcome is domain.StockChangeFailure &&
         outcome.error == domain.StockChangeError.percentBelowMinus100;
 
+    final theme = Theme.of(context);
+    final colors = context.appColors;
+    final f = context.numberFormat;
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16.0),
       child: Column(
@@ -87,10 +92,7 @@ class _StockChangeScreenState extends State<StockChangeScreen> {
                     ),
                     decoration: const InputDecoration(
                       labelText: 'Initial Value (V1)',
-                      prefixIcon: Icon(
-                        Icons.play_arrow_outlined,
-                        color: AppTheme.primaryBlue,
-                      ),
+                      prefixIcon: Icon(Icons.play_arrow_outlined),
                     ),
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
@@ -105,10 +107,7 @@ class _StockChangeScreenState extends State<StockChangeScreen> {
                       ),
                       decoration: const InputDecoration(
                         labelText: 'Target / Current Value (V2)',
-                        prefixIcon: Icon(
-                          Icons.outlined_flag,
-                          color: AppTheme.primaryBlue,
-                        ),
+                        prefixIcon: Icon(Icons.outlined_flag),
                       ),
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(
@@ -125,10 +124,7 @@ class _StockChangeScreenState extends State<StockChangeScreen> {
                       ),
                       decoration: const InputDecoration(
                         labelText: 'Target % (e.g. 25 or -10)',
-                        prefixIcon: Icon(
-                          Icons.percent,
-                          color: AppTheme.primaryBlue,
-                        ),
+                        prefixIcon: Icon(Icons.percent),
                       ),
                       inputFormatters: [
                         FilteringTextInputFormatter.allow(
@@ -140,14 +136,8 @@ class _StockChangeScreenState extends State<StockChangeScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton.icon(
                       onPressed: _reset,
-                      icon: const Icon(
-                        Icons.clear_all,
-                        color: Color(0xFF64748B),
-                      ),
-                      label: const Text(
-                        'Reset',
-                        style: TextStyle(color: Color(0xFF64748B)),
-                      ),
+                      icon: const Icon(Icons.clear_all),
+                      label: const Text('Reset'),
                     ),
                   ),
                 ],
@@ -157,12 +147,9 @@ class _StockChangeScreenState extends State<StockChangeScreen> {
           const SizedBox(height: 14),
 
           if (belowMinus100)
-            const Text(
+            Text(
               'Target % can\u2019t be below \u2212100%.',
-              style: TextStyle(
-                color: Colors.redAccent,
-                fontWeight: FontWeight.w600,
-              ),
+              style: theme.textTheme.labelLarge?.copyWith(color: colors.loss),
             ),
           if (result != null)
             Card(
@@ -171,49 +158,27 @@ class _StockChangeScreenState extends State<StockChangeScreen> {
                 child: Column(
                   children: [
                     if (_targetMode) ...[
-                      const Text(
+                      Text(
                         'CALCULATED TARGET VALUE (V2)',
-                        style: TextStyle(
-                          color: Color(0xFF64748B),
-                          fontSize: 11,
-                          fontWeight: FontWeight.bold,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
                       const SizedBox(height: 4),
                       FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          formatAmount(result.current),
-                          style: const TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: AppTheme.primaryBlue,
+                          f.currencyAmount(result.current),
+                          style: theme.textTheme.headlineMedium?.copyWith(
+                            color: theme.colorScheme.primary,
                           ),
                         ),
                       ),
                       const SizedBox(height: 10),
                     ],
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: result.percentChange > 0
-                            ? AppTheme.accentGreen
-                            : (result.percentChange < 0
-                                  ? Colors.red.shade600
-                                  : Colors.grey),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(
-                        formatSignedPercent(result.percentChange),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 18,
-                        ),
-                      ),
+                    ChangeBadge(
+                      value: result.percentChange,
+                      text: f.signedPercent(result.percentChange),
                     ),
                     const Divider(height: 24),
 
@@ -224,19 +189,22 @@ class _StockChangeScreenState extends State<StockChangeScreen> {
                         Expanded(
                           child: _Tile(
                             title: 'Initial (V1)',
-                            value: formatAmount(result.initial),
+                            value: f.currencyAmount(result.initial),
                           ),
                         ),
                         Expanded(
                           child: _Tile(
                             title: 'Abs Change',
-                            value: formatSignedAmount(result.absoluteChange),
+                            value: f.signedAmount(
+                              result.absoluteChange,
+                              withCurrency: true,
+                            ),
                           ),
                         ),
                         Expanded(
                           child: _Tile(
                             title: 'Multiplier',
-                            value: formatMultiplier(result.multiplier),
+                            value: f.multiplier(result.multiplier),
                           ),
                         ),
                       ],
@@ -258,25 +226,21 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       children: [
         Text(
           title,
-          style: const TextStyle(color: Color(0xFF64748B), fontSize: 11),
+          style: theme.textTheme.labelMedium?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
         const SizedBox(height: 2),
         FittedBox(
           fit: BoxFit.scaleDown,
-          child: Text(
-            value,
-            style: const TextStyle(
-              fontWeight: FontWeight.bold,
-              fontSize: 15,
-              color: AppTheme.textDark,
-            ),
-          ),
+          child: Text(value, style: theme.textTheme.titleSmall),
         ),
       ],
     );
