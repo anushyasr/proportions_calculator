@@ -10,7 +10,7 @@ This folder drives the v2 revamp of the app. The work is split into numbered pro
 1. The coder picks up the next prompt marked **Ready** below.
 2. All work goes on the branch `revamp/v2`, created from `develop` by prompt 01. Use one or more commits per prompt, with messages prefixed `[NN]` (for example `[01] Extract EMI domain logic`). **Do not push** and do not merge into `develop`.
 3. When done, the coder writes `docs/prompts/reports/NN-<slug>.report.md` using the template below, commits it, and hands the report back.
-4. The reviewer reads the report, reviews `git diff` for the prompt's commits, and runs the app on the emulators `Pixel_10_Pro` (phone) and `Pixel_Tablet` (tablet). Android only: no iOS testing in this revamp. **Only one emulator may run at a time, for the coder too:** the machine doesn't have enough memory for both. Shut one down (`adb -s <serial> emu kill`) before starting the other.
+4. The reviewer reads the report, reviews `git diff` for the prompt's commits, and runs analyze/test/build. **Device reviews happen once every 4 prompts** (after 06 and after 10) on the emulators `Pixel_10_Pro` (phone) and `Pixel_Tablet` (tablet), so coders must check their own work by hand on the phone as each prompt asks. Android only: no iOS testing in this revamp. **Only one emulator may run at a time, for the coder too:** the machine doesn't have enough memory for both. Shut one down (`adb -s <serial> emu kill`) before starting the other.
 5. The reviewer writes `docs/prompts/reviews/NN-<slug>.review.md` and then either:
    - writes a fix-up prompt `NNa-...md`, or
    - marks the prompt **Done** and moves the next one to **Ready**.
@@ -60,13 +60,13 @@ Product decisions (name, audience, versioning, scope) are in [decisions.md](deci
 |----|--------|--------|
 | 01 | [Foundations & security](01-foundations.md): repo hygiene, toolchain, architecture, domain logic + tests, logic bug fixes | Done ([review](reviews/01-foundations.review.md)) |
 | 01a | [Number formatting for non-Latin-digit locales](01a-number-locale.md) | Done ([review](reviews/01a-number-locale.review.md)) |
-| 02 | [Design system, settings & number input](02-design-system.md): tokens, light/dark, fonts, l10n setup, settings (theme / currency / number format / decimals), number input field, component gallery | **Ready** |
-| 03 | App shell: tool registry, home with search & favourites, navigation, responsive phone/tablet layout, host existing screens | Planned |
+| 02 | [Design system, settings & number input](02-design-system.md): tokens, light/dark, fonts, l10n setup, settings (theme / currency / number format / decimals), number input field, component gallery | Done ([review](reviews/02-design-system.review.md)) |
+| 03 | [App shell](03-app-shell.md): tool registry, home with search & favourites, navigation, responsive phone/tablet layout, host existing screens, carry-over fixes from 02 | **Ready** |
 | 04 | Screen redesign: Percent change (Stock) & Split | Planned |
 | 05 | Screen redesign: Rule of Three & Loan EMI (charts, lazy yearly/monthly schedule) | Planned |
-| 06 | Persistence & history: remember inputs, recent and saved calculations, copy/share result | Planned |
+| 06 | Persistence & history: remember inputs, recent and saved calculations, copy/share result | Planned · **device review after this** |
 | 07 | New tools, set 1 (trading): Average price (average down/up), Profit & loss with fees + break-even, Position size & risk/reward | Planned |
 | 08 | New tools, set 2 (investing & everyday): CAGR, Compound growth & recurring investment (SIP, with step-up), Percentage calculator | Planned |
 | 09 | Brand assets: name/launcher label, icon (adaptive + monochrome), splash, feature graphic | Planned |
-| 10 | Store listing: screenshots (phone + tablet, light/dark), descriptions, README | Planned |
+| 10 | Store listing: screenshots (phone + tablet, light/dark), descriptions, README | Planned · **device review after this** |
 | 11 | Quality & release: widget/golden tests, CI, release signing fallback, version 2.0.0+11, release checklist | Planned |
