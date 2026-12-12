@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../features/emi/presentation/emi_screen.dart';
 import '../../features/proportion/presentation/proportion_screen.dart';
 import '../../features/split/presentation/split_screen.dart';
-import '../../features/stock_change/presentation/stock_change_screen.dart';
+import '../../features/stock_change/presentation/price_change_screen.dart';
 import 'tool_category.dart';
 import 'tool_definition.dart';
 
@@ -16,7 +16,8 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolPriceChangeKeywords,
     category: ToolCategory.trading,
     icon: Icons.trending_up,
-    builder: (_) => const StockChangeScreen(),
+    builder: (_) => const PriceChangeScreen(),
+    maxBodyWidth: 1040,
   ),
   ToolDefinition(
     id: 'split',
@@ -26,6 +27,7 @@ final List<ToolDefinition> toolRegistry = [
     category: ToolCategory.everyday,
     icon: Icons.pie_chart_outline,
     builder: (_) => const SplitScreen(),
+    maxBodyWidth: 1040,
   ),
   ToolDefinition(
     id: 'rule-of-three',

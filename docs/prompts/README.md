@@ -62,7 +62,7 @@ Product decisions (name, audience, versioning, scope) are in [decisions.md](deci
 | 01a | [Number formatting for non-Latin-digit locales](01a-number-locale.md) | Done ([review](reviews/01a-number-locale.review.md)) |
 | 02 | [Design system, settings & number input](02-design-system.md): tokens, light/dark, fonts, l10n setup, settings (theme / currency / number format / decimals), number input field, component gallery | Done ([review](reviews/02-design-system.review.md)) |
 | 03 | [App shell](03-app-shell.md): tool registry, home with search & favourites, navigation, responsive phone/tablet layout, host existing screens, carry-over fixes from 02 | Done ([review](reviews/03-app-shell.review.md)) |
-| 04 | [Redesign: Price change & Split](04-price-change-split.md) | **Ready** |
+| 04 | [Redesign: Price change & Split](04-price-change-split.md) | Report ready for review |
 | 05 | Screen redesign: Rule of Three & Loan EMI (charts, lazy yearly/monthly schedule) | Planned |
 | 06 | Persistence & history: remember inputs, recent and saved calculations, copy/share result | Planned · **device review after this** |
 | 07 | New tools, set 1 (trading): Average price (average down/up), Profit & loss with fees + break-even, Position size & risk/reward | Planned |

@@ -246,4 +246,187 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get numberStyleSwiss => 'Swiss';
+
+  @override
+  String get actionReset => 'Reset';
+
+  @override
+  String get inputsTitle => 'Inputs';
+
+  @override
+  String get priceChangeModeCompare => 'Compare prices';
+
+  @override
+  String get priceChangeModePercent => 'Apply a % change';
+
+  @override
+  String get priceChangeStartLabel => 'Start price';
+
+  @override
+  String get priceChangeEndLabel => 'End price';
+
+  @override
+  String get priceChangePercentLabel => '% change';
+
+  @override
+  String get priceChangeStartError => 'Start price must be greater than 0';
+
+  @override
+  String get priceChangeEndError => 'End price can\'t be below 0';
+
+  @override
+  String get priceChangePercentError => '% can\'t be below −100';
+
+  @override
+  String get priceChangeHeroChange => 'Change';
+
+  @override
+  String get priceChangeHeroNewPrice => 'New price';
+
+  @override
+  String priceChangeFromTo(String start, String end) {
+    return 'from $start to $end';
+  }
+
+  @override
+  String get priceChangeStatChange => 'Change in price';
+
+  @override
+  String get priceChangeStatMultiplier => 'Multiplier';
+
+  @override
+  String get priceChangeStatRecovery => 'To get back to start';
+
+  @override
+  String priceChangeSemanticsUp(String percent) {
+    return 'Change: up $percent percent';
+  }
+
+  @override
+  String priceChangeSemanticsDown(String percent) {
+    return 'Change: down $percent percent';
+  }
+
+  @override
+  String get priceChangeSemanticsFlat => 'Change: no change';
+
+  @override
+  String priceChangeSemanticsNewPrice(String price, String direction) {
+    return 'New price: $price, $direction';
+  }
+
+  @override
+  String priceChangeDirectionUp(String percent) {
+    return 'up $percent percent';
+  }
+
+  @override
+  String priceChangeDirectionDown(String percent) {
+    return 'down $percent percent';
+  }
+
+  @override
+  String get priceChangeDirectionFlat => 'unchanged';
+
+  @override
+  String get priceChangeEmptyStart => 'Enter a start price above 0 to begin';
+
+  @override
+  String get priceChangeEmptyEnd => 'Enter an end price to see the change';
+
+  @override
+  String get priceChangeEmptyPercent =>
+      'Enter a % change (−100 or more) to see the new price';
+
+  @override
+  String get priceChangeEmptyHuge => 'These numbers are too large to calculate';
+
+  @override
+  String get splitModePercent => 'By percentage';
+
+  @override
+  String get splitModeRatio => 'By ratio';
+
+  @override
+  String get splitTotalLabel => 'Total amount';
+
+  @override
+  String get splitTotalError => 'Total must be greater than 0';
+
+  @override
+  String get splitSharesTitle => 'Shares';
+
+  @override
+  String splitShareDefaultName(int number) {
+    return 'Share $number';
+  }
+
+  @override
+  String splitShareNameLabel(int number) {
+    return 'Name of share $number';
+  }
+
+  @override
+  String get splitPercentLabel => 'Percent';
+
+  @override
+  String get splitRatioLabel => 'Ratio part';
+
+  @override
+  String get splitPartsSuffix => 'parts';
+
+  @override
+  String splitRemoveShare(String name) {
+    return 'Remove $name';
+  }
+
+  @override
+  String get splitAddShare => 'Add share';
+
+  @override
+  String get splitEqually => 'Split equally';
+
+  @override
+  String splitAllocated(String allocated) {
+    return 'Allocated $allocated of 100%';
+  }
+
+  @override
+  String splitLeft(String percent) {
+    return '$percent left to allocate';
+  }
+
+  @override
+  String splitOver(String percent) {
+    return 'Over by $percent';
+  }
+
+  @override
+  String get splitAddToLast => 'Add to last share';
+
+  @override
+  String get splitUnallocated => 'Unallocated';
+
+  @override
+  String get splitResultTitle => 'Result';
+
+  @override
+  String get splitEmptyTotal => 'Enter a total amount above 0 to see the split';
+
+  @override
+  String get splitEmptyShares => 'Enter a value for at least one share';
+
+  @override
+  String get splitEmptyOver =>
+      'Your shares add up to more than 100%. Reduce them to see the chart.';
+
+  @override
+  String splitChartSemantics(String total, int count) {
+    return 'Split of $total into $count shares';
+  }
+
+  @override
+  String splitShareAmount(String name, String amount) {
+    return '$name: $amount';
+  }
 }

@@ -82,4 +82,22 @@ void main() {
       );
     });
   });
+
+  group('recoveryPercent', () {
+    test('−20% needs +25% to get back', () {
+      expect(recoveryPercent(100, 80), closeTo(25, 1e-9));
+    });
+    test('+25% needs −20% to get back', () {
+      expect(recoveryPercent(100, 125), closeTo(-20, 1e-9));
+    });
+    test('end 0 is not computable', () {
+      expect(recoveryPercent(100, 0), isNull);
+    });
+    test('no change needs 0', () {
+      expect(recoveryPercent(100, 100), 0);
+    });
+    test('non-finite input is not computable', () {
+      expect(recoveryPercent(double.infinity, 5), isNull);
+    });
+  });
 }

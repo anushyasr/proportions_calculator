@@ -139,3 +139,22 @@ List<int> _largestRemainder(int totalCents, List<double> weights, double sum) {
   }
   return floors;
 }
+
+/// [n] percents with 2 decimals that add up to exactly 100.00; the first
+/// few get the extra cent (`3` → 33.34, 33.33, 33.33). Empty for `n < 1`.
+List<double> equalPercents(int n) {
+  if (n < 1) return const [];
+  final base = 10000 ~/ n;
+  final extra = 10000 - base * n;
+  return [for (var i = 0; i < n; i++) (base + (i < extra ? 1 : 0)) / 100];
+}
+
+/// Turns ratio [parts] into percents with 2 decimals that add up to exactly
+/// 100.00 (largest remainder). Returns `null` when that is impossible: no
+/// parts, a negative or non-finite part, or all parts zero.
+List<double>? ratioToPercents(List<double> parts) {
+  if (parts.isEmpty || parts.any((p) => !p.isFinite || p < 0)) return null;
+  final sum = _sum(parts);
+  if (sum <= 0) return null;
+  return [for (final c in _largestRemainder(10000, parts, sum)) c / 100];
+}

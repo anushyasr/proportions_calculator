@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:proportions_calculator/core/widgets/calculator_layout.dart';
 import 'package:proportions_calculator/features/emi/presentation/emi_screen.dart';
 import 'package:proportions_calculator/features/shell/list_detail.dart';
-import 'package:proportions_calculator/features/stock_change/presentation/stock_change_screen.dart';
+import 'package:proportions_calculator/features/stock_change/presentation/price_change_screen.dart';
 
 import '../../helpers/pump_app.dart';
 
@@ -27,7 +27,7 @@ void main() {
       await pumpShell(t, location: '/tool/nope');
       expect(find.text('Calculators'), findsWidgets);
       expect(find.byType(EmiScreen), findsNothing);
-      expect(find.byType(StockChangeScreen), findsNothing);
+      expect(find.byType(PriceChangeScreen), findsNothing);
     });
 
     testWidgets('an unknown path goes home', (t) async {
@@ -96,7 +96,7 @@ void main() {
     ) async {
       await pumpShell(t, size: tabletLandscape);
       expect(find.byType(ListDetail), findsOneWidget);
-      expect(find.byType(StockChangeScreen), findsOneWidget);
+      expect(find.byType(PriceChangeScreen), findsOneWidget);
       expect(inAppBar('Price change'), findsOneWidget);
       // No back button in the right pane.
       expect(find.byType(BackButton), findsNothing);
@@ -119,7 +119,7 @@ void main() {
       await t.tap(find.text('Loan instalment (EMI)'));
       await t.pumpAndSettle();
       expect(find.byType(EmiScreen), findsOneWidget);
-      expect(find.byType(StockChangeScreen), findsNothing);
+      expect(find.byType(PriceChangeScreen), findsNothing);
       expect(inAppBar('Loan instalment (EMI)'), findsOneWidget);
       // Still one list-detail, not a second page on top.
       expect(find.byType(ListDetail), findsOneWidget);

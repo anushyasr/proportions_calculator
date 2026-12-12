@@ -93,4 +93,41 @@ void main() {
       });
     }
   });
+
+  int cents(List<double> p) => p.fold(0, (a, b) => a + (b * 100).round());
+
+  group('equalPercents', () {
+    test('3 → 33.34 / 33.33 / 33.33', () {
+      expect(equalPercents(3), [33.34, 33.33, 33.33]);
+    });
+    test('always adds up to exactly 100.00', () {
+      for (var n = 1; n <= 20; n++) {
+        final p = equalPercents(n);
+        expect(p, hasLength(n));
+        expect(cents(p), 10000, reason: 'n=$n');
+      }
+    });
+    test('4 → 25 each; none for n < 1', () {
+      expect(equalPercents(4), [25, 25, 25, 25]);
+      expect(equalPercents(0), isEmpty);
+    });
+  });
+
+  group('ratioToPercents', () {
+    test('1:1:1 → 33.34 / 33.33 / 33.33', () {
+      expect(ratioToPercents([1, 1, 1]), [33.34, 33.33, 33.33]);
+    });
+    test('2:3:5 → 20 / 30 / 50', () {
+      expect(ratioToPercents([2, 3, 5]), [20, 30, 50]);
+    });
+    test('adds up to 100.00 for awkward parts', () {
+      expect(cents(ratioToPercents([1, 2, 4, 7, 11])!), 10000);
+    });
+    test('rejects all-zero, negative, empty and non-finite', () {
+      expect(ratioToPercents([0, 0]), isNull);
+      expect(ratioToPercents([1, -1]), isNull);
+      expect(ratioToPercents([]), isNull);
+      expect(ratioToPercents([1, double.nan]), isNull);
+    });
+  });
 }

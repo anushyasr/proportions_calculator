@@ -513,6 +513,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Swiss'**
   String get numberStyleSwiss;
+
+  /// No description provided for @actionReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get actionReset;
+
+  /// No description provided for @inputsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inputs'**
+  String get inputsTitle;
+
+  /// No description provided for @priceChangeModeCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare prices'**
+  String get priceChangeModeCompare;
+
+  /// No description provided for @priceChangeModePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply a % change'**
+  String get priceChangeModePercent;
+
+  /// No description provided for @priceChangeStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start price'**
+  String get priceChangeStartLabel;
+
+  /// No description provided for @priceChangeEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'End price'**
+  String get priceChangeEndLabel;
+
+  /// No description provided for @priceChangePercentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'% change'**
+  String get priceChangePercentLabel;
+
+  /// No description provided for @priceChangeStartError.
+  ///
+  /// In en, this message translates to:
+  /// **'Start price must be greater than 0'**
+  String get priceChangeStartError;
+
+  /// No description provided for @priceChangeEndError.
+  ///
+  /// In en, this message translates to:
+  /// **'End price can\'t be below 0'**
+  String get priceChangeEndError;
+
+  /// No description provided for @priceChangePercentError.
+  ///
+  /// In en, this message translates to:
+  /// **'% can\'t be below −100'**
+  String get priceChangePercentError;
+
+  /// No description provided for @priceChangeHeroChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get priceChangeHeroChange;
+
+  /// No description provided for @priceChangeHeroNewPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'New price'**
+  String get priceChangeHeroNewPrice;
+
+  /// No description provided for @priceChangeFromTo.
+  ///
+  /// In en, this message translates to:
+  /// **'from {start} to {end}'**
+  String priceChangeFromTo(String start, String end);
+
+  /// No description provided for @priceChangeStatChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change in price'**
+  String get priceChangeStatChange;
+
+  /// No description provided for @priceChangeStatMultiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplier'**
+  String get priceChangeStatMultiplier;
+
+  /// No description provided for @priceChangeStatRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'To get back to start'**
+  String get priceChangeStatRecovery;
+
+  /// Screen-reader text of the hero result.
+  ///
+  /// In en, this message translates to:
+  /// **'Change: up {percent} percent'**
+  String priceChangeSemanticsUp(String percent);
+
+  /// No description provided for @priceChangeSemanticsDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Change: down {percent} percent'**
+  String priceChangeSemanticsDown(String percent);
+
+  /// No description provided for @priceChangeSemanticsFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Change: no change'**
+  String get priceChangeSemanticsFlat;
+
+  /// No description provided for @priceChangeSemanticsNewPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'New price: {price}, {direction}'**
+  String priceChangeSemanticsNewPrice(String price, String direction);
+
+  /// No description provided for @priceChangeDirectionUp.
+  ///
+  /// In en, this message translates to:
+  /// **'up {percent} percent'**
+  String priceChangeDirectionUp(String percent);
+
+  /// No description provided for @priceChangeDirectionDown.
+  ///
+  /// In en, this message translates to:
+  /// **'down {percent} percent'**
+  String priceChangeDirectionDown(String percent);
+
+  /// No description provided for @priceChangeDirectionFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'unchanged'**
+  String get priceChangeDirectionFlat;
+
+  /// No description provided for @priceChangeEmptyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a start price above 0 to begin'**
+  String get priceChangeEmptyStart;
+
+  /// No description provided for @priceChangeEmptyEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an end price to see the change'**
+  String get priceChangeEmptyEnd;
+
+  /// No description provided for @priceChangeEmptyPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a % change (−100 or more) to see the new price'**
+  String get priceChangeEmptyPercent;
+
+  /// No description provided for @priceChangeEmptyHuge.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers are too large to calculate'**
+  String get priceChangeEmptyHuge;
+
+  /// No description provided for @splitModePercent.
+  ///
+  /// In en, this message translates to:
+  /// **'By percentage'**
+  String get splitModePercent;
+
+  /// No description provided for @splitModeRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'By ratio'**
+  String get splitModeRatio;
+
+  /// No description provided for @splitTotalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get splitTotalLabel;
+
+  /// No description provided for @splitTotalError.
+  ///
+  /// In en, this message translates to:
+  /// **'Total must be greater than 0'**
+  String get splitTotalError;
+
+  /// No description provided for @splitSharesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares'**
+  String get splitSharesTitle;
+
+  /// No description provided for @splitShareDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Share {number}'**
+  String splitShareDefaultName(int number);
+
+  /// No description provided for @splitShareNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of share {number}'**
+  String splitShareNameLabel(int number);
+
+  /// No description provided for @splitPercentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get splitPercentLabel;
+
+  /// No description provided for @splitRatioLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Ratio part'**
+  String get splitRatioLabel;
+
+  /// No description provided for @splitPartsSuffix.
+  ///
+  /// In en, this message translates to:
+  /// **'parts'**
+  String get splitPartsSuffix;
+
+  /// Accessibility label of the remove button of a share.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name}'**
+  String splitRemoveShare(String name);
+
+  /// No description provided for @splitAddShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Add share'**
+  String get splitAddShare;
+
+  /// No description provided for @splitEqually.
+  ///
+  /// In en, this message translates to:
+  /// **'Split equally'**
+  String get splitEqually;
+
+  /// No description provided for @splitAllocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Allocated {allocated} of 100%'**
+  String splitAllocated(String allocated);
+
+  /// No description provided for @splitLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} left to allocate'**
+  String splitLeft(String percent);
+
+  /// No description provided for @splitOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {percent}'**
+  String splitOver(String percent);
+
+  /// No description provided for @splitAddToLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to last share'**
+  String get splitAddToLast;
+
+  /// No description provided for @splitUnallocated.
+  ///
+  /// In en, this message translates to:
+  /// **'Unallocated'**
+  String get splitUnallocated;
+
+  /// No description provided for @splitResultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get splitResultTitle;
+
+  /// No description provided for @splitEmptyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a total amount above 0 to see the split'**
+  String get splitEmptyTotal;
+
+  /// No description provided for @splitEmptyShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a value for at least one share'**
+  String get splitEmptyShares;
+
+  /// No description provided for @splitEmptyOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shares add up to more than 100%. Reduce them to see the chart.'**
+  String get splitEmptyOver;
+
+  /// No description provided for @splitChartSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Split of {total} into {count} shares'**
+  String splitChartSemantics(String total, int count);
+
+  /// Accessibility label of a computed share amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {amount}'**
+  String splitShareAmount(String name, String amount);
 }
 
 class _AppLocalizationsDelegate

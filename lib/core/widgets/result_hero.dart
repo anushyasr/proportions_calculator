@@ -12,6 +12,10 @@ class ResultHero extends StatelessWidget {
     super.key,
     this.subLine,
     this.copyText,
+    this.valueColor,
+    this.valueIcon,
+    this.semanticsLabel,
+    this.badge,
   });
 
   final String label;
@@ -22,6 +26,19 @@ class ResultHero extends StatelessWidget {
 
   /// What the copy button copies; defaults to [value].
   final String? copyText;
+
+  /// Colour of the value (gain / loss / neutral). Pair it with [valueIcon]
+  /// so meaning never depends on colour alone.
+  final Color? valueColor;
+
+  /// An arrow (or similar) shown before the value.
+  final IconData? valueIcon;
+
+  /// Replaces the default `label: value` screen-reader text.
+  final String? semanticsLabel;
+
+  /// A widget (e.g. a `ChangeBadge`) shown under the value.
+  final Widget? badge;
 
   @override
   Widget build(BuildContext context) {
@@ -42,18 +59,30 @@ class ResultHero extends StatelessWidget {
               ),
               const SizedBox(height: Gap.xs),
               Semantics(
-                label: '$label: $value',
+                label: semanticsLabel ?? '$label: $value',
                 excludeSemantics: true,
                 child: FittedBox(
                   fit: BoxFit.scaleDown,
                   alignment: AlignmentDirectional.centerStart,
-                  child: Text(
-                    value,
-                    maxLines: 1,
-                    style: theme.textTheme.displaySmall,
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (valueIcon != null) ...[
+                        Icon(valueIcon, size: 32, color: valueColor),
+                        const SizedBox(width: Gap.xs),
+                      ],
+                      Text(
+                        value,
+                        maxLines: 1,
+                        style: theme.textTheme.displaySmall?.copyWith(
+                          color: valueColor,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ),
+              if (badge != null) ...[const SizedBox(height: Gap.s), badge!],
               if (subLine != null) ...[
                 const SizedBox(height: Gap.xs),
                 Text(

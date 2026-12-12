@@ -102,3 +102,13 @@ StockChangeOutcome _build(double initial, double current) {
     multiplier: current / initial,
   );
 }
+
+/// The % move needed to get from [end] back to [start]: `start / end - 1`.
+///
+/// After a −20% move this is +25%; after +25% it is −20%. Returns `null`
+/// when it cannot be computed (`end` is 0 or an input is not finite).
+double? recoveryPercent(double start, double end) {
+  if (!start.isFinite || !end.isFinite || end == 0) return null;
+  final r = (start / end - 1) * 100;
+  return r.isFinite ? r : null;
+}
