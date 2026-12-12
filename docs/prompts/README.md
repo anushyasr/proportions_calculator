@@ -52,14 +52,19 @@ This folder drives the v2 revamp of the app. The work is split into numbered pro
 
 ## Roadmap
 
+Product decisions (name, audience, versioning, scope) are in [decisions.md](decisions.md). Read them before any prompt.
+
 | #  | Prompt | Status |
 |----|--------|--------|
-| 01 | [Foundations & security](01-foundations.md): repo hygiene, toolchain, architecture, domain logic + tests, logic bug fixes | **Ready** |
-| 02 | Design system & app shell: tokens, light/dark, typography, navigation, shared components, settings | Waiting on 01 + brand decisions |
-| 03 | Screen redesign: Stock change & Split | Planned |
-| 04 | Screen redesign: Rule of Three & EMI (charts, lazy schedule) | Planned |
-| 05 | Persistence & history: remember inputs, saved calculations, copy/share | Planned |
-| 06 | Brand assets: icon (adaptive + monochrome), splash, feature graphic | Planned |
-| 07 | Store listing: screenshots (phone + tablet), descriptions, README | Planned |
-| 08 | Quality & release: widget/golden tests, CI, versioning, release checklist | Planned |
-| 09 | (Optional) New tools: stock averaging, CAGR, SIP, position sizing | Not decided |
+| 01 | [Foundations & security](01-foundations.md): repo hygiene, toolchain, architecture, domain logic + tests, logic bug fixes | Done ([review](reviews/01-foundations.review.md)) |
+| 01a | [Number formatting for non-Latin-digit locales](01a-number-locale.md) | **Ready** |
+| 02 | [Design system, settings & number input](02-design-system.md): tokens, light/dark, fonts, l10n setup, settings (theme / currency / number format / decimals), number input field, component gallery | Ready after 01a |
+| 03 | App shell: tool registry, home with search & favourites, navigation, responsive phone/tablet layout, host existing screens | Planned |
+| 04 | Screen redesign: Percent change (Stock) & Split | Planned |
+| 05 | Screen redesign: Rule of Three & Loan EMI (charts, lazy yearly/monthly schedule) | Planned |
+| 06 | Persistence & history: remember inputs, recent and saved calculations, copy/share result | Planned |
+| 07 | New tools, set 1 (trading): Average price (average down/up), Profit & loss with fees + break-even, Position size & risk/reward | Planned |
+| 08 | New tools, set 2 (investing & everyday): CAGR, Compound growth & recurring investment (SIP, with step-up), Percentage calculator | Planned |
+| 09 | Brand assets: name/launcher label, icon (adaptive + monochrome), splash, feature graphic | Planned |
+| 10 | Store listing: screenshots (phone + tablet, light/dark), descriptions, README | Planned |
+| 11 | Quality & release: widget/golden tests, CI, release signing fallback, version 2.0.0+11, release checklist | Planned |
