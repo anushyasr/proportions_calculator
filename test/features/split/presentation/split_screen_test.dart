@@ -272,4 +272,51 @@ void main() {
     expect(donut.dx, greaterThan(input.dx + 300));
     expect(donut.dy, lessThan(500));
   });
+
+  testWidgets('keyboard "next" visits every field in order', (t) async {
+    await pumpScreen(t);
+    await expectNextChain(t, 'Total amount', [
+      'Name of share 1',
+      'Percent',
+      'Name of share 2',
+      'Percent',
+      'Name of share 3',
+      'Percent',
+    ]);
+  });
+
+  group('See result pill', () {
+    // In the app shell, where the app bar takes part of the 915 dp.
+    testWidgets('appears with 3 shares at 412×915 and scrolls to the result', (
+      t,
+    ) async {
+      await pumpShell(t, size: const Size(412, 915), location: '/tool/split');
+      await t.pump();
+      expect(find.text('See result'), findsOneWidget);
+      await t.tap(find.text('See result'));
+      await t.pumpAndSettle();
+      expect(find.text('See result'), findsNothing);
+      // The page can only scroll to its end: the result is now in view.
+      expect(t.getRect(find.text('Result')).top, lessThan(915 - 120));
+    });
+
+    testWidgets('hides while the keyboard is open', (t) async {
+      await pumpShell(t, size: const Size(412, 915), location: '/tool/split');
+      await t.pump();
+      expect(find.text('See result'), findsOneWidget);
+      t.view.viewInsets = const FakeViewPadding(bottom: 300);
+      await t.pump();
+      await t.pump();
+      expect(find.text('See result'), findsNothing);
+      t.view.resetViewInsets();
+      await t.pump();
+      await t.pump();
+      expect(find.text('See result'), findsOneWidget);
+    });
+
+    testWidgets('is not shown in two columns', (t) async {
+      await pumpScreen(t, size: const Size(1280, 800));
+      expect(find.text('See result'), findsNothing);
+    });
+  });
 }

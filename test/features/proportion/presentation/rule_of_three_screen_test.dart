@@ -215,4 +215,9 @@ void main() {
     expect(hero.dx, greaterThan(input.dx + 300));
     expect(hero.dy, lessThan(500));
   });
+
+  testWidgets('keyboard "next" visits A, B, C, D in order', (t) async {
+    await pumpScreen(t);
+    await expectNextChain(t, 'A', ['B', 'C', 'D']);
+  });
 }

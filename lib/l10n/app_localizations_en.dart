@@ -236,6 +236,39 @@ class AppLocalizationsEn extends AppLocalizations {
       'emi mortgage payment interest amortisation amortization schedule';
 
   @override
+  String get toolAveragePriceTitle => 'Average price';
+
+  @override
+  String get toolAveragePriceDescription =>
+      'Average cost of several buys, or how much to buy to reach a target average';
+
+  @override
+  String get toolAveragePriceKeywords =>
+      'average down up cost basis dca buy more shares units';
+
+  @override
+  String get toolProfitLossTitle => 'Profit & loss';
+
+  @override
+  String get toolProfitLossDescription =>
+      'Net profit after fees and tax, return %, and break-even price';
+
+  @override
+  String get toolProfitLossKeywords =>
+      'profit loss pnl p&l gain return brokerage commission fees break even breakeven trade';
+
+  @override
+  String get toolPositionSizeTitle => 'Position size';
+
+  @override
+  String get toolPositionSizeDescription =>
+      'How many units to buy for a set risk, with risk/reward';
+
+  @override
+  String get toolPositionSizeKeywords =>
+      'position size sizing risk reward stop loss r multiple money management lot';
+
+  @override
   String get numberStyleAuto => 'Device default';
 
   @override
@@ -600,14 +633,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loanHeroLabel => 'Monthly instalment';
 
   @override
-  String loanHeroSub(int count, String total) {
+  String loanHeroSub(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count months',
       one: '1 month',
     );
-    return 'for $_temp0 · total $total';
+    return 'for $_temp0';
+  }
+
+  @override
+  String loanHeroSubTotal(String total) {
+    return 'total $total';
   }
 
   @override
@@ -649,12 +687,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loanStatPayable => 'Total payable';
 
   @override
-  String get loanStatRatio => 'Interest vs loan';
-
-  @override
-  String loanStatRatioValue(String percent) {
-    return '$percent of the loan amount';
-  }
+  String get loanStatRatio => 'Interest as % of loan';
 
   @override
   String loanLastInstalment(String amount) {
@@ -726,4 +759,395 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scheduleHideMonths => 'Hide months';
+
+  @override
+  String get moreOptions => 'More options';
+
+  @override
+  String get jumpToResult => 'See result';
+
+  @override
+  String jumpToResultValue(String value) {
+    return 'See result · $value';
+  }
+
+  @override
+  String unitsCount(num count, String formatted) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formatted units',
+      one: '$formatted unit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get unitTogglePercent => 'Percent';
+
+  @override
+  String get unitToggleAmount => 'Fixed amount';
+
+  @override
+  String get unitToggleAmountShort => 'Amt';
+
+  @override
+  String get errorGreaterThanZero => 'Must be greater than 0';
+
+  @override
+  String get errorNotNegative => 'Can\'t be below 0';
+
+  @override
+  String get errorQuantityRequired => 'Enter a quantity';
+
+  @override
+  String get errorPriceRequired => 'Enter a price';
+
+  @override
+  String get quantityLabel => 'Quantity';
+
+  @override
+  String get averageModeBuys => 'Average of buys';
+
+  @override
+  String get averageModeTarget => 'Reach a target average';
+
+  @override
+  String averageBuyTitle(int number) {
+    return 'Buy $number';
+  }
+
+  @override
+  String get averagePriceLabel => 'Price';
+
+  @override
+  String get averageAddBuy => 'Add buy';
+
+  @override
+  String averageRemoveBuy(int number) {
+    return 'Remove buy $number';
+  }
+
+  @override
+  String get averageFeesLabel => 'Total fees';
+
+  @override
+  String get averageFeesHelper => 'Added to the cost';
+
+  @override
+  String get averageHeroLabel => 'Average price';
+
+  @override
+  String averageHeroSub(String quantity, String cost) {
+    return '$quantity · cost $cost';
+  }
+
+  @override
+  String get averageStatQuantity => 'Total quantity';
+
+  @override
+  String get averageStatCost => 'Total cost (fees included)';
+
+  @override
+  String get averageStatRange => 'Price range';
+
+  @override
+  String averageRangeValue(String low, String high) {
+    return '$low – $high';
+  }
+
+  @override
+  String averageSemantics(String price, String quantity, String cost) {
+    return 'Average price: $price, $quantity, cost $cost';
+  }
+
+  @override
+  String get averageEmptyBuys =>
+      'Enter a quantity and a price for at least one buy';
+
+  @override
+  String get averageHeldQuantityLabel => 'Quantity you hold';
+
+  @override
+  String get averageHeldAverageLabel => 'Your average price';
+
+  @override
+  String get averageNewPriceLabel => 'Price of the new buy';
+
+  @override
+  String get averageTargetLabel => 'Target average';
+
+  @override
+  String averageErrTargetDown(String low, String high) {
+    return 'To average down, the target must be between $low and $high';
+  }
+
+  @override
+  String averageErrTargetUp(String low, String high) {
+    return 'To average up, the target must be between $low and $high';
+  }
+
+  @override
+  String get averageErrSamePrice =>
+      'The new price equals your average, so it can\'t change';
+
+  @override
+  String get averageEmptyHeld => 'Enter the quantity you hold';
+
+  @override
+  String get averageEmptyAverage => 'Enter your average price';
+
+  @override
+  String get averageEmptyNewPrice => 'Enter the price of the new buy';
+
+  @override
+  String get averageEmptyTarget => 'Enter the average you want to reach';
+
+  @override
+  String get averageTargetHeroLabel => 'To reach your target';
+
+  @override
+  String averageTargetHeroValue(num count, String formatted) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Buy $formatted units',
+      one: 'Buy $formatted unit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String averageTargetHeroSub(String cost) {
+    return 'costs $cost';
+  }
+
+  @override
+  String averageTargetSemantics(String quantity, String cost) {
+    return 'To reach your target: $quantity, $cost';
+  }
+
+  @override
+  String get averageWholeTitle => 'In whole units';
+
+  @override
+  String get averageWholeBuy => 'Buy';
+
+  @override
+  String get averageWholeCost => 'Cost';
+
+  @override
+  String get averageWholeAverage => 'New average';
+
+  @override
+  String get averageStatNewQuantity => 'New total quantity';
+
+  @override
+  String get averageStatNewCost => 'New total cost';
+
+  @override
+  String get plDirectionLong => 'Long (buy → sell)';
+
+  @override
+  String get plDirectionShort => 'Short (sell → buy back)';
+
+  @override
+  String get plBuyPriceLabel => 'Buy price';
+
+  @override
+  String get plSellPriceLabel => 'Sell price';
+
+  @override
+  String get plSellEntryLabel => 'Sell price (entry)';
+
+  @override
+  String get plBuyBackLabel => 'Buy-back price (exit)';
+
+  @override
+  String get plBuyFeeLabel => 'Buy fee';
+
+  @override
+  String get plSellFeeLabel => 'Sell fee';
+
+  @override
+  String get plTaxLabel => 'Tax on profit';
+
+  @override
+  String get plTaxHelper => 'Applied only when there is a profit';
+
+  @override
+  String get plTaxError => 'Tax must be between 0 and 100';
+
+  @override
+  String get plHeroProfit => 'Net profit';
+
+  @override
+  String get plHeroLoss => 'Net loss';
+
+  @override
+  String plHeroSub(String fees) {
+    return 'after $fees fees';
+  }
+
+  @override
+  String plHeroSubTax(String fees, String tax) {
+    return 'after $fees fees and $tax tax';
+  }
+
+  @override
+  String plSemanticsProfit(String amount, String percent) {
+    return 'Net profit: $amount, up $percent percent';
+  }
+
+  @override
+  String plSemanticsLoss(String amount, String percent) {
+    return 'Net loss: $amount, down $percent percent';
+  }
+
+  @override
+  String get plSemanticsFlat => 'Net result: no profit and no loss';
+
+  @override
+  String get plStatGross => 'Gross P&L';
+
+  @override
+  String get plStatFees => 'Total fees';
+
+  @override
+  String get plStatTax => 'Tax';
+
+  @override
+  String get plStatBreakEvenSell => 'Break-even sell price';
+
+  @override
+  String get plStatBreakEvenBuyBack => 'Break-even buy-back price';
+
+  @override
+  String get plStatEntryValue => 'Entry value';
+
+  @override
+  String get plStatExitValue => 'Exit value';
+
+  @override
+  String get plNoBreakEven =>
+      'No break-even price exists: the fees take the whole value';
+
+  @override
+  String get plEmptyQuantity => 'Enter a quantity to see the result';
+
+  @override
+  String get plEmptyBuy => 'Enter the price you bought at';
+
+  @override
+  String get plEmptySell => 'Enter the price you sold at';
+
+  @override
+  String get plEmptyBuyBack => 'Enter the price you bought back at';
+
+  @override
+  String get psAccountLabel => 'Account size';
+
+  @override
+  String get psRiskLabel => 'Risk per trade';
+
+  @override
+  String get psRiskPercentName => '% of account';
+
+  @override
+  String get psRiskAmountName => 'Amount';
+
+  @override
+  String get psEntryLabel => 'Entry price';
+
+  @override
+  String get psStopLabel => 'Stop-loss price';
+
+  @override
+  String get psTargetLabel => 'Target price (optional)';
+
+  @override
+  String get psFractionalLabel => 'Allow fractional units';
+
+  @override
+  String get psFractionalHelper => 'Turn on for crypto and forex';
+
+  @override
+  String get psNote => 'Fees and slippage are not included.';
+
+  @override
+  String get psDirectionLong => 'Long';
+
+  @override
+  String get psDirectionShort => 'Short';
+
+  @override
+  String psDirectionHelper(String direction) {
+    return 'Direction: $direction';
+  }
+
+  @override
+  String get psRiskPercentError => 'Risk can\'t be more than 100%';
+
+  @override
+  String get psStopEqualsEntry => 'The stop-loss can\'t equal the entry price';
+
+  @override
+  String get psTargetWrongLong =>
+      'For a long position the target must be above the entry price';
+
+  @override
+  String get psTargetWrongShort =>
+      'For a short position the target must be below the entry price';
+
+  @override
+  String get psHeroLabel => 'Position size';
+
+  @override
+  String psHeroSub(String value, String risk) {
+    return 'position $value · risk $risk';
+  }
+
+  @override
+  String psSemantics(String units, String value, String risk) {
+    return 'Position size: $units, position $value, risk $risk';
+  }
+
+  @override
+  String get psStatValue => 'Position value';
+
+  @override
+  String get psStatPercent => '% of account';
+
+  @override
+  String get psStatRisk => 'Actual risk';
+
+  @override
+  String get psStatRewardRisk => 'Risk : reward';
+
+  @override
+  String psRewardRiskValue(String ratio) {
+    return '1 : $ratio';
+  }
+
+  @override
+  String get psStatProfit => 'Potential profit';
+
+  @override
+  String get psWarnLeverage =>
+      'Needs more than your account: margin or leverage';
+
+  @override
+  String get psZeroUnits => 'Your risk is smaller than one unit\'s risk';
+
+  @override
+  String get psEmptyAccount => 'Enter your account size to begin';
+
+  @override
+  String get psEmptyRisk => 'Enter how much you will risk per trade';
+
+  @override
+  String get psEmptyEntry => 'Enter the entry price';
+
+  @override
+  String get psEmptyStop => 'Enter the stop-loss price';
 }

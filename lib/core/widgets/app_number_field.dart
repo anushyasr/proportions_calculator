@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
 import '../format/number_codec.dart';
+import 'focus_next.dart';
 import '../settings/settings_scope.dart';
 import '../theme/app_spacing.dart';
 
@@ -233,6 +234,9 @@ class _AppNumberFieldState extends State<AppNumberField> {
       ),
       textInputAction: widget.textInputAction,
       inputFormatters: [_formatter],
+      onEditingComplete: widget.textInputAction == TextInputAction.next
+          ? focusNextTextField
+          : null,
       onSubmitted: (_) => widget.onSubmitted?.call(_value),
       style: Theme.of(context).textTheme.titleMedium,
       decoration: InputDecoration(

@@ -34,7 +34,10 @@ class HomeHeader extends StatelessWidget {
       textScaler: scaler,
       maxLines: 3,
     )..layout(maxWidth: math.max(textWidth, 100));
-    final expanded = math.max(kToolbarHeight, painter.height + Gap.l);
+    // Always taller than the collapsed bar: on a wide screen the headline is
+    // one line (about 52 dp), which used to equal the collapsed height and
+    // left the header looking collapsed at the top of the list.
+    final expanded = math.max(kToolbarHeight + Gap.l, painter.height + Gap.l);
     painter.dispose();
 
     return SliverAppBar(
@@ -58,7 +61,7 @@ class HomeHeader extends StatelessWidget {
           final min = kToolbarHeight + top;
           final max = expanded + top;
           final t = max <= min
-              ? 1.0
+              ? 0.0
               : (1 - (c.maxHeight - min) / (max - min)).clamp(0.0, 1.0);
           return Stack(
             children: [

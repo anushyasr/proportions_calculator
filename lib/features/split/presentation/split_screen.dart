@@ -12,6 +12,7 @@ import '../../../core/widgets/calculator_layout.dart';
 import '../../../core/widgets/choice_segment.dart';
 import '../../../core/widgets/donut_chart.dart';
 import '../../../core/widgets/empty_state.dart';
+import '../../../core/widgets/focus_next.dart';
 import '../../../core/widgets/inline_message.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../l10n/app_localizations.dart';
@@ -46,6 +47,7 @@ class _SplitScreenState extends State<SplitScreen> {
       builder: (context, _) {
         final percentMode = _form.mode == SplitMode.percent;
         return CalculatorLayout(
+          jumpToResult: true,
           mode: ChoiceSegment<SplitMode>(
             selected: _form.mode,
             onChanged: _form.setMode,
@@ -234,6 +236,7 @@ class _ShareRowState extends State<_ShareRow> {
               child: TextField(
                 controller: _name,
                 textInputAction: TextInputAction.next,
+                onEditingComplete: focusNextTextField,
                 inputFormatters: [
                   LengthLimitingTextInputFormatter(SplitForm.maxNameLength),
                 ],

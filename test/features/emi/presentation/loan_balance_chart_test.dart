@@ -135,7 +135,7 @@ void main() {
         expect(find.text('Principal · 48%'), findsOneWidget);
         expect(find.text('Interest · 52%'), findsOneWidget);
         expect(find.text('Total payable'), findsOneWidget);
-        expect(find.text('Interest vs loan'), findsOneWidget);
+        expect(find.text('Interest as % of loan'), findsOneWidget);
         expect(t.takeException(), isNull);
       });
     }

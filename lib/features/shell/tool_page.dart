@@ -97,12 +97,15 @@ class _ToolScaffoldState extends State<_ToolScaffold> {
         actionsPadding: const EdgeInsetsDirectional.only(end: Gap.l),
         actions: [
           FavouriteStar(toolId: tool.id),
-          const SizedBox(width: Gap.xs),
-          SquareIconButton(
-            tooltip: l10n.settingsTitle,
-            icon: Icons.settings_outlined,
-            onPressed: () => context.push('/settings'),
-          ),
+          // In list-detail the list pane has the settings button.
+          if (showBack) ...[
+            const SizedBox(width: Gap.xs),
+            SquareIconButton(
+              tooltip: l10n.settingsTitle,
+              icon: Icons.settings_outlined,
+              onPressed: () => context.push('/settings'),
+            ),
+          ],
         ],
         // Scrolling changes no colour: just a thin divider.
         shape: Border(

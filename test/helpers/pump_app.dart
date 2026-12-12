@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show FontLoader, rootBundle;
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
@@ -73,4 +74,16 @@ Future<void> pumpShell(
     ),
   );
   await t.pumpAndSettle();
+}
+
+/// Loads the bundled font, so text has real glyph widths. Tests otherwise
+/// draw with a square test font, which makes wrapping checks meaningless.
+Future<void> loadAppFont(WidgetTester t) async {
+  final font = FontLoader('PlusJakartaSans')
+    ..addFont(rootBundle.load('assets/fonts/PlusJakartaSans-Variable.ttf'));
+  await t.runAsync(() async {
+    await font.load();
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+  });
+  await t.pump();
 }

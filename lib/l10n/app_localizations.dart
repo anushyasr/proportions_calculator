@@ -490,6 +490,60 @@ abstract class AppLocalizations {
   /// **'emi mortgage payment interest amortisation amortization schedule'**
   String get toolLoanEmiKeywords;
 
+  /// No description provided for @toolAveragePriceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Average price'**
+  String get toolAveragePriceTitle;
+
+  /// No description provided for @toolAveragePriceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Average cost of several buys, or how much to buy to reach a target average'**
+  String get toolAveragePriceDescription;
+
+  /// Extra search words, separated by spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'average down up cost basis dca buy more shares units'**
+  String get toolAveragePriceKeywords;
+
+  /// No description provided for @toolProfitLossTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit & loss'**
+  String get toolProfitLossTitle;
+
+  /// No description provided for @toolProfitLossDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Net profit after fees and tax, return %, and break-even price'**
+  String get toolProfitLossDescription;
+
+  /// Extra search words, separated by spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'profit loss pnl p&l gain return brokerage commission fees break even breakeven trade'**
+  String get toolProfitLossKeywords;
+
+  /// No description provided for @toolPositionSizeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Position size'**
+  String get toolPositionSizeTitle;
+
+  /// No description provided for @toolPositionSizeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'How many units to buy for a set risk, with risk/reward'**
+  String get toolPositionSizeDescription;
+
+  /// Extra search words, separated by spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'position size sizing risk reward stop loss r multiple money management lot'**
+  String get toolPositionSizeKeywords;
+
   /// No description provided for @numberStyleAuto.
   ///
   /// In en, this message translates to:
@@ -1080,11 +1134,17 @@ abstract class AppLocalizations {
   /// **'Monthly instalment'**
   String get loanHeroLabel;
 
-  /// No description provided for @loanHeroSub.
+  /// First line of the Loan hero sub-line; the total goes on its own line.
   ///
   /// In en, this message translates to:
-  /// **'for {count, plural, =1{1 month} other{{count} months}} · total {total}'**
-  String loanHeroSub(int count, String total);
+  /// **'for {count, plural, =1{1 month} other{{count} months}}'**
+  String loanHeroSub(int count);
+
+  /// Second line of the Loan hero sub-line.
+  ///
+  /// In en, this message translates to:
+  /// **'total {total}'**
+  String loanHeroSubTotal(String total);
 
   /// No description provided for @loanDonutSemantics.
   ///
@@ -1149,14 +1209,8 @@ abstract class AppLocalizations {
   /// No description provided for @loanStatRatio.
   ///
   /// In en, this message translates to:
-  /// **'Interest vs loan'**
+  /// **'Interest as % of loan'**
   String get loanStatRatio;
-
-  /// No description provided for @loanStatRatioValue.
-  ///
-  /// In en, this message translates to:
-  /// **'{percent} of the loan amount'**
-  String loanStatRatioValue(String percent);
 
   /// No description provided for @loanLastInstalment.
   ///
@@ -1258,6 +1312,672 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hide months'**
   String get scheduleHideMonths;
+
+  /// No description provided for @moreOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'More options'**
+  String get moreOptions;
+
+  /// Pill that scrolls down to the result.
+  ///
+  /// In en, this message translates to:
+  /// **'See result'**
+  String get jumpToResult;
+
+  /// No description provided for @jumpToResultValue.
+  ///
+  /// In en, this message translates to:
+  /// **'See result · {value}'**
+  String jumpToResultValue(String value);
+
+  /// A quantity of units; [formatted] is the number as shown.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{formatted} unit} other{{formatted} units}}'**
+  String unitsCount(num count, String formatted);
+
+  /// Screen-reader name of the % side of a unit toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent'**
+  String get unitTogglePercent;
+
+  /// Screen-reader name of the amount side of a unit toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed amount'**
+  String get unitToggleAmount;
+
+  /// Short label of the amount side of a unit toggle when no currency symbol is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Amt'**
+  String get unitToggleAmountShort;
+
+  /// No description provided for @errorGreaterThanZero.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be greater than 0'**
+  String get errorGreaterThanZero;
+
+  /// No description provided for @errorNotNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be below 0'**
+  String get errorNotNegative;
+
+  /// No description provided for @errorQuantityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity'**
+  String get errorQuantityRequired;
+
+  /// No description provided for @errorPriceRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price'**
+  String get errorPriceRequired;
+
+  /// No description provided for @quantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get quantityLabel;
+
+  /// No description provided for @averageModeBuys.
+  ///
+  /// In en, this message translates to:
+  /// **'Average of buys'**
+  String get averageModeBuys;
+
+  /// No description provided for @averageModeTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Reach a target average'**
+  String get averageModeTarget;
+
+  /// No description provided for @averageBuyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy {number}'**
+  String averageBuyTitle(int number);
+
+  /// No description provided for @averagePriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get averagePriceLabel;
+
+  /// No description provided for @averageAddBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Add buy'**
+  String get averageAddBuy;
+
+  /// No description provided for @averageRemoveBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove buy {number}'**
+  String averageRemoveBuy(int number);
+
+  /// No description provided for @averageFeesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Total fees'**
+  String get averageFeesLabel;
+
+  /// No description provided for @averageFeesHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the cost'**
+  String get averageFeesHelper;
+
+  /// No description provided for @averageHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Average price'**
+  String get averageHeroLabel;
+
+  /// No description provided for @averageHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} · cost {cost}'**
+  String averageHeroSub(String quantity, String cost);
+
+  /// No description provided for @averageStatQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Total quantity'**
+  String get averageStatQuantity;
+
+  /// No description provided for @averageStatCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Total cost (fees included)'**
+  String get averageStatCost;
+
+  /// No description provided for @averageStatRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Price range'**
+  String get averageStatRange;
+
+  /// No description provided for @averageRangeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{low} – {high}'**
+  String averageRangeValue(String low, String high);
+
+  /// No description provided for @averageSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Average price: {price}, {quantity}, cost {cost}'**
+  String averageSemantics(String price, String quantity, String cost);
+
+  /// No description provided for @averageEmptyBuys.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity and a price for at least one buy'**
+  String get averageEmptyBuys;
+
+  /// No description provided for @averageHeldQuantityLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity you hold'**
+  String get averageHeldQuantityLabel;
+
+  /// No description provided for @averageHeldAverageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your average price'**
+  String get averageHeldAverageLabel;
+
+  /// No description provided for @averageNewPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Price of the new buy'**
+  String get averageNewPriceLabel;
+
+  /// No description provided for @averageTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target average'**
+  String get averageTargetLabel;
+
+  /// No description provided for @averageErrTargetDown.
+  ///
+  /// In en, this message translates to:
+  /// **'To average down, the target must be between {low} and {high}'**
+  String averageErrTargetDown(String low, String high);
+
+  /// No description provided for @averageErrTargetUp.
+  ///
+  /// In en, this message translates to:
+  /// **'To average up, the target must be between {low} and {high}'**
+  String averageErrTargetUp(String low, String high);
+
+  /// No description provided for @averageErrSamePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'The new price equals your average, so it can\'t change'**
+  String get averageErrSamePrice;
+
+  /// No description provided for @averageEmptyHeld.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the quantity you hold'**
+  String get averageEmptyHeld;
+
+  /// No description provided for @averageEmptyAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your average price'**
+  String get averageEmptyAverage;
+
+  /// No description provided for @averageEmptyNewPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the price of the new buy'**
+  String get averageEmptyNewPrice;
+
+  /// No description provided for @averageEmptyTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the average you want to reach'**
+  String get averageEmptyTarget;
+
+  /// No description provided for @averageTargetHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To reach your target'**
+  String get averageTargetHeroLabel;
+
+  /// No description provided for @averageTargetHeroValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Buy {formatted} unit} other{Buy {formatted} units}}'**
+  String averageTargetHeroValue(num count, String formatted);
+
+  /// No description provided for @averageTargetHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'costs {cost}'**
+  String averageTargetHeroSub(String cost);
+
+  /// No description provided for @averageTargetSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'To reach your target: {quantity}, {cost}'**
+  String averageTargetSemantics(String quantity, String cost);
+
+  /// Heading of the results rounded up to whole units.
+  ///
+  /// In en, this message translates to:
+  /// **'In whole units'**
+  String get averageWholeTitle;
+
+  /// No description provided for @averageWholeBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get averageWholeBuy;
+
+  /// No description provided for @averageWholeCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get averageWholeCost;
+
+  /// No description provided for @averageWholeAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'New average'**
+  String get averageWholeAverage;
+
+  /// No description provided for @averageStatNewQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'New total quantity'**
+  String get averageStatNewQuantity;
+
+  /// No description provided for @averageStatNewCost.
+  ///
+  /// In en, this message translates to:
+  /// **'New total cost'**
+  String get averageStatNewCost;
+
+  /// No description provided for @plDirectionLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long (buy → sell)'**
+  String get plDirectionLong;
+
+  /// No description provided for @plDirectionShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short (sell → buy back)'**
+  String get plDirectionShort;
+
+  /// No description provided for @plBuyPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy price'**
+  String get plBuyPriceLabel;
+
+  /// No description provided for @plSellPriceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell price'**
+  String get plSellPriceLabel;
+
+  /// No description provided for @plSellEntryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell price (entry)'**
+  String get plSellEntryLabel;
+
+  /// No description provided for @plBuyBackLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy-back price (exit)'**
+  String get plBuyBackLabel;
+
+  /// No description provided for @plBuyFeeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy fee'**
+  String get plBuyFeeLabel;
+
+  /// No description provided for @plSellFeeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sell fee'**
+  String get plSellFeeLabel;
+
+  /// No description provided for @plTaxLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax on profit'**
+  String get plTaxLabel;
+
+  /// No description provided for @plTaxHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied only when there is a profit'**
+  String get plTaxHelper;
+
+  /// No description provided for @plTaxError.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax must be between 0 and 100'**
+  String get plTaxError;
+
+  /// No description provided for @plHeroProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Net profit'**
+  String get plHeroProfit;
+
+  /// No description provided for @plHeroLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Net loss'**
+  String get plHeroLoss;
+
+  /// No description provided for @plHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'after {fees} fees'**
+  String plHeroSub(String fees);
+
+  /// No description provided for @plHeroSubTax.
+  ///
+  /// In en, this message translates to:
+  /// **'after {fees} fees and {tax} tax'**
+  String plHeroSubTax(String fees, String tax);
+
+  /// No description provided for @plSemanticsProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Net profit: {amount}, up {percent} percent'**
+  String plSemanticsProfit(String amount, String percent);
+
+  /// No description provided for @plSemanticsLoss.
+  ///
+  /// In en, this message translates to:
+  /// **'Net loss: {amount}, down {percent} percent'**
+  String plSemanticsLoss(String amount, String percent);
+
+  /// No description provided for @plSemanticsFlat.
+  ///
+  /// In en, this message translates to:
+  /// **'Net result: no profit and no loss'**
+  String get plSemanticsFlat;
+
+  /// No description provided for @plStatGross.
+  ///
+  /// In en, this message translates to:
+  /// **'Gross P&L'**
+  String get plStatGross;
+
+  /// No description provided for @plStatFees.
+  ///
+  /// In en, this message translates to:
+  /// **'Total fees'**
+  String get plStatFees;
+
+  /// No description provided for @plStatTax.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax'**
+  String get plStatTax;
+
+  /// No description provided for @plStatBreakEvenSell.
+  ///
+  /// In en, this message translates to:
+  /// **'Break-even sell price'**
+  String get plStatBreakEvenSell;
+
+  /// No description provided for @plStatBreakEvenBuyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Break-even buy-back price'**
+  String get plStatBreakEvenBuyBack;
+
+  /// No description provided for @plStatEntryValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry value'**
+  String get plStatEntryValue;
+
+  /// No description provided for @plStatExitValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Exit value'**
+  String get plStatExitValue;
+
+  /// No description provided for @plNoBreakEven.
+  ///
+  /// In en, this message translates to:
+  /// **'No break-even price exists: the fees take the whole value'**
+  String get plNoBreakEven;
+
+  /// No description provided for @plEmptyQuantity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a quantity to see the result'**
+  String get plEmptyQuantity;
+
+  /// No description provided for @plEmptyBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the price you bought at'**
+  String get plEmptyBuy;
+
+  /// No description provided for @plEmptySell.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the price you sold at'**
+  String get plEmptySell;
+
+  /// No description provided for @plEmptyBuyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the price you bought back at'**
+  String get plEmptyBuyBack;
+
+  /// No description provided for @psAccountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Account size'**
+  String get psAccountLabel;
+
+  /// No description provided for @psRiskLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk per trade'**
+  String get psRiskLabel;
+
+  /// Screen-reader name of the % side of the risk toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'% of account'**
+  String get psRiskPercentName;
+
+  /// Screen-reader name of the amount side of the risk toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get psRiskAmountName;
+
+  /// No description provided for @psEntryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry price'**
+  String get psEntryLabel;
+
+  /// No description provided for @psStopLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop-loss price'**
+  String get psStopLabel;
+
+  /// No description provided for @psTargetLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Target price (optional)'**
+  String get psTargetLabel;
+
+  /// No description provided for @psFractionalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow fractional units'**
+  String get psFractionalLabel;
+
+  /// No description provided for @psFractionalHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on for crypto and forex'**
+  String get psFractionalHelper;
+
+  /// No description provided for @psNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Fees and slippage are not included.'**
+  String get psNote;
+
+  /// No description provided for @psDirectionLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Long'**
+  String get psDirectionLong;
+
+  /// No description provided for @psDirectionShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Short'**
+  String get psDirectionShort;
+
+  /// No description provided for @psDirectionHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction: {direction}'**
+  String psDirectionHelper(String direction);
+
+  /// No description provided for @psRiskPercentError.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk can\'t be more than 100%'**
+  String get psRiskPercentError;
+
+  /// No description provided for @psStopEqualsEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'The stop-loss can\'t equal the entry price'**
+  String get psStopEqualsEntry;
+
+  /// No description provided for @psTargetWrongLong.
+  ///
+  /// In en, this message translates to:
+  /// **'For a long position the target must be above the entry price'**
+  String get psTargetWrongLong;
+
+  /// No description provided for @psTargetWrongShort.
+  ///
+  /// In en, this message translates to:
+  /// **'For a short position the target must be below the entry price'**
+  String get psTargetWrongShort;
+
+  /// No description provided for @psHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Position size'**
+  String get psHeroLabel;
+
+  /// No description provided for @psHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'position {value} · risk {risk}'**
+  String psHeroSub(String value, String risk);
+
+  /// No description provided for @psSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Position size: {units}, position {value}, risk {risk}'**
+  String psSemantics(String units, String value, String risk);
+
+  /// No description provided for @psStatValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Position value'**
+  String get psStatValue;
+
+  /// No description provided for @psStatPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'% of account'**
+  String get psStatPercent;
+
+  /// No description provided for @psStatRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual risk'**
+  String get psStatRisk;
+
+  /// No description provided for @psStatRewardRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk : reward'**
+  String get psStatRewardRisk;
+
+  /// No description provided for @psRewardRiskValue.
+  ///
+  /// In en, this message translates to:
+  /// **'1 : {ratio}'**
+  String psRewardRiskValue(String ratio);
+
+  /// No description provided for @psStatProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Potential profit'**
+  String get psStatProfit;
+
+  /// No description provided for @psWarnLeverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs more than your account: margin or leverage'**
+  String get psWarnLeverage;
+
+  /// No description provided for @psZeroUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Your risk is smaller than one unit\'s risk'**
+  String get psZeroUnits;
+
+  /// No description provided for @psEmptyAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account size to begin'**
+  String get psEmptyAccount;
+
+  /// No description provided for @psEmptyRisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter how much you will risk per trade'**
+  String get psEmptyRisk;
+
+  /// No description provided for @psEmptyEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the entry price'**
+  String get psEmptyEntry;
+
+  /// No description provided for @psEmptyStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the stop-loss price'**
+  String get psEmptyStop;
 }
 
 class _AppLocalizationsDelegate

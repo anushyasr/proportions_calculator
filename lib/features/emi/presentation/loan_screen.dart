@@ -311,7 +311,10 @@ class _Results extends StatelessWidget {
         ResultHero(
           label: l10n.loanHeroLabel,
           value: f.currencyAmount(result.emi),
-          subLine: l10n.loanHeroSub(months, f.currencyAmount(total)),
+          // Two lines on purpose, so the sentence never breaks mid-phrase.
+          subLine:
+              '${l10n.loanHeroSub(months)}\n'
+              '${l10n.loanHeroSubTotal(f.currencyAmount(total))}',
           trailing: DonutChart.compact(
             values: [result.principal, result.totalInterest],
             semanticsLabel: l10n.loanDonutSemantics(
@@ -351,7 +354,7 @@ class _Results extends StatelessWidget {
             ),
             StatTile(
               label: l10n.loanStatRatio,
-              value: l10n.loanStatRatioValue(f.percent(vsLoan, decimals: 0)),
+              value: f.percent(vsLoan, decimals: 0),
             ),
           ],
         ),

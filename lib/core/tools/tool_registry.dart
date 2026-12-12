@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/average_price/presentation/average_price_screen.dart';
 import '../../features/emi/presentation/loan_screen.dart';
+import '../../features/position_size/presentation/position_size_screen.dart';
+import '../../features/profit_loss/presentation/profit_loss_screen.dart';
 import '../../features/proportion/presentation/rule_of_three_screen.dart';
 import '../../features/split/presentation/split_screen.dart';
 import '../../features/stock_change/presentation/price_change_screen.dart';
@@ -17,6 +20,36 @@ final List<ToolDefinition> toolRegistry = [
     category: ToolCategory.trading,
     icon: Icons.trending_up,
     builder: (_) => const PriceChangeScreen(),
+    maxBodyWidth: 1040,
+  ),
+  ToolDefinition(
+    id: 'average-price',
+    title: (l) => l.toolAveragePriceTitle,
+    description: (l) => l.toolAveragePriceDescription,
+    keywords: (l) => l.toolAveragePriceKeywords,
+    category: ToolCategory.trading,
+    icon: Icons.stacked_line_chart,
+    builder: (_) => const AveragePriceScreen(),
+    maxBodyWidth: 1040,
+  ),
+  ToolDefinition(
+    id: 'profit-loss',
+    title: (l) => l.toolProfitLossTitle,
+    description: (l) => l.toolProfitLossDescription,
+    keywords: (l) => l.toolProfitLossKeywords,
+    category: ToolCategory.trading,
+    icon: Icons.account_balance_wallet_outlined,
+    builder: (_) => const ProfitLossScreen(),
+    maxBodyWidth: 1040,
+  ),
+  ToolDefinition(
+    id: 'position-size',
+    title: (l) => l.toolPositionSizeTitle,
+    description: (l) => l.toolPositionSizeDescription,
+    keywords: (l) => l.toolPositionSizeKeywords,
+    category: ToolCategory.trading,
+    icon: Icons.straighten,
+    builder: (_) => const PositionSizeScreen(),
     maxBodyWidth: 1040,
   ),
   ToolDefinition(

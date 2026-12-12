@@ -65,11 +65,12 @@ void main() {
 
     expect(find.text('Monthly instalment'), findsOneWidget);
     expect(find.text('\$8,678.23'), findsOneWidget);
-    expect(find.text('for 240 months · total \$2,082,775.76'), findsOneWidget);
+    expect(find.text('for 240 months\ntotal \$2,082,775.76'), findsOneWidget);
     expect(find.text('Interest · 52%'), findsOneWidget);
     expect(find.text('Principal · 48%'), findsOneWidget);
     expect(find.text('\$1,082,775.76'), findsWidgets);
-    expect(find.text('108% of the loan amount'), findsOneWidget);
+    expect(find.text('Interest as % of loan'), findsOneWidget);
+    expect(find.text('108%'), findsOneWidget);
     // The last instalment equals the regular one, so no note.
     expect(find.textContaining('Last instalment'), findsNothing);
   });
@@ -80,8 +81,9 @@ void main() {
     await type(t, 'Interest rate', '0');
     await type(t, 'Tenure', '1');
     expect(find.text('\$1,000.00'), findsOneWidget);
-    expect(find.text('for 12 months · total \$12,000.00'), findsOneWidget);
-    expect(find.text('0% of the loan amount'), findsOneWidget);
+    expect(find.text('for 12 months\ntotal \$12,000.00'), findsOneWidget);
+    expect(find.text('Interest as % of loan'), findsOneWidget);
+    expect(find.text('0%'), findsWidgets);
   });
 
   testWidgets('switching years ↔ months converts 2.5 years to 30 months', (
@@ -284,5 +286,55 @@ void main() {
     expect(hero.dx, greaterThan(input.dx + 300));
     expect(hero.dy, lessThan(500));
     expect(find.text('Repayment schedule'), findsOneWidget);
+  });
+
+  testWidgets('keyboard "next" moves from amount to rate to tenure', (t) async {
+    await pumpScreen(t);
+    // Filled fields have a clear button; "next" must still skip it.
+    await type(t, 'Loan amount', '1000000');
+    await type(t, 'Interest rate', '8.5');
+    await type(t, 'Tenure', '20');
+    await expectNextChain(t, 'Loan amount', ['Interest rate', 'Tenure']);
+    expect(
+      t.widget<TextField>(fieldLabelled('Tenure')).textInputAction,
+      TextInputAction.done,
+    );
+  });
+
+  group('hero and tiles at 412 dp', () {
+    testWidgets('the sub-line breaks between the two facts, not mid-phrase', (
+      t,
+    ) async {
+      await loadAppFont(t);
+      await pumpScreen(t);
+      await fillReference(t);
+      final sub = find.text('for 240 months\ntotal \$2,082,775.76');
+      expect(sub, findsOneWidget);
+      // Two lines: one per fact; neither wraps again.
+      expect(lineCount(t, sub), 2);
+    });
+
+    testWidgets('"Interest as % of loan" does not wrap; tiles share a height', (
+      t,
+    ) async {
+      await loadAppFont(t);
+      await pumpScreen(t);
+      await fillReference(t);
+      expect(find.text('108%'), findsOneWidget);
+      expect(lineCount(t, find.text('Interest as % of loan')), 1);
+      expect(lineCount(t, find.text('108%')), 1);
+      double height(String label) => t
+          .getSize(
+            find
+                .ancestor(
+                  of: find.textContaining(label),
+                  matching: find.byType(Container),
+                )
+                .first,
+          )
+          .height;
+      expect(height('Total payable'), height('Interest as % of loan'));
+      expect(height('Principal'), height('Interest ·'));
+    });
   });
 }

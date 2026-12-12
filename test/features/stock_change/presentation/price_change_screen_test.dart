@@ -185,4 +185,12 @@ void main() {
     expect(tops, hasLength(1));
     await t.pumpAndSettle();
   });
+
+  testWidgets('keyboard "next" visits every field in order', (t) async {
+    await pumpScreen(t);
+    await expectNextChain(t, 'Start price', ['End price']);
+    await t.tap(find.text('Apply a % change'));
+    await t.pump();
+    await expectNextChain(t, 'Start price', ['% change']);
+  });
 }

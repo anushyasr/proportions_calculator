@@ -336,6 +336,34 @@ void main() {
     }
   });
 
+  group('StatRow', () {
+    testWidgets('tiles of one line share the height of the tallest', (t) async {
+      await pump(
+        t,
+        const StatRow(
+          minTileWidth: 150,
+          children: [
+            StatTile(label: 'Short', value: '1'),
+            StatTile(
+              label: 'A much longer label that wraps over several lines',
+              value: '2',
+            ),
+            StatTile(label: 'Third', value: '3'),
+          ],
+        ),
+      );
+      final tiles = find.byType(StatTile);
+      final heights = [
+        for (var i = 0; i < 3; i++) t.getSize(tiles.at(i)).height,
+      ];
+      // Tiles 0 and 1 share a line; tile 2 is alone on the next.
+      expect(heights[0], heights[1]);
+      expect(heights[0], greaterThan(heights[2]));
+      // The short last line keeps the same tile width.
+      expect(t.getSize(tiles.at(2)).width, t.getSize(tiles.at(0)).width);
+    });
+  });
+
   group('SquareIconButton', () {
     testWidgets('is 44 dp with a 48 dp touch target', (t) async {
       await pump(

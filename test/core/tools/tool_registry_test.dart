@@ -8,7 +8,15 @@ void main() {
   test('ids are unique, stable and URL-safe', () {
     final ids = toolRegistry.map((t) => t.id).toList();
     expect(ids.toSet().length, ids.length);
-    expect(ids, ['price-change', 'split', 'rule-of-three', 'loan-emi']);
+    expect(ids, [
+      'price-change',
+      'average-price',
+      'profit-loss',
+      'position-size',
+      'split',
+      'rule-of-three',
+      'loan-emi',
+    ]);
     for (final id in ids) {
       expect(id, matches(RegExp(r'^[a-z0-9-]+$')));
     }

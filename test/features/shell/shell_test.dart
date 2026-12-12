@@ -55,6 +55,23 @@ void main() {
       expect(find.text('Search calculators'), findsOneWidget);
     });
 
+    testWidgets('a tool page has one settings button, in the app bar', (
+      t,
+    ) async {
+      await pumpShell(t, location: '/tool/split');
+      expect(find.byTooltip('Settings'), findsOneWidget);
+    });
+
+    testWidgets('expanded width: only the list pane has a settings button', (
+      t,
+    ) async {
+      await pumpShell(t, size: tabletLandscape, location: '/tool/split');
+      expect(find.byTooltip('Settings'), findsOneWidget);
+      final button = t.getRect(find.byTooltip('Settings'));
+      // It sits in the 360 dp list pane, not in the tool's app bar.
+      expect(button.right, lessThanOrEqualTo(360));
+    });
+
     testWidgets('settings opens from a tool and returns to it', (t) async {
       await pumpShell(t, location: '/tool/split');
       await t.tap(find.byTooltip('Settings'));
@@ -226,6 +243,40 @@ void main() {
       expect(find.text('Price change'), findsOneWidget);
     });
 
+    testWidgets('the Trading chip lists 4 tools in registry order', (t) async {
+      await pumpShell(t, size: const Size(412, 2000));
+      await t.tap(find.widgetWithText(ChoiceChip, 'Trading'));
+      await t.pump();
+      expect(find.byType(ToolTile), findsNWidgets(4));
+      final ids = [
+        for (final tile in t.widgetList<ToolTile>(find.byType(ToolTile)))
+          tile.tool.id,
+      ];
+      expect(ids, [
+        'price-change',
+        'average-price',
+        'profit-loss',
+        'position-size',
+      ]);
+    });
+
+    testWidgets('search finds the new tools by their keywords', (t) async {
+      await pumpShell(t, size: const Size(412, 2000));
+      await t.enterText(find.byType(TextField), 'stop loss');
+      await t.pump();
+      expect(find.byType(ToolTile), findsOneWidget);
+      expect(find.text('Position size'), findsOneWidget);
+
+      await t.enterText(find.byType(TextField), 'break even');
+      await t.pump();
+      expect(find.byType(ToolTile), findsOneWidget);
+      expect(find.text('Profit & loss'), findsOneWidget);
+
+      await t.enterText(find.byType(TextField), 'cost basis');
+      await t.pump();
+      expect(find.text('Average price'), findsOneWidget);
+    });
+
     testWidgets('no match shows the empty state', (t) async {
       await pumpShell(t);
       await t.enterText(find.byType(TextField), 'zzzz');
@@ -272,7 +323,7 @@ void main() {
     });
 
     testWidgets('long press opens the favourites menu', (t) async {
-      await pumpShell(t, size: const Size(360, 1200));
+      await pumpShell(t, size: const Size(360, 2000));
       await t.longPress(find.text('Split an amount'));
       await t.pumpAndSettle();
       await t.tap(find.text('Add to favourites'));
@@ -289,9 +340,17 @@ void main() {
   });
 
   group('home: chips, grid and pinned', () {
-    const tall = Size(412, 1400);
+    const tall = Size(412, 2000);
     final tiles = [
-      for (final id in ['price-change', 'split', 'rule-of-three', 'loan-emi'])
+      for (final id in [
+        'price-change',
+        'average-price',
+        'profit-loss',
+        'position-size',
+        'split',
+        'rule-of-three',
+        'loan-emi',
+      ])
         find.byKey(ValueKey('tile-$id')),
     ];
 
@@ -299,7 +358,7 @@ void main() {
       t,
     ) async {
       await pumpShell(t, size: tall);
-      expect(find.byType(ToolTile), findsNWidgets(4));
+      expect(find.byType(ToolTile), findsNWidgets(7));
       // "All": a header per category as well as the chip.
       expect(find.text('Loans'), findsNWidgets(2));
 
@@ -311,7 +370,7 @@ void main() {
 
       await t.tap(find.widgetWithText(ChoiceChip, 'All'));
       await t.pump();
-      expect(find.byType(ToolTile), findsNWidgets(4));
+      expect(find.byType(ToolTile), findsNWidgets(7));
     });
 
     testWidgets('chips are All, then one per used category', (t) async {
@@ -371,9 +430,9 @@ void main() {
       for (final f in tiles) {
         expect(t.getSize(f).height, greaterThanOrEqualTo(150));
       }
-      final colors = Theme.of(t.element(tiles[3])).extension<AppColors>()!;
+      final colors = Theme.of(t.element(tiles.last)).extension<AppColors>()!;
       final material = t.widget<Material>(
-        find.descendant(of: tiles[3], matching: find.byType(Material)).first,
+        find.descendant(of: tiles.last, matching: find.byType(Material)).first,
       );
       expect(material.color, colors.loansTint.tile);
     });
@@ -421,7 +480,15 @@ void main() {
       expect(t.takeException(), isNull);
     });
 
-    for (final id in ['price-change', 'split', 'rule-of-three', 'loan-emi']) {
+    for (final id in [
+      'price-change',
+      'average-price',
+      'profit-loss',
+      'position-size',
+      'split',
+      'rule-of-three',
+      'loan-emi',
+    ]) {
       testWidgets('tool page $id at 2.0x on 360x800 has no overflow', (
         t,
       ) async {

@@ -4,10 +4,13 @@ import '../theme/app_spacing.dart';
 
 /// One option of a [ChoiceSegment].
 class ChoiceOption<T> {
-  const ChoiceOption(this.value, this.label, {this.icon});
+  const ChoiceOption(this.value, this.label, {this.icon, this.semanticsLabel});
   final T value;
   final String label;
   final IconData? icon;
+
+  /// Read by screen readers instead of [label] (e.g. "Percent" for `%`).
+  final String? semanticsLabel;
 }
 
 /// The themed segmented control used to pick a mode: a pill track with a
@@ -47,6 +50,8 @@ class ChoiceSegment<T> extends StatelessWidget {
                   button: true,
                   selected: o.value == selected,
                   inMutuallyExclusiveGroup: true,
+                  label: o.semanticsLabel,
+                  excludeSemantics: o.semanticsLabel != null,
                   child: Material(
                     color: o.value == selected
                         ? scheme.primary

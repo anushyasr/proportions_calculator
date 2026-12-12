@@ -71,7 +71,8 @@ class StatTile extends StatelessWidget {
 }
 
 /// 2–4 [StatTile]s in a row. Tiles wrap onto the next line instead of
-/// overflowing at large text sizes.
+/// overflowing at large text sizes, and the tiles of one line always share
+/// the same height.
 class StatRow extends StatelessWidget {
   const StatRow({required this.children, super.key, this.minTileWidth = 96});
 
@@ -89,12 +90,26 @@ class StatRow extends StatelessWidget {
         final min = minTileWidth * scale;
         var perRow = ((c.maxWidth + Gap.m) / (min + Gap.m)).floor();
         perRow = perRow.clamp(1, n);
-        final width = (c.maxWidth - Gap.m * (perRow - 1)) / perRow;
-        return Wrap(
-          spacing: Gap.m,
-          runSpacing: Gap.m,
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            for (final child in children) SizedBox(width: width, child: child),
+            for (var i = 0; i < n; i += perRow) ...[
+              if (i > 0) const SizedBox(height: Gap.m),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var j = 0; j < perRow; j++) ...[
+                      if (j > 0) const SizedBox(width: Gap.m),
+                      // A short last line keeps the same tile width.
+                      Expanded(
+                        child: i + j < n ? children[i + j] : const SizedBox(),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
           ],
         );
       },
