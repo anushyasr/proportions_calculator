@@ -18,14 +18,14 @@ String formatAmount(num value, {String? locale}) =>
 /// Zero (after rounding) has no sign.
 String formatSignedPercent(num value, {String? locale}) {
   final body = _fixed(2, locale).format(value.abs());
-  if (_isZeroText(body)) return '$body%';
+  if (_roundsToZero(value, 2)) return '$body%';
   return '${value < 0 ? _minus : '+'}$body%';
 }
 
 /// Formats a signed amount, e.g. `+250.00` or `−100.00`.
 String formatSignedAmount(num value, {String? locale}) {
   final body = _fixed(2, locale).format(value.abs());
-  if (_isZeroText(body)) return body;
+  if (_roundsToZero(value, 2)) return body;
   return '${value < 0 ? _minus : '+'}$body';
 }
 
@@ -44,4 +44,7 @@ String formatPlain(num value, {int maxDecimals = 4, String? locale}) {
   return text == '-0' ? '0' : text;
 }
 
-bool _isZeroText(String text) => !RegExp('[1-9]').hasMatch(text);
+/// True when [value] shows as zero with [digits] decimals. Decided from the
+/// number, not the formatted text (which may use non-Latin digits).
+bool _roundsToZero(num value, int digits) =>
+    double.tryParse(value.abs().toStringAsFixed(digits)) == 0;

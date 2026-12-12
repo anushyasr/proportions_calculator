@@ -5,10 +5,13 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 
 import 'app.dart';
+import 'core/format/format_locale.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  Intl.defaultLocale = PlatformDispatcher.instance.locale.toLanguageTag();
+  Intl.defaultLocale = resolveFormatLocale(
+    PlatformDispatcher.instance.locale.toLanguageTag(),
+  );
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
