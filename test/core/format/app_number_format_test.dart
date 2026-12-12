@@ -38,6 +38,7 @@ const _styles = [
 ];
 
 void main() {
+  currencyAffixTests();
   for (final c in _styles) {
     group(c.style.name, () {
       final f = fmt(c.style);
@@ -189,5 +190,39 @@ void main() {
     final f = fmt(NumberStyle.us);
     expect(f.amount(double.nan), '\u2013');
     expect(f.signedPercent(double.infinity), '\u2013');
+  });
+}
+
+void currencyAffixTests() {
+  group('currency affix', () {
+    test('US puts \$ before the number', () {
+      final f = AppNumberFormat.resolve(
+        deviceLocale: 'en-US',
+        style: NumberStyle.us,
+        currency: const CurrencyChoice.code('USD'),
+      );
+      expect(f.currencyPrefix, r'$');
+      expect(f.currencySuffix, isNull);
+    });
+
+    test('German puts € after the number, with a space', () {
+      final f = AppNumberFormat.resolve(
+        deviceLocale: 'en-US',
+        style: NumberStyle.german,
+        currency: const CurrencyChoice.code('EUR'),
+      );
+      expect(f.currencyPrefix, isNull);
+      expect(f.currencySuffix, matches(RegExp(r'^\s€$')));
+    });
+
+    test('no currency gives no affix', () {
+      final f = AppNumberFormat.resolve(
+        deviceLocale: 'en-US',
+        style: NumberStyle.us,
+        currency: CurrencyChoice.none,
+      );
+      expect(f.currencyPrefix, isNull);
+      expect(f.currencySuffix, isNull);
+    });
   });
 }

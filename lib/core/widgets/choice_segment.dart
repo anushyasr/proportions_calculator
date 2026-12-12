@@ -15,7 +15,11 @@ class ChoiceSegment<T> extends StatelessWidget {
     required this.selected,
     required this.onChanged,
     super.key,
+    this.compact = false,
   });
+
+  /// Narrow segments for many short labels (digits) on a 360 dp screen.
+  final bool compact;
 
   final List<ChoiceOption<T>> options;
   final T selected;
@@ -25,6 +29,14 @@ class ChoiceSegment<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     return SegmentedButton<T>(
       showSelectedIcon: false,
+      style: compact
+          ? const ButtonStyle(
+              minimumSize: WidgetStatePropertyAll(Size(0, 48)),
+              padding: WidgetStatePropertyAll(
+                EdgeInsets.symmetric(horizontal: 4),
+              ),
+            )
+          : null,
       segments: [
         for (final o in options)
           ButtonSegment<T>(

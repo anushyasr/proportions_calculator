@@ -22,6 +22,7 @@ class AppNumberField extends StatefulWidget {
     this.max,
     this.prefix,
     this.suffix,
+    this.currency = false,
     this.helperText,
     this.errorText,
     this.hintText,
@@ -37,7 +38,14 @@ class AppNumberField extends StatefulWidget {
   final TextEditingController? controller;
 
   /// Value shown initially (only when no controller text is set).
+  ///
+  /// [onChanged] is not called while building. Instead, the field reports a
+  /// value it set itself (initial text, or a re-render that changed the
+  /// value) once, right after the frame, so a parent that starts with `null`
+  /// ends up with the right value.
   final double? initialValue;
+
+  /// Called when the value changes. Never called synchronously during build.
   final ValueChanged<double?>? onChanged;
   final ValueChanged<double?>? onSubmitted;
   final bool allowNegative;
@@ -50,6 +58,10 @@ class AppNumberField extends StatefulWidget {
   /// Text before / after the number (`$`, `%`, `×`, `yrs`).
   final String? prefix;
   final String? suffix;
+
+  /// Adds the currency symbol on the side the number format puts it (`$1`
+  /// or `1 €`). An explicit [prefix] / [suffix] wins on its side.
+  final bool currency;
   final String? helperText;
 
   /// Error from the caller; wins over the min / max messages.
@@ -74,6 +86,13 @@ class _AppNumberFieldState extends State<AppNumberField> {
   NumberCodec? _codec;
   late TextInputFormatter _formatter;
   double? _value;
+
+  /// The last value the parent was told about (or `null` before the first).
+  double? _announced;
+  bool _announceQueued = false;
+
+  /// True while the field itself writes the controller (no `onChanged`).
+  bool _writing = false;
   bool _pasteRejected = false;
 
   @override
@@ -120,31 +139,54 @@ class _AppNumberFieldState extends State<AppNumberField> {
       onRejected: () => setState(() => _pasteRejected = true),
     );
     final text = _controller.text;
-    if (prev == null) {
-      if (text.isEmpty && widget.initialValue != null) {
-        _controller.text = next.formatValue(widget.initialValue);
+    _writing = true;
+    try {
+      if (prev == null) {
+        if (text.isEmpty && widget.initialValue != null) {
+          _controller.text = next.formatValue(widget.initialValue);
+        } else if (text.isNotEmpty) {
+          final rendered = next.formatValue(next.parse(text));
+          if (rendered != text) _controller.text = rendered;
+        }
       } else if (text.isNotEmpty) {
-        _controller.text = next.formatValue(next.parse(text));
+        final v = prev.parse(text);
+        final rendered = next.formatValue(v);
+        if (rendered != text) {
+          _controller.value = TextEditingValue(
+            text: rendered,
+            selection: TextSelection.collapsed(offset: rendered.length),
+          );
+        }
       }
-    } else if (text.isNotEmpty) {
-      final v = prev.parse(text);
-      final rendered = next.formatValue(v);
-      if (rendered != text) {
-        _controller.value = TextEditingValue(
-          text: rendered,
-          selection: TextSelection.collapsed(offset: rendered.length),
-        );
-      }
+    } finally {
+      _writing = false;
     }
     _value = _codec!.parse(_controller.text);
+    if (_value != _announced) _announceAfterFrame();
+  }
+
+  /// Tells the parent about a value the field set itself, after the frame.
+  void _announceAfterFrame() {
+    if (_announceQueued) return;
+    _announceQueued = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _announceQueued = false;
+      if (!mounted || _value == _announced) return;
+      _announced = _value;
+      widget.onChanged?.call(_value);
+    });
   }
 
   void _onText() {
+    if (_writing) return; // initial / re-rendered text: build follows anyway
     final v = _codec!.parse(_controller.text);
     final changed = v != _value;
     _value = v;
     if (_pasteRejected && changed) _pasteRejected = false;
-    if (changed) widget.onChanged?.call(v);
+    if (changed) {
+      _announced = v;
+      widget.onChanged?.call(v);
+    }
     if (mounted) setState(() {});
   }
 
@@ -174,6 +216,7 @@ class _AppNumberFieldState extends State<AppNumberField> {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final hasText = _controller.text.isNotEmpty;
+    final fmt = context.numberFormat;
     return TextField(
       controller: _controller,
       focusNode: widget.focusNode,
@@ -193,8 +236,10 @@ class _AppNumberFieldState extends State<AppNumberField> {
         helperText: widget.helperText,
         errorText: _error(l10n),
         errorMaxLines: 2,
-        prefixText: widget.prefix,
-        suffixText: widget.suffix,
+        prefixText:
+            widget.prefix ?? (widget.currency ? fmt.currencyPrefix : null),
+        suffixText:
+            widget.suffix ?? (widget.currency ? fmt.currencySuffix : null),
         suffixIcon: hasText && widget.enabled
             ? IconButton(
                 tooltip: l10n.actionClear,

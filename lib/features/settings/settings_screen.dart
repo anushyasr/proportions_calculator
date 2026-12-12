@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -11,7 +12,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/choice_segment.dart';
 import '../../core/widgets/section_card.dart';
 import '../../l10n/app_localizations.dart';
-import '../gallery/component_gallery.dart';
 import 'currency_picker.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -36,8 +36,8 @@ class SettingsScreen extends StatelessWidget {
     };
     final styleLabel = settings.numberStyle == NumberStyle.auto
         ? l10n.numberFormatAutoValue(_exampleOf(auto))
-        : settings.numberStyle.example;
-    final decimalValues = <int?>[null, 0, 1, 2, 3, 4];
+        : '${_styleName(l10n, settings.numberStyle)} · '
+              '${settings.numberStyle.example}';
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.settingsTitle)),
@@ -95,39 +95,33 @@ class SettingsScreen extends StatelessWidget {
                     if (picked != null) await settings.setNumberStyle(picked);
                   },
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    Gap.l,
-                    Gap.s,
-                    Gap.l,
-                    Gap.s,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l10n.settingsDecimals,
-                        style: theme.textTheme.bodyLarge,
-                      ),
-                      const SizedBox(height: Gap.s),
-                      Wrap(
-                        spacing: Gap.s,
-                        runSpacing: Gap.s,
-                        children: [
-                          for (final d in decimalValues)
-                            ChoiceChip(
-                              selected: settings.decimals == d,
-                              showCheckmark: false,
-                              label: Text(
-                                d == null
-                                    ? l10n.decimalsAutoValue(f.currencyDigits)
-                                    : '$d',
-                              ),
-                              onSelected: (_) => settings.setDecimals(d),
-                            ),
+                ListTile(
+                  title: Text(l10n.settingsDecimals),
+                  subtitle: Padding(
+                    padding: const EdgeInsets.only(top: Gap.s),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Keep the digits readable but on one line at 360 dp.
+                        MediaQuery.withClampedTextScaling(
+                          maxScaleFactor: 1.3,
+                          child: ChoiceSegment<int?>(
+                            compact: true,
+                            selected: settings.decimals,
+                            onChanged: settings.setDecimals,
+                            options: [
+                              ChoiceOption<int?>(null, l10n.currencyAuto),
+                              for (final d in const [0, 1, 2, 3, 4])
+                                ChoiceOption<int?>(d, '$d'),
+                            ],
+                          ),
+                        ),
+                        if (settings.decimals == null) ...[
+                          const SizedBox(height: Gap.s),
+                          Text(l10n.decimalsAutoValue(f.currencyDigits)),
                         ],
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 Padding(
@@ -183,11 +177,7 @@ class SettingsScreen extends StatelessWidget {
                 leading: const Icon(Icons.widgets_outlined),
                 title: Text(l10n.settingsGallery),
                 trailing: const Icon(Icons.chevron_right),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => const ComponentGallery(),
-                  ),
-                ),
+                onTap: () => context.push('/settings/gallery'),
               ),
             ),
           ],
@@ -211,27 +201,40 @@ Future<NumberStyle?> _pickStyle(
   final l10n = AppLocalizations.of(context);
   return showModalBottomSheet<NumberStyle>(
     context: context,
+    isScrollControlled: true,
+    useSafeArea: true,
     builder: (ctx) => SafeArea(
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (final s in NumberStyle.values)
-            ListTile(
-              title: Text(
-                s == NumberStyle.auto
-                    ? l10n.numberFormatAutoValue(autoExample)
-                    : s.example,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final s in NumberStyle.values)
+              ListTile(
+                title: Text(_styleName(l10n, s)),
+                subtitle: Text(s == NumberStyle.auto ? autoExample : s.example),
+                trailing: s == current
+                    ? Icon(
+                        Icons.check,
+                        color: Theme.of(ctx).colorScheme.primary,
+                      )
+                    : null,
+                onTap: () => Navigator.pop(ctx, s),
               ),
-              trailing: s == current
-                  ? Icon(Icons.check, color: Theme.of(ctx).colorScheme.primary)
-                  : null,
-              onTap: () => Navigator.pop(ctx, s),
-            ),
-        ],
+          ],
+        ),
       ),
     ),
   );
 }
+
+String _styleName(AppLocalizations l10n, NumberStyle s) => switch (s) {
+  NumberStyle.auto => l10n.numberStyleAuto,
+  NumberStyle.us => l10n.numberStyleUs,
+  NumberStyle.indian => l10n.numberStyleIndian,
+  NumberStyle.german => l10n.numberStyleGerman,
+  NumberStyle.french => l10n.numberStyleFrench,
+  NumberStyle.swiss => l10n.numberStyleSwiss,
+};
 
 class _VersionText extends StatelessWidget {
   const _VersionText();

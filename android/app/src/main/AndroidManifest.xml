@@ -2,6 +2,7 @@
     <application
         android:label="Stock &amp; Finance Calculator"
         android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true"
         android:extractNativeLibs="false">
         <activity
             android:name=".MainActivity"

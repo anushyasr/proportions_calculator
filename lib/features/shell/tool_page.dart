@@ -1,0 +1,111 @@
+import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../core/layout/window_size.dart';
+import '../../core/tools/tool_definition.dart';
+import '../../core/tools/tool_registry.dart';
+import '../../l10n/app_localizations.dart';
+import 'favourite_star.dart';
+import 'list_detail.dart';
+
+/// `/tool/:id`: one tool, as a page (phone, small tablet) or as the right
+/// pane of the list-detail layout (expanded).
+///
+/// **State across layout changes.** The tool's body sits under a
+/// [GlobalKey] owned by this page's state. When the window crosses a
+/// breakpoint the same page rebuilds with a different layout and the body
+/// is moved (not rebuilt), so whatever the user typed survives rotation and
+/// resizing. The key belongs to the page, not to the app, so two pages can
+/// never claim the same key (for example while a popped page is still
+/// animating away).
+class ToolPage extends StatefulWidget {
+  const ToolPage({required this.toolId, super.key});
+
+  final String toolId;
+
+  @override
+  State<ToolPage> createState() => _ToolPageState();
+}
+
+class _ToolPageState extends State<ToolPage> {
+  final Map<String, GlobalKey> _bodyKeys = {};
+
+  @override
+  Widget build(BuildContext context) {
+    final tool = toolById(widget.toolId);
+    if (tool == null) return const SizedBox.shrink();
+    final expanded = WindowSize.of(context) == WindowSize.expanded;
+    final key = _bodyKeys.putIfAbsent(tool.id, () => GlobalKey());
+
+    final page = _ToolScaffold(
+      tool: tool,
+      showBack: !expanded,
+      body: _ToolBody(tool: tool, bodyKey: key),
+    );
+    return PopScope(
+      // In list-detail the list is always visible, so "back" leaves the app.
+      canPop: !expanded,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) SystemNavigator.pop();
+      },
+      child: expanded ? ListDetail(selectedId: tool.id, detail: page) : page,
+    );
+  }
+}
+
+class _ToolScaffold extends StatelessWidget {
+  const _ToolScaffold({
+    required this.tool,
+    required this.showBack,
+    required this.body,
+  });
+
+  final ToolDefinition tool;
+  final bool showBack;
+  final Widget body;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: showBack,
+        title: Text(tool.title(l10n)),
+        actions: [
+          FavouriteStar(toolId: tool.id),
+          IconButton(
+            tooltip: l10n.settingsTitle,
+            icon: const Icon(Icons.settings_outlined),
+            onPressed: () => context.push('/settings'),
+          ),
+        ],
+      ),
+      body: body,
+    );
+  }
+}
+
+class _ToolBody extends StatelessWidget {
+  const _ToolBody({required this.tool, required this.bodyKey});
+
+  final ToolDefinition tool;
+  final GlobalKey bodyKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      top: false,
+      child: Align(
+        alignment: Alignment.topCenter,
+        child: ConstrainedBox(
+          constraints: BoxConstraints(maxWidth: tool.maxBodyWidth),
+          child: KeyedSubtree(
+            key: bodyKey,
+            child: Builder(builder: tool.builder),
+          ),
+        ),
+      ),
+    );
+  }
+}

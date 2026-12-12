@@ -40,6 +40,7 @@ Future<TextEditingController> pumpField(
 }
 
 void main() {
+  regressionTests();
   testWidgets('groups while typing and reports the value', (t) async {
     final values = <double?>[];
     final c = await pumpField(t, onChanged: values.add);
@@ -150,5 +151,94 @@ void main() {
   testWidgets('initial value is formatted', (t) async {
     final c = await pumpField(t, initial: 1234567.89);
     expect(c.text, '1,234,567.89');
+  });
+}
+
+class _Parent extends StatefulWidget {
+  const _Parent({this.initial});
+  final double? initial;
+  @override
+  State<_Parent> createState() => _ParentState();
+}
+
+class _ParentState extends State<_Parent> {
+  double? value;
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Text('parent: ${value ?? 'none'}', key: const Key('parent')),
+      AppNumberField(
+        label: 'Amount',
+        initialValue: widget.initial,
+        onChanged: (v) => setState(() => value = v),
+      ),
+    ],
+  );
+}
+
+void regressionTests() {
+  group('initial value and the parent', () {
+    testWidgets('initialValue: 5 + setState in onChanged: no exception, '
+        'parent ends up with 5', (t) async {
+      final settings = await memorySettings();
+      await t.pumpWidget(
+        scopedApp(settings, const Scaffold(body: _Parent(initial: 5))),
+      );
+      expect(t.takeException(), isNull);
+      // Reported after the first frame, not during it.
+      await t.pump();
+      expect(t.takeException(), isNull);
+      expect(find.text('parent: 5.0'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '5'), findsOneWidget);
+    });
+
+    testWidgets('switching the number style keeps the value, no exception', (
+      t,
+    ) async {
+      final settings = await memorySettings();
+      await settings.setNumberStyle(NumberStyle.us);
+      await t.pumpWidget(
+        scopedApp(settings, const Scaffold(body: _Parent(initial: 1234.5))),
+      );
+      await t.pump();
+      expect(find.text('parent: 1234.5'), findsOneWidget);
+      expect(find.widgetWithText(TextField, '1,234.5'), findsOneWidget);
+
+      for (final style in [
+        NumberStyle.german,
+        NumberStyle.indian,
+        NumberStyle.french,
+        NumberStyle.us,
+      ]) {
+        await settings.setNumberStyle(style);
+        await t.pump();
+        await t.pump();
+        expect(t.takeException(), isNull, reason: '$style');
+        expect(find.text('parent: 1234.5'), findsOneWidget, reason: '$style');
+      }
+      expect(find.widgetWithText(TextField, '1,234.5'), findsOneWidget);
+    });
+
+    testWidgets('currency: true puts the symbol on the right side', (t) async {
+      final settings = await memorySettings();
+      await settings.setCurrency(const CurrencyChoice.code('EUR'));
+      await settings.setNumberStyle(NumberStyle.us);
+      await t.pumpWidget(
+        scopedApp(
+          settings,
+          const Scaffold(body: AppNumberField(label: 'A', currency: true)),
+        ),
+      );
+      TextField field() => t.widget<TextField>(find.byType(TextField));
+      expect(field().decoration!.prefixText, '€');
+      expect(field().decoration!.suffixText, isNull);
+      await settings.setNumberStyle(NumberStyle.german);
+      await t.pump();
+      expect(field().decoration!.prefixText, isNull);
+      expect(field().decoration!.suffixText, matches(RegExp(r'^\s€$')));
+      await settings.setCurrency(CurrencyChoice.none);
+      await t.pump();
+      expect(field().decoration!.suffixText, isNull);
+    });
   });
 }

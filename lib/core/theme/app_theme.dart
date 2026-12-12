@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
@@ -6,6 +7,23 @@ import 'app_typography.dart';
 
 /// Light and dark themes. Calm, flat, neutral surfaces with one accent.
 abstract final class AppTheme {
+  /// Transparent status and navigation bars with icons that contrast with
+  /// the theme's surface.
+  static SystemUiOverlayStyle overlayStyle(Brightness brightness) {
+    final darkIcons = brightness == Brightness.light;
+    return SystemUiOverlayStyle(
+      statusBarColor: Colors.transparent,
+      statusBarIconBrightness: darkIcons ? Brightness.dark : Brightness.light,
+      statusBarBrightness: darkIcons ? Brightness.light : Brightness.dark,
+      systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarDividerColor: Colors.transparent,
+      systemNavigationBarIconBrightness: darkIcons
+          ? Brightness.dark
+          : Brightness.light,
+      systemNavigationBarContrastEnforced: false,
+    );
+  }
+
   static ThemeData get light => _build(_lightScheme, AppColors.light);
   static ThemeData get dark => _build(_darkScheme, AppColors.dark);
 
@@ -113,6 +131,12 @@ abstract final class AppTheme {
         elevation: 0,
         centerTitle: false,
         titleTextStyle: text.titleLarge,
+        systemOverlayStyle: overlayStyle(s.brightness),
+      ),
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: PredictiveBackPageTransitionsBuilder(),
+        },
       ),
       cardTheme: CardThemeData(
         color: s.surfaceContainerLowest,
@@ -207,15 +231,6 @@ abstract final class AppTheme {
                 : s.onSurfaceVariant,
           ),
         ),
-      ),
-      bottomNavigationBarTheme: BottomNavigationBarThemeData(
-        backgroundColor: s.surfaceContainerLowest,
-        elevation: 0,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: s.primary,
-        unselectedItemColor: s.onSurfaceVariant,
-        selectedLabelStyle: text.labelMedium,
-        unselectedLabelStyle: text.labelMedium,
       ),
       chipTheme: ChipThemeData(
         shape: const StadiumBorder(),

@@ -153,4 +153,97 @@ class AppLocalizationsEn extends AppLocalizations {
   String chartShare(String label, String percent) {
     return '$label: $percent';
   }
+
+  @override
+  String get homeTitle => 'Calculators';
+
+  @override
+  String get searchHint => 'Search calculators';
+
+  @override
+  String searchNoMatches(String query) {
+    return 'No calculators match \"$query\"';
+  }
+
+  @override
+  String get favouritesTitle => 'Favourites';
+
+  @override
+  String get favouriteAdd => 'Add to favourites';
+
+  @override
+  String get favouriteRemove => 'Remove from favourites';
+
+  @override
+  String get categoryTrading => 'Trading';
+
+  @override
+  String get categoryInvesting => 'Investing';
+
+  @override
+  String get categoryLoans => 'Loans';
+
+  @override
+  String get categoryEveryday => 'Everyday';
+
+  @override
+  String get toolPriceChangeTitle => 'Price change';
+
+  @override
+  String get toolPriceChangeDescription =>
+      '% change between two prices, or the price after a % move';
+
+  @override
+  String get toolPriceChangeKeywords =>
+      'percent percentage stock gain loss return increase decrease target';
+
+  @override
+  String get toolSplitTitle => 'Split an amount';
+
+  @override
+  String get toolSplitDescription => 'Divide a total by percentages or ratios';
+
+  @override
+  String get toolSplitKeywords =>
+      'share divide allocate ratio percentage portion';
+
+  @override
+  String get toolRuleOfThreeTitle => 'Rule of three';
+
+  @override
+  String get toolRuleOfThreeDescription =>
+      'Solve A : B = C : D for the missing value';
+
+  @override
+  String get toolRuleOfThreeKeywords =>
+      'proportion ratio cross multiply direct inverse';
+
+  @override
+  String get toolLoanEmiTitle => 'Loan instalment (EMI)';
+
+  @override
+  String get toolLoanEmiDescription =>
+      'Monthly payment, total interest and repayment schedule';
+
+  @override
+  String get toolLoanEmiKeywords =>
+      'emi mortgage payment interest amortisation amortization schedule';
+
+  @override
+  String get numberStyleAuto => 'Device default';
+
+  @override
+  String get numberStyleUs => 'US / UK';
+
+  @override
+  String get numberStyleIndian => 'Indian';
+
+  @override
+  String get numberStyleGerman => 'German / European';
+
+  @override
+  String get numberStyleFrench => 'French';
+
+  @override
+  String get numberStyleSwiss => 'Swiss';
 }

@@ -10,6 +10,7 @@ Brightness brightness(WidgetTester t) =>
     Theme.of(t.element(find.byType(SettingsScreen))).brightness;
 
 void main() {
+  polishTests();
   testWidgets('changing the theme switches the brightness', (t) async {
     final settings = await memorySettings();
     await t.pumpWidget(scopedApp(settings, const SettingsScreen()));
@@ -73,5 +74,52 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Component gallery'), findsOneWidget);
+  });
+}
+
+void polishTests() {
+  testWidgets('decimals options sit on one line at 360 dp', (t) async {
+    setScreen(t, const Size(360, 800));
+    final settings = await memorySettings();
+    await t.pumpWidget(scopedApp(settings, const SettingsScreen()));
+    final ys = {
+      for (final label in ['Auto', '0', '1', '2', '3', '4'])
+        t
+            .getCenter(
+              find.descendant(
+                of: find.byType(SegmentedButton<int?>),
+                matching: find.text(label),
+              ),
+            )
+            .dy,
+    };
+    expect(ys.length, 1, reason: 'all options share one y');
+    // Aligned with the rows above (same left padding).
+    final row = t.getTopLeft(find.text('Number format')).dx;
+    expect(t.getTopLeft(find.text('Decimal places')).dx, row);
+    await t.tap(find.text('3'));
+    await t.pump();
+    expect(settings.decimals, 3);
+  });
+
+  testWidgets('number-format picker shows names and examples', (t) async {
+    final settings = await memorySettings();
+    await t.pumpWidget(scopedApp(settings, const SettingsScreen()));
+    await t.tap(find.text('Number format'));
+    await t.pumpAndSettle();
+    for (final name in [
+      'Device default',
+      'US / UK',
+      'Indian',
+      'German / European',
+      'French',
+      'Swiss',
+    ]) {
+      expect(find.text(name), findsOneWidget);
+    }
+    expect(find.text('12,34,567.89'), findsOneWidget);
+    await t.tap(find.text('German / European'));
+    await t.pumpAndSettle();
+    expect(settings.numberStyle, NumberStyle.german);
   });
 }

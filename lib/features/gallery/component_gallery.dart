@@ -6,6 +6,7 @@ import '../../core/settings/settings_scope.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_number_field.dart';
+import '../../core/widgets/calculator_layout.dart';
 import '../../core/widgets/change_badge.dart';
 import '../../core/widgets/choice_segment.dart';
 import '../../core/widgets/donut_chart.dart';
@@ -233,6 +234,9 @@ class _ComponentGalleryState extends State<ComponentGallery> {
             ],
           ),
 
+          h('CalculatorLayout (1 column below 720 dp, 2 above)'),
+          const SizedBox(height: 420, child: _LayoutDemo()),
+
           h('EmptyState'),
           const SectionCard(child: EmptyState()),
 
@@ -286,7 +290,7 @@ class _ComponentGalleryState extends State<ComponentGallery> {
                   initialValue: 1234567.89,
                   maxDecimals: 2,
                   allowNegative: true,
-                  prefix: context.numberFormat.currencySymbol,
+                  currency: true,
                 ),
               ),
             ),
@@ -347,6 +351,46 @@ class _FieldStates extends StatelessWidget {
         SizedBox(height: Gap.m),
         AppNumberField(label: 'Disabled', initialValue: 42, enabled: false),
       ],
+    );
+  }
+}
+
+class _LayoutDemo extends StatelessWidget {
+  const _LayoutDemo();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget block(String label, double height) => SectionCard(
+      child: SizedBox(
+        height: height,
+        child: Center(child: Text(label)),
+      ),
+    );
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        border: Border.all(color: Theme.of(context).colorScheme.outline),
+        borderRadius: BorderRadius.circular(Radii.card),
+      ),
+      child: CalculatorLayout(
+        mode: ChoiceSegment<String>(
+          selected: 'a',
+          onChanged: (_) {},
+          options: const [
+            ChoiceOption('a', 'Mode A'),
+            ChoiceOption('b', 'Mode B'),
+          ],
+        ),
+        inputs: Column(
+          children: [
+            const AppNumberField(label: 'Input 1'),
+            const SizedBox(height: Gap.m),
+            const AppNumberField(label: 'Input 2'),
+            const SizedBox(height: Gap.m),
+            block('More inputs', 160),
+          ],
+        ),
+        results: block('Results', 200),
+      ),
     );
   }
 }

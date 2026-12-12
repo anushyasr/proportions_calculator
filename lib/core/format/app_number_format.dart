@@ -102,6 +102,18 @@ class AppNumberFormat {
   final bool symbolBefore;
   final String symbolSpace;
 
+  /// Symbol and its spacing to put before a number (`$`, `CHF `), or `null`
+  /// when there is no currency or the symbol goes after the number.
+  String? get currencyPrefix => currencySymbol != null && symbolBefore
+      ? '$currencySymbol$symbolSpace'
+      : null;
+
+  /// Spacing and symbol to put after a number (` €`), or `null` when there is
+  /// no currency or the symbol goes before the number.
+  String? get currencySuffix => currencySymbol != null && !symbolBefore
+      ? '$symbolSpace$currencySymbol'
+      : null;
+
   NumberFormat _fixed(int digits) => NumberFormat.decimalPatternDigits(
     locale: intlLocale,
     decimalDigits: digits,

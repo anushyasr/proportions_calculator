@@ -345,6 +345,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label}: {percent}'**
   String chartShare(String label, String percent);
+
+  /// Title of the home screen. The brand name is decided later.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculators'**
+  String get homeTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search calculators'**
+  String get searchHint;
+
+  /// Shown when the search finds nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No calculators match \"{query}\"'**
+  String searchNoMatches(String query);
+
+  /// No description provided for @favouritesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get favouritesTitle;
+
+  /// No description provided for @favouriteAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get favouriteAdd;
+
+  /// No description provided for @favouriteRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get favouriteRemove;
+
+  /// No description provided for @categoryTrading.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading'**
+  String get categoryTrading;
+
+  /// No description provided for @categoryInvesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Investing'**
+  String get categoryInvesting;
+
+  /// No description provided for @categoryLoans.
+  ///
+  /// In en, this message translates to:
+  /// **'Loans'**
+  String get categoryLoans;
+
+  /// No description provided for @categoryEveryday.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyday'**
+  String get categoryEveryday;
+
+  /// No description provided for @toolPriceChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Price change'**
+  String get toolPriceChangeTitle;
+
+  /// No description provided for @toolPriceChangeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'% change between two prices, or the price after a % move'**
+  String get toolPriceChangeDescription;
+
+  /// Extra search words, separated by spaces.
+  ///
+  /// In en, this message translates to:
+  /// **'percent percentage stock gain loss return increase decrease target'**
+  String get toolPriceChangeKeywords;
+
+  /// No description provided for @toolSplitTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Split an amount'**
+  String get toolSplitTitle;
+
+  /// No description provided for @toolSplitDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Divide a total by percentages or ratios'**
+  String get toolSplitDescription;
+
+  /// No description provided for @toolSplitKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'share divide allocate ratio percentage portion'**
+  String get toolSplitKeywords;
+
+  /// No description provided for @toolRuleOfThreeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule of three'**
+  String get toolRuleOfThreeTitle;
+
+  /// No description provided for @toolRuleOfThreeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve A : B = C : D for the missing value'**
+  String get toolRuleOfThreeDescription;
+
+  /// No description provided for @toolRuleOfThreeKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'proportion ratio cross multiply direct inverse'**
+  String get toolRuleOfThreeKeywords;
+
+  /// No description provided for @toolLoanEmiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Loan instalment (EMI)'**
+  String get toolLoanEmiTitle;
+
+  /// No description provided for @toolLoanEmiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly payment, total interest and repayment schedule'**
+  String get toolLoanEmiDescription;
+
+  /// No description provided for @toolLoanEmiKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'emi mortgage payment interest amortisation amortization schedule'**
+  String get toolLoanEmiKeywords;
+
+  /// No description provided for @numberStyleAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Device default'**
+  String get numberStyleAuto;
+
+  /// No description provided for @numberStyleUs.
+  ///
+  /// In en, this message translates to:
+  /// **'US / UK'**
+  String get numberStyleUs;
+
+  /// No description provided for @numberStyleIndian.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian'**
+  String get numberStyleIndian;
+
+  /// No description provided for @numberStyleGerman.
+  ///
+  /// In en, this message translates to:
+  /// **'German / European'**
+  String get numberStyleGerman;
+
+  /// No description provided for @numberStyleFrench.
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get numberStyleFrench;
+
+  /// No description provided for @numberStyleSwiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Swiss'**
+  String get numberStyleSwiss;
 }
 
 class _AppLocalizationsDelegate
