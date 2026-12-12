@@ -10,7 +10,7 @@ This folder drives the v2 revamp of the app. The work is split into numbered pro
 1. The coder picks up the next prompt marked **Ready** below.
 2. All work goes on the branch `revamp/v2`, created from `develop` by prompt 01. Use one or more commits per prompt, with messages prefixed `[NN]` (for example `[01] Extract EMI domain logic`). **Do not push** and do not merge into `develop`.
 3. When done, the coder writes `docs/prompts/reports/NN-<slug>.report.md` using the template below, commits it, and hands the report back.
-4. The reviewer reads the report, reviews `git diff` for the prompt's commits, and runs the app on the emulators `Pixel_10_Pro` (phone) and `Pixel_Tablet` (tablet). Android only: no iOS testing in this revamp.
+4. The reviewer reads the report, reviews `git diff` for the prompt's commits, and runs the app on the emulators `Pixel_10_Pro` (phone) and `Pixel_Tablet` (tablet). Android only: no iOS testing in this revamp. **Only one emulator may run at a time, for the coder too:** the machine doesn't have enough memory for both. Shut one down (`adb -s <serial> emu kill`) before starting the other.
 5. The reviewer writes `docs/prompts/reviews/NN-<slug>.review.md` and then either:
    - writes a fix-up prompt `NNa-...md`, or
    - marks the prompt **Done** and moves the next one to **Ready**.
