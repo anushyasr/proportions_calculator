@@ -1,11 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
   // Brand Palette: Royal Blue & Cool Slate
   static const Color primaryBlue = Color(0xFF2563EB); // Royal Blue
   static const Color secondaryIndigo = Color(0xFF4F46E5);
   static const Color accentGreen = Color(0xFF10B981);
-  static const Color lightBg = Color(0xFFF8FAFC);     // Cool Slate
+  static const Color lightBg = Color(0xFFF8FAFC); // Cool Slate
   static const Color cardBg = Colors.white;
   static const Color borderSlate = Color(0xFFE2E8F0);
   static const Color textDark = Color(0xFF0F172A);
@@ -52,7 +52,10 @@ class AppTheme {
           borderRadius: BorderRadius.circular(12),
           borderSide: const BorderSide(color: primaryBlue, width: 2),
         ),
-        contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 12,
+        ),
       ),
       cardTheme: CardThemeData(
         color: cardBg,
@@ -84,7 +87,10 @@ class AppTheme {
         unselectedItemColor: Color(0xFF64748B),
         backgroundColor: cardBg,
         type: BottomNavigationBarType.fixed,
-        selectedLabelStyle: TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+        selectedLabelStyle: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 12,
+        ),
         unselectedLabelStyle: TextStyle(fontSize: 12),
       ),
     );

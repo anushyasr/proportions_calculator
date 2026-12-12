@@ -1,15 +1,18 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import '../theme.dart';
 
-class ShareAllocatorScreen extends StatefulWidget {
-  const ShareAllocatorScreen({super.key});
+import '../../../core/format/number_format.dart';
+import '../../../core/theme/app_theme.dart';
+import '../domain/split.dart' as domain;
+
+class SplitScreen extends StatefulWidget {
+  const SplitScreen({super.key});
 
   @override
-  State<ShareAllocatorScreen> createState() => _ShareAllocatorScreenState();
+  State<SplitScreen> createState() => _SplitScreenState();
 }
 
-class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
+class _SplitScreenState extends State<SplitScreen> {
   final TextEditingController _totalController = TextEditingController();
   final List<TextEditingController> _partControllers = [];
   final RegExp _numPattern = RegExp(r'^\d*\.?\d*');
@@ -81,21 +84,18 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
   @override
   Widget build(BuildContext context) {
     final total = double.tryParse(_totalController.text) ?? 0;
-    final inputs = _partControllers.map((c) => double.tryParse(c.text) ?? 0).toList();
-    final sum = inputs.fold<double>(0, (p, n) => p + n);
+    final inputs = _partControllers
+        .map((c) => double.tryParse(c.text) ?? 0)
+        .toList();
 
-    List<double> results = [];
-    String warningMessage = '';
-
-    if (total > 0 && inputs.every((p) => p >= 0) && sum > 0) {
-      if (_isPercentageMode) {
-        results = inputs.map((pct) => total * (pct / 100)).toList();
-        if ((sum - 100).abs() > 0.01) {
-          warningMessage = 'Total is ${sum.toStringAsFixed(1)}%. Adjust values to equal 100%.';
-        }
-      } else {
-        results = inputs.map((p) => total * (p / sum)).toList();
-      }
+    final outcome = _isPercentageMode
+        ? domain.byPercent(total, inputs)
+        : domain.byRatio(total, inputs);
+    final result = outcome is domain.SplitResult ? outcome : null;
+    var warningMessage = '';
+    if (result != null && !result.isBalanced) {
+      warningMessage =
+          'Total is ${formatPlain(result.percentSum, maxDecimals: 2)}%. Adjust values to equal 100%.';
     }
 
     return SingleChildScrollView(
@@ -132,13 +132,20 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
               padding: const EdgeInsets.all(16.0),
               child: TextField(
                 controller: _totalController,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 decoration: const InputDecoration(
                   labelText: 'Total Pool / Amount to Split',
                   hintText: 'e.g. 1000.00',
-                  prefixIcon: Icon(Icons.account_balance_wallet_outlined, color: AppTheme.primaryBlue),
+                  prefixIcon: Icon(
+                    Icons.account_balance_wallet_outlined,
+                    color: AppTheme.primaryBlue,
+                  ),
                 ),
-                inputFormatters: [FilteringTextInputFormatter.allow(_numPattern)],
+                inputFormatters: [
+                  FilteringTextInputFormatter.allow(_numPattern),
+                ],
               ),
             ),
           ),
@@ -154,15 +161,23 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        _isPercentageMode ? 'Percentage Breakdown' : 'Share Weights / Ratios',
-                        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppTheme.textDark),
+                        _isPercentageMode
+                            ? 'Percentage Breakdown'
+                            : 'Share Weights / Ratios',
+                        style: const TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textDark,
+                        ),
                       ),
                       OutlinedButton.icon(
                         onPressed: _addPart,
                         icon: const Icon(Icons.add, size: 16),
                         label: const Text('Add Share'),
-                        style: OutlinedButton.styleFrom(foregroundColor: AppTheme.primaryBlue),
-                      )
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: AppTheme.primaryBlue,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -173,7 +188,10 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
                     physics: const NeverScrollableScrollPhysics(),
                     itemCount: _partControllers.length,
                     itemBuilder: (context, i) {
-                      final valText = (results.isNotEmpty && i < results.length) ? results[i].toStringAsFixed(2) : '--';
+                      final valText =
+                          (result != null && i < result.shares.length)
+                          ? formatAmount(result.shares[i].amount)
+                          : '--';
                       return Padding(
                         padding: const EdgeInsets.only(bottom: 10.0),
                         child: Row(
@@ -182,19 +200,31 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
                               flex: 3,
                               child: TextField(
                                 controller: _partControllers[i],
-                                keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                                keyboardType:
+                                    const TextInputType.numberWithOptions(
+                                      decimal: true,
+                                    ),
                                 decoration: InputDecoration(
-                                  labelText: _isPercentageMode ? 'Share ${i + 1} (%)' : 'Part ${i + 1}',
+                                  labelText: _isPercentageMode
+                                      ? 'Share ${i + 1} (%)'
+                                      : 'Part ${i + 1}',
                                   isDense: true,
                                 ),
-                                inputFormatters: [FilteringTextInputFormatter.allow(_numPattern)],
+                                inputFormatters: [
+                                  FilteringTextInputFormatter.allow(
+                                    _numPattern,
+                                  ),
+                                ],
                               ),
                             ),
                             const SizedBox(width: 10),
                             Expanded(
                               flex: 4,
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 12,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppTheme.lightBg,
                                   borderRadius: BorderRadius.circular(12),
@@ -204,7 +234,11 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
                                   alignment: Alignment.centerRight,
                                   child: Text(
                                     valText,
-                                    style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: AppTheme.primaryBlue),
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 16,
+                                      color: AppTheme.primaryBlue,
+                                    ),
                                   ),
                                 ),
                               ),
@@ -212,9 +246,13 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
                             IconButton(
                               icon: Icon(
                                 Icons.remove_circle_outline,
-                                color: _partControllers.length <= 2 ? Colors.grey : Colors.redAccent,
+                                color: _partControllers.length <= 2
+                                    ? Colors.grey
+                                    : Colors.redAccent,
                               ),
-                              onPressed: _partControllers.length <= 2 ? null : () => _removePart(i),
+                              onPressed: _partControllers.length <= 2
+                                  ? null
+                                  : () => _removePart(i),
                             ),
                           ],
                         ),
@@ -228,7 +266,11 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
                       padding: const EdgeInsets.only(top: 8.0),
                       child: Text(
                         warningMessage,
-                        style: const TextStyle(color: Colors.orange, fontWeight: FontWeight.bold, fontSize: 12),
+                        style: const TextStyle(
+                          color: Colors.orange,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
                         textAlign: TextAlign.center,
                       ),
                     ),
@@ -238,10 +280,16 @@ class _ShareAllocatorScreenState extends State<ShareAllocatorScreen> {
                     alignment: Alignment.centerRight,
                     child: TextButton.icon(
                       onPressed: _reset,
-                      icon: const Icon(Icons.clear_all, color: Color(0xFF64748B)),
-                      label: const Text('Reset', style: TextStyle(color: Color(0xFF64748B))),
+                      icon: const Icon(
+                        Icons.clear_all,
+                        color: Color(0xFF64748B),
+                      ),
+                      label: const Text(
+                        'Reset',
+                        style: TextStyle(color: Color(0xFF64748B)),
+                      ),
                     ),
-                  )
+                  ),
                 ],
               ),
             ),
