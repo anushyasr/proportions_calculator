@@ -10,7 +10,7 @@ This folder drives the v2 revamp of the app. The work is split into numbered pro
 1. The coder picks up the next prompt marked **Ready** below.
 2. All work goes on the branch `revamp/v2`, created from `develop` by prompt 01. Use one or more commits per prompt, with messages prefixed `[NN]` (for example `[01] Extract EMI domain logic`). **Do not push** and do not merge into `develop`.
 3. When done, the coder writes `docs/prompts/reports/NN-<slug>.report.md` using the template below, commits it, and hands the report back.
-4. The reviewer reads the report, reviews `git diff` for the prompt's commits, and runs analyze/test/build. **Device reviews happen once every 4 prompts** (after 06 and after 10) on the emulators `Pixel_10_Pro` (phone) and `Pixel_Tablet` (tablet), so coders must check their own work by hand on the phone as each prompt asks. Android only: no iOS testing in this revamp. **Only one emulator may run at a time, for the coder too:** the machine doesn't have enough memory for both. Shut one down (`adb -s <serial> emu kill`) before starting the other.
+4. The reviewer reads the report, reviews `git diff` for the prompt's commits, and runs analyze/test/build. **Device reviews happen once every 4 prompts** (after 06, after 10, and a final one on the release build after 12) on the emulators `Pixel_10_Pro` (phone) and `Pixel_Tablet` (tablet), so coders must check their own work by hand on the phone as each prompt asks. Android only: no iOS testing in this revamp. **Only one emulator may run at a time, for the coder too:** the machine doesn't have enough memory for both. Shut one down (`adb -s <serial> emu kill`) before starting the other.
 5. The reviewer writes `docs/prompts/reviews/NN-<slug>.review.md` and then either:
    - writes a fix-up prompt `NNa-...md`, or
    - marks the prompt **Done** and moves the next one to **Ready**.
@@ -70,6 +70,6 @@ Product decisions (name, audience, versioning, scope) are in [decisions.md](deci
 | 07 | New tools, set 1 (trading): Average price, Profit & loss, Position size; fixes from review 06 | Done ([review](reviews/07-trading-tools.review.md)) |
 | 08 | Persistence & history: remember inputs, recent and saved calculations, share/copy summary | Done ([review](reviews/08-persistence-history.review.md)) |
 | 09 | New tools, set 2 (investing & everyday): CAGR, Compound interest, Recurring investment (SIP, with step-up), Percentage | Done ([review](reviews/09-investing-tools.review.md)) |
-| 10 | [Brand assets: "Rising chart" launcher icon (adaptive + monochrome), "Stock & Finance" label, splash, store icon and feature graphic](10-brand-assets.md) | **Ready** · **device review after this** |
-| 11 | Store listing: screenshots (phone + tablet, light/dark), descriptions, README | Planned |
+| 10 | Brand assets: "Rising chart" launcher icon, label, splash, store icon and feature graphic; device review of 07–10 | Done ([review](reviews/10-brand-assets.review.md)) |
+| 11 | [Fixes from the device review; store listing: framed screenshots (phone + tablet, light/dark), listing texts, data-safety draft, README](11-store-listing.md) | **Ready** |
 | 12 | Quality & release: widget/golden tests, CI, release signing fallback, version 2.0.0+11, release checklist | Planned |
