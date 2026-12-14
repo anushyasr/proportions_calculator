@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_spacing.dart';
 import '../theme/app_theme.dart';
+import 'dismiss_keyboard.dart';
 
 /// The app-bar icon button: a 44 dp rounded square on the card colour. The
 /// touch target stays 48 dp.
@@ -85,6 +86,7 @@ class SquareMenuButton<T> extends StatelessWidget {
             icon: const Icon(Icons.more_vert),
             itemBuilder: itemBuilder,
             onSelected: onSelected,
+            onOpened: dismissKeyboard,
             style: IconButton.styleFrom(
               fixedSize: const Size.square(SquareIconButton.size),
               minimumSize: const Size.square(SquareIconButton.size),

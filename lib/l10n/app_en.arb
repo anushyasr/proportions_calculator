@@ -481,6 +481,7 @@
   "actionCopySummary": "Copy summary",
   "actionSaveCalculation": "Save calculation",
   "actionRemoveSaved": "Remove from saved",
+  "saveTitle": "Save calculation",
   "saveNameLabel": "Name (optional)",
   "saveHint": "{title} · {headline}",
   "@saveHint": {"placeholders": {"title": {"type": "String"}, "headline": {"type": "String"}}},

@@ -20,6 +20,12 @@ The Android vector drawables (`drawable/ic_launcher_foreground.xml` and
 `ic_launcher_monochrome.xml`) and `lib/core/widgets/brand_mark.dart` repeat the
 geometry of `icon.svg`: change them together.
 
+## Labels
+
+The launcher label is "Finance Calc" (`app_name` in
+`android/app/src/main/res/values/strings.xml`); the store title and in-app name
+are the full one.
+
 ## Store copy
 
 - Title: "Stock & Finance Calculator"

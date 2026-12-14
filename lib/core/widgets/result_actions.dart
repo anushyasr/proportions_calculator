@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/app_localizations.dart';
+import 'dismiss_keyboard.dart';
 
 /// What can be done with the result on screen. Provided by the tool page;
 /// without it (gallery, a screen on its own) only Copy is offered.
@@ -46,6 +47,7 @@ class ResultActionButtons extends StatelessWidget {
       return PopupMenuButton<VoidCallback>(
         tooltip: l10n.actionMoreActions,
         iconColor: color,
+        onOpened: dismissKeyboard,
         onSelected: (run) => run(),
         itemBuilder: (_) => [
           PopupMenuItem(value: actions.onSave, child: Text(saveLabel)),

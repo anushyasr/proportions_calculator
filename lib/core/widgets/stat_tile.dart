@@ -51,6 +51,8 @@ class StatTile extends StatelessWidget {
                 Flexible(
                   child: Text(
                     label,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.labelMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
@@ -59,9 +61,16 @@ class StatTile extends StatelessWidget {
               ],
             ),
             const SizedBox(height: Gap.xs),
-            Text(
-              value,
-              style: theme.textTheme.titleMedium?.copyWith(color: valueColor),
+            // One line, shrinking to fit: a number never breaks.
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                value,
+                maxLines: 1,
+                softWrap: false,
+                style: theme.textTheme.titleMedium?.copyWith(color: valueColor),
+              ),
             ),
           ],
         ),

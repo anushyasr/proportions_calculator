@@ -1292,6 +1292,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actionRemoveSaved => 'Remove from saved';
 
   @override
+  String get saveTitle => 'Save calculation';
+
+  @override
   String get saveNameLabel => 'Name (optional)';
 
   @override

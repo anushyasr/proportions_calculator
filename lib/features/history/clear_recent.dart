@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/app_data.dart';
+import '../../core/widgets/dismiss_keyboard.dart';
 import '../../l10n/app_localizations.dart';
 
 /// A yes/no dialog. [destructive] colours the action red.
@@ -12,6 +13,7 @@ Future<bool> confirm(
   bool destructive = false,
 }) async {
   final l10n = AppLocalizations.of(context);
+  dismissKeyboard();
   final ok = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(

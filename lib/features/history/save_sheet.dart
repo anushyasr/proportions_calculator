@@ -8,6 +8,7 @@ import '../../core/settings/settings_scope.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/tools/tool_definition.dart';
 import '../../core/tools/tool_form.dart';
+import '../../core/widgets/dismiss_keyboard.dart';
 import '../../l10n/app_localizations.dart';
 
 void showSnack(ScaffoldMessengerState messenger, String text) => messenger
@@ -29,6 +30,7 @@ Future<void> toggleSaved(
   final history = AppDataScope.of(context).history;
   final messenger = ScaffoldMessenger.of(context);
   final json = form.toJson();
+  dismissKeyboard();
   final existing = history.savedMatch(tool.id, json);
   if (existing != null) {
     final remove = await showModalBottomSheet<bool>(
@@ -52,6 +54,7 @@ Future<void> toggleSaved(
   final name = await showNameSheet(
     context,
     hint: l10n.saveHint(tool.title(l10n), summary.headline),
+    title: l10n.saveTitle,
   );
   if (name == null) return;
   if (history.save(tool.id, json, name: name)) {
@@ -64,18 +67,20 @@ Future<String?> showNameSheet(
   BuildContext context, {
   required String hint,
   String initial = '',
+  String? title,
 }) => showModalBottomSheet<String>(
   context: context,
   isScrollControlled: true,
   useSafeArea: true,
-  builder: (_) => _NameSheet(hint: hint, initial: initial),
+  builder: (_) => _NameSheet(hint: hint, initial: initial, title: title),
 );
 
 class _NameSheet extends StatefulWidget {
-  const _NameSheet({required this.hint, required this.initial});
+  const _NameSheet({required this.hint, required this.initial, this.title});
 
   final String hint;
   final String initial;
+  final String? title;
 
   @override
   State<_NameSheet> createState() => _NameSheetState();
@@ -106,6 +111,16 @@ class _NameSheetState extends State<_NameSheet> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (widget.title != null) ...[
+            Semantics(
+              header: true,
+              child: Text(
+                widget.title!,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+            const SizedBox(height: Gap.l),
+          ],
           TextField(
             controller: _name,
             textInputAction: TextInputAction.done,

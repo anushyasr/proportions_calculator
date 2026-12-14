@@ -2158,6 +2158,12 @@ abstract class AppLocalizations {
   /// **'Remove from saved'**
   String get actionRemoveSaved;
 
+  /// No description provided for @saveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save calculation'**
+  String get saveTitle;
+
   /// No description provided for @saveNameLabel.
   ///
   /// In en, this message translates to:

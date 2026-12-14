@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/data/app_data.dart';
 import '../../core/settings/settings_scope.dart';
 import '../../core/tools/tool_form.dart';
+import '../../core/widgets/dismiss_keyboard.dart';
 import '../../core/widgets/result_actions.dart';
 import '../history/save_sheet.dart';
 
@@ -260,6 +261,7 @@ class _ToolBody extends StatelessWidget {
       context.numberFormat,
     );
     if (summary == null) return;
+    dismissKeyboard();
     data.sessions.record(tool.id);
     await data.share(summary.shareText);
   }
