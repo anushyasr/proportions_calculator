@@ -67,7 +67,7 @@ class UnitNumberField extends StatelessWidget {
         const SizedBox(width: Gap.s),
         // Lined up with the 56 dp field (44 dp toggle).
         Padding(
-          padding: const EdgeInsets.only(top: 6),
+          padding: const EdgeInsets.only(top: 0),
           child: SizedBox(
             width: toggleWidth,
             child: ChoiceSegment<bool>(
