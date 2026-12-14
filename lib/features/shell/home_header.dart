@@ -13,6 +13,9 @@ import '../../l10n/app_localizations.dart';
 class HomeHeader extends StatelessWidget {
   const HomeHeader({super.key});
 
+  /// History and settings.
+  static const double _actionsWidth = minTouchTarget * 2 + Gap.xs;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -25,7 +28,7 @@ class HomeHeader extends StatelessWidget {
     final textWidth =
         MediaQuery.sizeOf(context).width -
         Gap.l * 2 -
-        minTouchTarget -
+        _actionsWidth -
         Gap.s -
         MediaQuery.paddingOf(context).horizontal;
     final painter = TextPainter(
@@ -51,6 +54,12 @@ class HomeHeader extends StatelessWidget {
       actionsPadding: const EdgeInsetsDirectional.only(end: Gap.l),
       actions: [
         SquareIconButton(
+          tooltip: l10n.historyTitle,
+          icon: Icons.history,
+          onPressed: () => context.push('/history'),
+        ),
+        const SizedBox(width: Gap.xs),
+        SquareIconButton(
           tooltip: l10n.settingsTitle,
           icon: Icons.settings_outlined,
           onPressed: () => context.push('/settings'),
@@ -67,7 +76,7 @@ class HomeHeader extends StatelessWidget {
             children: [
               PositionedDirectional(
                 start: Gap.l,
-                end: Gap.l + minTouchTarget + Gap.s,
+                end: Gap.l + _actionsWidth + Gap.s,
                 top: top,
                 bottom: 0,
                 child: Opacity(
@@ -83,7 +92,7 @@ class HomeHeader extends StatelessWidget {
               ),
               PositionedDirectional(
                 start: Gap.l,
-                end: Gap.l + minTouchTarget + Gap.s,
+                end: Gap.l + _actionsWidth + Gap.s,
                 top: top,
                 height: kToolbarHeight,
                 child: Opacity(

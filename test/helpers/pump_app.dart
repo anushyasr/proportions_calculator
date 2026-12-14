@@ -4,6 +4,8 @@ import 'package:flutter_localizations/flutter_localizations.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:proportions_calculator/app.dart';
+import 'package:proportions_calculator/core/data/app_data.dart';
+import 'package:proportions_calculator/core/data/key_value_store.dart';
 import 'package:proportions_calculator/core/settings/settings_controller.dart';
 import 'package:proportions_calculator/core/settings/settings_scope.dart';
 import 'package:proportions_calculator/core/theme/app_theme.dart';
@@ -59,17 +61,31 @@ Future<void> pumpShell(
   String location = '/',
   List<String> favourites = const [],
   double textScale = 1,
+  KeyValueStore? store,
+  DateTime Function()? now,
+  ShareText? share,
+  Map<String, Object> prefs = const {},
 }) async {
   setScreen(t, size, textScale: textScale);
   SharedPreferences.setMockInitialValues({
     FavouritesController.storageKey: favourites,
+    ...prefs,
   });
   final settings = await SettingsController.load();
   final favs = await FavouritesController.load();
+  final data = AppData(
+    store: store ?? MemoryStore(),
+    settings: settings,
+    now: now,
+    share: share,
+  );
   await t.pumpWidget(
     FinancialCalculatorApp(
+      // A new app each time, as after a restart.
+      key: UniqueKey(),
       settings: settings,
       favourites: favs,
+      data: data,
       initialLocation: location,
     ),
   );

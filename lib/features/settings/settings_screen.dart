@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import '../../core/app_info.dart';
+import '../../core/data/app_data.dart';
 import '../../core/format/app_number_format.dart';
 import '../../core/format/currency_data.dart';
 import '../../core/format/number_style.dart';
@@ -14,6 +15,7 @@ import '../../core/widgets/section_card.dart';
 import '../../core/widgets/square_icon_button.dart';
 import '../../l10n/app_localizations.dart';
 import 'currency_picker.dart';
+import 'data_section.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});
@@ -149,6 +151,10 @@ class SettingsScreen extends StatelessWidget {
               ],
             ),
           ),
+          if (AppDataScope.maybeOf(context) != null) ...[
+            const SizedBox(height: Gap.l),
+            const DataSection(),
+          ],
           const SizedBox(height: Gap.l),
           SectionCard(
             title: l10n.settingsAbout,

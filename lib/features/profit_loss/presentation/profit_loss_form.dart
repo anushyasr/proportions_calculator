@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import '../../../core/tools/tool_form.dart';
 
 import '../domain/profit_loss.dart';
 
@@ -7,7 +7,7 @@ import '../domain/profit_loss.dart';
 /// The prices and fees are in trade order: the *entry* is the buy when long
 /// and the sell when short. Switching direction keeps them, so a typed entry
 /// stays the entry.
-class ProfitLossForm extends ChangeNotifier {
+class ProfitLossForm extends ToolForm {
   ProfitLossForm({
     this.direction = TradeDirection.long,
     this.quantity,
@@ -68,6 +68,7 @@ class ProfitLossForm extends ChangeNotifier {
   /// True when "More options" holds something.
   bool get hasMoreOptions => tax != null;
 
+  @override
   bool get isDefault =>
       direction == TradeDirection.long &&
       quantity == null &&
@@ -120,6 +121,7 @@ class ProfitLossForm extends ChangeNotifier {
     if (v != tax) _set(() => tax = v);
   }
 
+  @override
   void reset() {
     direction = TradeDirection.long;
     quantity = null;
@@ -134,6 +136,7 @@ class ProfitLossForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Map<String, Object?> toJson() => {
     'direction': direction.name,
     'quantity': quantity,

@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import '../../../core/tools/tool_form.dart';
 
 import '../domain/proportion.dart';
 
@@ -6,7 +6,7 @@ import '../domain/proportion.dart';
 ///
 /// [revision] goes up whenever values are set from code (reset), so the
 /// fields know to show them.
-class RuleOfThreeForm extends ChangeNotifier {
+class RuleOfThreeForm extends ToolForm {
   RuleOfThreeForm({this.a, this.b, this.c, this.d});
 
   /// Reads a saved form. Anything missing or of the wrong type falls back to
@@ -36,6 +36,7 @@ class RuleOfThreeForm extends ChangeNotifier {
   int get revision => _revision;
 
   /// True when nothing differs from a fresh form.
+  @override
   bool get isDefault => a == null && b == null && c == null && d == null;
 
   double? valueOf(ProportionTerm term) => switch (term) {
@@ -60,11 +61,13 @@ class RuleOfThreeForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   void reset() {
     a = b = c = d = null;
     _revision++;
     notifyListeners();
   }
 
+  @override
   Map<String, Object?> toJson() => {'a': a, 'b': b, 'c': c, 'd': d};
 }

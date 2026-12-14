@@ -10,6 +10,7 @@ import '../../core/tools/tool_definition.dart';
 import '../../core/tools/tool_registry.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../l10n/app_localizations.dart';
+import '../history/home_recent.dart';
 import 'tool_item.dart';
 
 enum ToolListStyle {
@@ -208,6 +209,11 @@ class _ToolBrowserState extends State<ToolBrowser> {
               padding: pad(Gap.xs),
               sliver: SliverToBoxAdapter(child: _chips(l10n)),
             ),
+            if (isCards && !searching)
+              SliverPadding(
+                padding: pad(),
+                sliver: const SliverToBoxAdapter(child: HomeRecent()),
+              ),
             if (favTools.isNotEmpty)
               SliverPadding(
                 padding: pad(),

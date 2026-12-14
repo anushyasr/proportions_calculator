@@ -1978,6 +1978,401 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the stop-loss price'**
   String get psEmptyStop;
+
+  /// No description provided for @shareLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String shareLine(String label, String value);
+
+  /// No description provided for @shareFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'— {app}'**
+  String shareFooter(String app);
+
+  /// No description provided for @summaryArrow.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String summaryArrow(String from, String to);
+
+  /// No description provided for @summaryPair.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} · {second}'**
+  String summaryPair(String first, String second);
+
+  /// No description provided for @summaryAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} average'**
+  String summaryAverage(String price);
+
+  /// No description provided for @summaryTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {price}'**
+  String summaryTimes(String quantity, String price);
+
+  /// No description provided for @summaryTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target {target} · buying at {price}'**
+  String summaryTarget(String target, String price);
+
+  /// No description provided for @summaryWithPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} ({percent})'**
+  String summaryWithPercent(String amount, String percent);
+
+  /// No description provided for @summaryTrade.
+  ///
+  /// In en, this message translates to:
+  /// **'{quantity} × {entry} → {exit}'**
+  String summaryTrade(String quantity, String entry, String exit);
+
+  /// No description provided for @summaryDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get summaryDirection;
+
+  /// No description provided for @summaryReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return'**
+  String get summaryReturn;
+
+  /// No description provided for @summaryTargetPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Target price'**
+  String get summaryTargetPrice;
+
+  /// No description provided for @summaryPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'{account} account · {risk} risk · {entry}, stop {stop}'**
+  String summaryPosition(
+    String account,
+    String risk,
+    String entry,
+    String stop,
+  );
+
+  /// No description provided for @summarySplit.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} in {count} shares'**
+  String summarySplit(String total, int count);
+
+  /// No description provided for @summaryShare.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ({percent})'**
+  String summaryShare(String name, String percent);
+
+  /// No description provided for @summaryEquals.
+  ///
+  /// In en, this message translates to:
+  /// **'{term} = {value}'**
+  String summaryEquals(String term, String value);
+
+  /// No description provided for @summaryPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} / month'**
+  String summaryPerMonth(String amount);
+
+  /// No description provided for @summaryLoan.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} · {rate} · {tenure}'**
+  String summaryLoan(String amount, String rate, String tenure);
+
+  /// No description provided for @summaryRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}% per year'**
+  String summaryRate(String rate);
+
+  /// No description provided for @summaryYears.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{formatted} year} other{{formatted} years}}'**
+  String summaryYears(num count, String formatted);
+
+  /// No description provided for @loanHeroSubMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String loanHeroSubMonths(int count);
+
+  /// No description provided for @actionShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get actionShare;
+
+  /// No description provided for @actionSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get actionSave;
+
+  /// No description provided for @actionUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get actionUndo;
+
+  /// No description provided for @actionCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get actionCancel;
+
+  /// No description provided for @actionDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get actionDelete;
+
+  /// No description provided for @actionRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get actionRename;
+
+  /// No description provided for @actionMoreActions.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get actionMoreActions;
+
+  /// No description provided for @actionCopySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy summary'**
+  String get actionCopySummary;
+
+  /// No description provided for @actionSaveCalculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Save calculation'**
+  String get actionSaveCalculation;
+
+  /// No description provided for @actionRemoveSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from saved'**
+  String get actionRemoveSaved;
+
+  /// No description provided for @saveNameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (optional)'**
+  String get saveNameLabel;
+
+  /// No description provided for @saveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} · {headline}'**
+  String saveHint(String title, String headline);
+
+  /// No description provided for @saveLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have {count} saved calculations. Remove one to save another.'**
+  String saveLimit(int count);
+
+  /// No description provided for @snackSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get snackSaved;
+
+  /// No description provided for @snackDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted'**
+  String get snackDeleted;
+
+  /// No description provided for @snackReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Inputs replaced'**
+  String get snackReplaced;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get historyTitle;
+
+  /// No description provided for @historyRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get historyRecent;
+
+  /// No description provided for @historySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get historySaved;
+
+  /// No description provided for @historySearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search history'**
+  String get historySearchHint;
+
+  /// No description provided for @historyNoMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing matches \"{query}\"'**
+  String historyNoMatches(String query);
+
+  /// No description provided for @historyToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get historyToday;
+
+  /// No description provided for @historyYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get historyYesterday;
+
+  /// No description provided for @historySeeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get historySeeAll;
+
+  /// No description provided for @historyEmptyRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent calculations yet'**
+  String get historyEmptyRecent;
+
+  /// No description provided for @historyEmptyRecentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Results appear here when you leave a tool'**
+  String get historyEmptyRecentHint;
+
+  /// No description provided for @historyEmptySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing saved yet'**
+  String get historyEmptySaved;
+
+  /// No description provided for @historyEmptySavedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the bookmark on a result to keep it'**
+  String get historyEmptySavedHint;
+
+  /// No description provided for @historyClearRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recent'**
+  String get historyClearRecent;
+
+  /// No description provided for @historyClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recent calculations?'**
+  String get historyClearTitle;
+
+  /// No description provided for @historyClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved items are kept.'**
+  String get historyClearBody;
+
+  /// No description provided for @dataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data'**
+  String get dataTitle;
+
+  /// No description provided for @dataRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Remember inputs'**
+  String get dataRemember;
+
+  /// No description provided for @dataRememberHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each tool opens with what you last typed'**
+  String get dataRememberHint;
+
+  /// No description provided for @dataRememberOffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop remembering inputs?'**
+  String get dataRememberOffTitle;
+
+  /// No description provided for @dataRememberOffBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The inputs stored for every tool will be deleted.'**
+  String get dataRememberOffBody;
+
+  /// No description provided for @dataRememberOffAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get dataRememberOffAction;
+
+  /// No description provided for @dataKeepHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep history'**
+  String get dataKeepHistory;
+
+  /// No description provided for @dataKeepHistoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Off stops recording. Use “Clear recent” to delete what is there'**
+  String get dataKeepHistoryHint;
+
+  /// No description provided for @dataClearRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear recent calculations'**
+  String get dataClearRecent;
+
+  /// No description provided for @dataDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all app data'**
+  String get dataDeleteAll;
+
+  /// No description provided for @dataDeleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all app data?'**
+  String get dataDeleteAllTitle;
+
+  /// No description provided for @dataDeleteAllBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes your settings, pinned tools, saved and recent calculations, and remembered inputs.'**
+  String get dataDeleteAllBody;
+
+  /// No description provided for @dataOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stored only on this device.'**
+  String get dataOnDevice;
 }
 
 class _AppLocalizationsDelegate

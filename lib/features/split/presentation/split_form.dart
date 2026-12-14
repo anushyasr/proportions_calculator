@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import '../../../core/tools/tool_form.dart';
 
 import '../domain/split.dart' as domain;
 
@@ -14,7 +14,7 @@ class ShareEntry {
 }
 
 /// Every input of the Split tool, separate from the widget.
-class SplitForm extends ChangeNotifier {
+class SplitForm extends ToolForm {
   SplitForm({
     this.mode = SplitMode.percent,
     this.total,
@@ -81,6 +81,7 @@ class SplitForm extends ChangeNotifier {
   /// Sum of the percents (percent mode).
   double get percentSum => values.fold(0, (a, b) => a + b);
 
+  @override
   bool get isDefault {
     if (mode != SplitMode.percent || total != null) return false;
     if (_shares.length != 3) return false;
@@ -177,6 +178,7 @@ class SplitForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   void reset() {
     mode = SplitMode.percent;
     total = null;
@@ -188,6 +190,7 @@ class SplitForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Map<String, Object?> toJson() => {
     'mode': mode.name,
     'total': total,

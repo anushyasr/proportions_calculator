@@ -1,7 +1,7 @@
-import 'package:flutter/foundation.dart';
+import '../../../core/tools/tool_form.dart';
 
 /// Every input of the Position size tool, separate from the widget.
-class PositionSizeForm extends ChangeNotifier {
+class PositionSizeForm extends ToolForm {
   PositionSizeForm({
     this.account,
     this.risk,
@@ -51,6 +51,7 @@ class PositionSizeForm extends ChangeNotifier {
   /// True when "More options" holds something.
   bool get hasMoreOptions => fractional;
 
+  @override
   bool get isDefault =>
       account == null &&
       risk == null &&
@@ -93,6 +94,7 @@ class PositionSizeForm extends ChangeNotifier {
     if (v != fractional) _set(() => fractional = v);
   }
 
+  @override
   void reset() {
     account = null;
     risk = null;
@@ -105,6 +107,7 @@ class PositionSizeForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Map<String, Object?> toJson() => {
     'account': account,
     'risk': risk,

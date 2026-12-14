@@ -14,6 +14,7 @@ import '../../../core/widgets/donut_chart.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/focus_next.dart';
 import '../../../core/widgets/inline_message.dart';
+import '../../../core/widgets/result_actions.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/split.dart' as domain;
@@ -21,18 +22,21 @@ import 'split_form.dart';
 
 /// Split an amount by percentage or by ratio.
 class SplitScreen extends StatefulWidget {
-  const SplitScreen({super.key});
+  const SplitScreen({super.key, this.form});
+
+  /// Given by the shell; without it the screen owns its form.
+  final SplitForm? form;
 
   @override
   State<SplitScreen> createState() => _SplitScreenState();
 }
 
 class _SplitScreenState extends State<SplitScreen> {
-  final SplitForm _form = SplitForm();
+  late final SplitForm _form = widget.form ?? SplitForm();
 
   @override
   void dispose() {
-    _form.dispose();
+    if (widget.form == null) _form.dispose();
     super.dispose();
   }
 
@@ -59,6 +63,9 @@ class _SplitScreenState extends State<SplitScreen> {
           inputs: _inputs(context, l10n, percentMode),
           results: SectionCard(
             title: l10n.splitResultTitle,
+            trailing: _outcome(percentMode) is domain.SplitResult
+                ? const ResultActionButtons()
+                : null,
             child: _results(context, l10n, percentMode),
           ),
         );

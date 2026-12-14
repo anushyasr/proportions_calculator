@@ -59,6 +59,50 @@ class SquareIconButton extends StatelessWidget {
   }
 }
 
+/// A [SquareIconButton]-styled "more" button that opens a menu.
+class SquareMenuButton<T> extends StatelessWidget {
+  const SquareMenuButton({
+    required this.tooltip,
+    required this.itemBuilder,
+    required this.onSelected,
+    super.key,
+  });
+
+  final String tooltip;
+  final PopupMenuItemBuilder<T> itemBuilder;
+  final PopupMenuItemSelected<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Center(
+      widthFactor: 1,
+      child: SizedBox.square(
+        dimension: minTouchTarget,
+        child: Center(
+          child: PopupMenuButton<T>(
+            tooltip: tooltip,
+            icon: const Icon(Icons.more_vert),
+            itemBuilder: itemBuilder,
+            onSelected: onSelected,
+            style: IconButton.styleFrom(
+              fixedSize: const Size.square(SquareIconButton.size),
+              minimumSize: const Size.square(SquareIconButton.size),
+              padding: EdgeInsets.zero,
+              tapTargetSize: MaterialTapTargetSize.padded,
+              backgroundColor: AppTheme.chipBackground(scheme),
+              foregroundColor: scheme.onSurface,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Radii.iconButton),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 /// The back button for an app bar: pass it as `leading` with
 /// `leadingWidth: AppBarBackButton.leadingWidth`.
 class AppBarBackButton extends StatelessWidget {

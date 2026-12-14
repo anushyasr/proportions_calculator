@@ -25,18 +25,21 @@ String _termName(AppLocalizations l10n, domain.ProportionTerm t) => switch (t) {
 
 /// Rule of three: A : B = C : D with one value missing.
 class RuleOfThreeScreen extends StatefulWidget {
-  const RuleOfThreeScreen({super.key});
+  const RuleOfThreeScreen({super.key, this.form});
+
+  /// Given by the shell; without it the screen owns its form.
+  final RuleOfThreeForm? form;
 
   @override
   State<RuleOfThreeScreen> createState() => _RuleOfThreeScreenState();
 }
 
 class _RuleOfThreeScreenState extends State<RuleOfThreeScreen> {
-  final RuleOfThreeForm _form = RuleOfThreeForm();
+  late final RuleOfThreeForm _form = widget.form ?? RuleOfThreeForm();
 
   @override
   void dispose() {
-    _form.dispose();
+    if (widget.form == null) _form.dispose();
     super.dispose();
   }
 

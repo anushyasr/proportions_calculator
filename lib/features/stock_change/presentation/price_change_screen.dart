@@ -17,20 +17,23 @@ import 'price_change_form.dart';
 
 /// Price change: the % between two prices, or the price after a % move.
 class PriceChangeScreen extends StatefulWidget {
-  const PriceChangeScreen({super.key});
+  const PriceChangeScreen({super.key, this.form});
+
+  /// Given by the shell; without it the screen owns its form.
+  final PriceChangeForm? form;
 
   @override
   State<PriceChangeScreen> createState() => _PriceChangeScreenState();
 }
 
 class _PriceChangeScreenState extends State<PriceChangeScreen> {
-  final PriceChangeForm _form = PriceChangeForm();
+  late final PriceChangeForm _form = widget.form ?? PriceChangeForm();
 
   static const List<double> _chips = [-10, -5, 5, 10, 25];
 
   @override
   void dispose() {
-    _form.dispose();
+    if (widget.form == null) _form.dispose();
     super.dispose();
   }
 

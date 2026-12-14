@@ -30,6 +30,12 @@ class FavouritesController extends ChangeNotifier {
   List<String> get ids => List.unmodifiable(_ids);
   bool isFavourite(String id) => _ids.contains(id);
 
+  Future<void> clear() async {
+    _ids = [];
+    notifyListeners();
+    await _prefs.remove(storageKey);
+  }
+
   Future<void> toggle(String id) async {
     if (!_known.contains(id)) return;
     _ids = isFavourite(id) ? ([..._ids]..remove(id)) : [..._ids, id];

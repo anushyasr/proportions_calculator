@@ -154,6 +154,9 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      // Clear of the bottom edge, so the first month row gets built.
+      await Scrollable.ensureVisible(t.element(year), alignment: 0.3);
+      await t.pump();
       final cardLeft = t.getTopLeft(year).dx;
       await t.tap(year);
       await t.pump();

@@ -12,10 +12,12 @@ import '../../core/widgets/choice_segment.dart';
 import '../../core/widgets/donut_chart.dart';
 import '../../core/widgets/empty_state.dart';
 import '../../core/widgets/inline_message.dart';
+import '../../core/widgets/more_options.dart';
 import '../../core/widgets/result_hero.dart';
 import '../../core/widgets/section_card.dart';
 import '../../core/widgets/square_icon_button.dart';
 import '../../core/widgets/stat_tile.dart';
+import '../../core/widgets/unit_number_field.dart';
 import '../../core/tools/tool_category.dart';
 
 /// Debug-only: every shared component in every variant and state. Strings
@@ -29,6 +31,7 @@ class ComponentGallery extends StatefulWidget {
 
 class _ComponentGalleryState extends State<ComponentGallery> {
   String _mode = 'a';
+  bool _percent = true;
   List<double> _donut = const [60, 25, 15];
 
   @override
@@ -279,6 +282,24 @@ class _ComponentGalleryState extends State<ComponentGallery> {
           h('CalculatorLayout (1 column below 720 dp, 2 above)'),
           const SizedBox(height: 420, child: _LayoutDemo()),
 
+          h('MoreOptions'),
+          const SectionCard(
+            child: MoreOptions(
+              children: [AppNumberField(label: 'An optional input')],
+            ),
+          ),
+
+          h('UnitNumberField (% | amount)'),
+          UnitNumberField(
+            label: 'Fee',
+            initialValue: 0.5,
+            isPercent: _percent,
+            onUnitChanged: (v) => setState(() => _percent = v),
+          ),
+
+          h('"See result" pill (results below the fold)'),
+          const SizedBox(height: 260, child: _PillDemo()),
+
           h('EmptyState'),
           const SectionCard(child: EmptyState()),
 
@@ -442,6 +463,22 @@ class _LayoutDemo extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PillDemo extends StatelessWidget {
+  const _PillDemo();
+
+  @override
+  Widget build(BuildContext context) => const CalculatorLayout(
+    jumpToResult: true,
+    jumpValue: '46.67',
+    inputs: SectionCard(
+      child: SizedBox(height: 320, child: Center(child: Text('Inputs'))),
+    ),
+    results: SectionCard(
+      child: SizedBox(height: 160, child: Center(child: Text('Results'))),
+    ),
+  );
 }
 
 /// Swatches of the hero tokens and the four tool tints.

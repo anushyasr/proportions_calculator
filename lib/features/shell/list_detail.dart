@@ -51,6 +51,12 @@ class ListDetail extends StatelessWidget {
                             ),
                           ),
                           SquareIconButton(
+                            tooltip: l10n.historyTitle,
+                            icon: Icons.history,
+                            onPressed: () => context.go('/history'),
+                          ),
+                          const SizedBox(width: Gap.xs),
+                          SquareIconButton(
                             tooltip: l10n.settingsTitle,
                             icon: Icons.settings_outlined,
                             onPressed: () => context.push('/settings'),

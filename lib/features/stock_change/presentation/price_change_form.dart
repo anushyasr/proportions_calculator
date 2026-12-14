@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import '../../../core/tools/tool_form.dart';
 
 /// Which question the Price change tool answers.
 enum PriceChangeMode { compare, percent }
@@ -8,7 +8,7 @@ enum PriceChangeMode { compare, percent }
 /// Both modes keep their own value, so switching modes and back restores
 /// what was typed. [revision] goes up whenever a value is set from code
 /// (reset, chip) so the fields know to show it.
-class PriceChangeForm extends ChangeNotifier {
+class PriceChangeForm extends ToolForm {
   PriceChangeForm({
     this.mode = PriceChangeMode.compare,
     this.start,
@@ -45,6 +45,7 @@ class PriceChangeForm extends ChangeNotifier {
   int get revision => _revision;
 
   /// True when nothing differs from a fresh form.
+  @override
   bool get isDefault =>
       mode == PriceChangeMode.compare &&
       start == null &&
@@ -82,6 +83,7 @@ class PriceChangeForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   void reset() {
     mode = PriceChangeMode.compare;
     start = null;
@@ -91,6 +93,7 @@ class PriceChangeForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Map<String, Object?> toJson() => {
     'mode': mode.name,
     'start': start,

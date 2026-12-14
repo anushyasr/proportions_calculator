@@ -7,6 +7,20 @@ import '../../features/profit_loss/presentation/profit_loss_screen.dart';
 import '../../features/proportion/presentation/rule_of_three_screen.dart';
 import '../../features/split/presentation/split_screen.dart';
 import '../../features/stock_change/presentation/price_change_screen.dart';
+import '../../features/stock_change/presentation/price_change_form.dart';
+import '../../features/stock_change/presentation/price_change_summary.dart';
+import '../../features/average_price/presentation/average_price_form.dart';
+import '../../features/average_price/presentation/average_price_summary.dart';
+import '../../features/profit_loss/presentation/profit_loss_form.dart';
+import '../../features/profit_loss/presentation/profit_loss_summary.dart';
+import '../../features/position_size/presentation/position_size_form.dart';
+import '../../features/position_size/presentation/position_size_summary.dart';
+import '../../features/split/presentation/split_form.dart';
+import '../../features/split/presentation/split_summary.dart';
+import '../../features/proportion/presentation/rule_of_three_form.dart';
+import '../../features/proportion/presentation/rule_of_three_summary.dart';
+import '../../features/emi/presentation/loan_form.dart';
+import '../../features/emi/presentation/loan_summary.dart';
 import 'tool_category.dart';
 import 'tool_definition.dart';
 
@@ -19,7 +33,10 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolPriceChangeKeywords,
     category: ToolCategory.trading,
     icon: Icons.trending_up,
-    builder: (_) => const PriceChangeScreen(),
+    createForm: ([json]) => PriceChangeForm.fromJson(json),
+    summarise: (form, l, f) =>
+        summarisePriceChange(form as PriceChangeForm, l, f),
+    builder: (form) => PriceChangeScreen(form: form as PriceChangeForm),
     maxBodyWidth: 1040,
   ),
   ToolDefinition(
@@ -29,7 +46,10 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolAveragePriceKeywords,
     category: ToolCategory.trading,
     icon: Icons.stacked_line_chart,
-    builder: (_) => const AveragePriceScreen(),
+    createForm: ([json]) => AveragePriceForm.fromJson(json),
+    summarise: (form, l, f) =>
+        summariseAveragePrice(form as AveragePriceForm, l, f),
+    builder: (form) => AveragePriceScreen(form: form as AveragePriceForm),
     maxBodyWidth: 1040,
   ),
   ToolDefinition(
@@ -39,7 +59,10 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolProfitLossKeywords,
     category: ToolCategory.trading,
     icon: Icons.account_balance_wallet_outlined,
-    builder: (_) => const ProfitLossScreen(),
+    createForm: ([json]) => ProfitLossForm.fromJson(json),
+    summarise: (form, l, f) =>
+        summariseProfitLoss(form as ProfitLossForm, l, f),
+    builder: (form) => ProfitLossScreen(form: form as ProfitLossForm),
     maxBodyWidth: 1040,
   ),
   ToolDefinition(
@@ -49,7 +72,10 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolPositionSizeKeywords,
     category: ToolCategory.trading,
     icon: Icons.straighten,
-    builder: (_) => const PositionSizeScreen(),
+    createForm: ([json]) => PositionSizeForm.fromJson(json),
+    summarise: (form, l, f) =>
+        summarisePositionSize(form as PositionSizeForm, l, f),
+    builder: (form) => PositionSizeScreen(form: form as PositionSizeForm),
     maxBodyWidth: 1040,
   ),
   ToolDefinition(
@@ -59,7 +85,9 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolSplitKeywords,
     category: ToolCategory.everyday,
     icon: Icons.pie_chart_outline,
-    builder: (_) => const SplitScreen(),
+    createForm: ([json]) => SplitForm.fromJson(json),
+    summarise: (form, l, f) => summariseSplit(form as SplitForm, l, f),
+    builder: (form) => SplitScreen(form: form as SplitForm),
     maxBodyWidth: 1040,
   ),
   ToolDefinition(
@@ -69,7 +97,10 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolRuleOfThreeKeywords,
     category: ToolCategory.everyday,
     icon: Icons.functions,
-    builder: (_) => const RuleOfThreeScreen(),
+    createForm: ([json]) => RuleOfThreeForm.fromJson(json),
+    summarise: (form, l, f) =>
+        summariseRuleOfThree(form as RuleOfThreeForm, l, f),
+    builder: (form) => RuleOfThreeScreen(form: form as RuleOfThreeForm),
     maxBodyWidth: 1040,
   ),
   ToolDefinition(
@@ -79,7 +110,9 @@ final List<ToolDefinition> toolRegistry = [
     keywords: (l) => l.toolLoanEmiKeywords,
     category: ToolCategory.loans,
     icon: Icons.account_balance_outlined,
-    builder: (_) => const LoanScreen(),
+    createForm: ([json]) => LoanForm.fromJson(json),
+    summarise: (form, l, f) => summariseLoan(form as LoanForm, l, f),
+    builder: (form) => LoanScreen(form: form as LoanForm),
     maxBodyWidth: 1040,
   ),
 ];

@@ -1150,4 +1150,262 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get psEmptyStop => 'Enter the stop-loss price';
+
+  @override
+  String shareLine(String label, String value) {
+    return '$label: $value';
+  }
+
+  @override
+  String shareFooter(String app) {
+    return '— $app';
+  }
+
+  @override
+  String summaryArrow(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String summaryPair(String first, String second) {
+    return '$first · $second';
+  }
+
+  @override
+  String summaryAverage(String price) {
+    return '$price average';
+  }
+
+  @override
+  String summaryTimes(String quantity, String price) {
+    return '$quantity × $price';
+  }
+
+  @override
+  String summaryTarget(String target, String price) {
+    return 'Target $target · buying at $price';
+  }
+
+  @override
+  String summaryWithPercent(String amount, String percent) {
+    return '$amount ($percent)';
+  }
+
+  @override
+  String summaryTrade(String quantity, String entry, String exit) {
+    return '$quantity × $entry → $exit';
+  }
+
+  @override
+  String get summaryDirection => 'Direction';
+
+  @override
+  String get summaryReturn => 'Return';
+
+  @override
+  String get summaryTargetPrice => 'Target price';
+
+  @override
+  String summaryPosition(
+    String account,
+    String risk,
+    String entry,
+    String stop,
+  ) {
+    return '$account account · $risk risk · $entry, stop $stop';
+  }
+
+  @override
+  String summarySplit(String total, int count) {
+    return '$total in $count shares';
+  }
+
+  @override
+  String summaryShare(String name, String percent) {
+    return '$name ($percent)';
+  }
+
+  @override
+  String summaryEquals(String term, String value) {
+    return '$term = $value';
+  }
+
+  @override
+  String summaryPerMonth(String amount) {
+    return '$amount / month';
+  }
+
+  @override
+  String summaryLoan(String amount, String rate, String tenure) {
+    return '$amount · $rate · $tenure';
+  }
+
+  @override
+  String summaryRate(String rate) {
+    return '$rate% per year';
+  }
+
+  @override
+  String summaryYears(num count, String formatted) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$formatted years',
+      one: '$formatted year',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String loanHeroSubMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get actionShare => 'Share';
+
+  @override
+  String get actionSave => 'Save';
+
+  @override
+  String get actionUndo => 'Undo';
+
+  @override
+  String get actionCancel => 'Cancel';
+
+  @override
+  String get actionDelete => 'Delete';
+
+  @override
+  String get actionRename => 'Rename';
+
+  @override
+  String get actionMoreActions => 'More actions';
+
+  @override
+  String get actionCopySummary => 'Copy summary';
+
+  @override
+  String get actionSaveCalculation => 'Save calculation';
+
+  @override
+  String get actionRemoveSaved => 'Remove from saved';
+
+  @override
+  String get saveNameLabel => 'Name (optional)';
+
+  @override
+  String saveHint(String title, String headline) {
+    return '$title · $headline';
+  }
+
+  @override
+  String saveLimit(int count) {
+    return 'You have $count saved calculations. Remove one to save another.';
+  }
+
+  @override
+  String get snackSaved => 'Saved';
+
+  @override
+  String get snackDeleted => 'Deleted';
+
+  @override
+  String get snackReplaced => 'Inputs replaced';
+
+  @override
+  String get historyTitle => 'History';
+
+  @override
+  String get historyRecent => 'Recent';
+
+  @override
+  String get historySaved => 'Saved';
+
+  @override
+  String get historySearchHint => 'Search history';
+
+  @override
+  String historyNoMatches(String query) {
+    return 'Nothing matches \"$query\"';
+  }
+
+  @override
+  String get historyToday => 'Today';
+
+  @override
+  String get historyYesterday => 'Yesterday';
+
+  @override
+  String get historySeeAll => 'See all';
+
+  @override
+  String get historyEmptyRecent => 'No recent calculations yet';
+
+  @override
+  String get historyEmptyRecentHint =>
+      'Results appear here when you leave a tool';
+
+  @override
+  String get historyEmptySaved => 'Nothing saved yet';
+
+  @override
+  String get historyEmptySavedHint => 'Tap the bookmark on a result to keep it';
+
+  @override
+  String get historyClearRecent => 'Clear recent';
+
+  @override
+  String get historyClearTitle => 'Clear recent calculations?';
+
+  @override
+  String get historyClearBody => 'Saved items are kept.';
+
+  @override
+  String get dataTitle => 'Your data';
+
+  @override
+  String get dataRemember => 'Remember inputs';
+
+  @override
+  String get dataRememberHint => 'Each tool opens with what you last typed';
+
+  @override
+  String get dataRememberOffTitle => 'Stop remembering inputs?';
+
+  @override
+  String get dataRememberOffBody =>
+      'The inputs stored for every tool will be deleted.';
+
+  @override
+  String get dataRememberOffAction => 'Turn off';
+
+  @override
+  String get dataKeepHistory => 'Keep history';
+
+  @override
+  String get dataKeepHistoryHint =>
+      'Off stops recording. Use “Clear recent” to delete what is there';
+
+  @override
+  String get dataClearRecent => 'Clear recent calculations';
+
+  @override
+  String get dataDeleteAll => 'Delete all app data';
+
+  @override
+  String get dataDeleteAllTitle => 'Delete all app data?';
+
+  @override
+  String get dataDeleteAllBody =>
+      'This removes your settings, pinned tools, saved and recent calculations, and remembered inputs.';
+
+  @override
+  String get dataOnDevice => 'Stored only on this device.';
 }

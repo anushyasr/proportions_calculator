@@ -2,6 +2,12 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/data/app_data.dart';
+import '../../core/settings/settings_scope.dart';
+import '../../core/tools/tool_form.dart';
+import '../../core/widgets/result_actions.dart';
+import '../history/save_sheet.dart';
+
 import '../../core/layout/window_size.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/tools/tool_definition.dart';
@@ -32,6 +38,34 @@ class ToolPage extends StatefulWidget {
 
 class _ToolPageState extends State<ToolPage> {
   final Map<String, GlobalKey> _bodyKeys = {};
+  AppData? _data;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _data = AppDataScope.of(context);
+    _data!.sessions.activeToolId = widget.toolId;
+  }
+
+  @override
+  void didUpdateWidget(ToolPage old) {
+    super.didUpdateWidget(old);
+    if (old.toolId == widget.toolId) return;
+    // Another tool was picked in the list pane: the old one is left.
+    _data!.sessions
+      ..record(old.toolId, defer: true)
+      ..activeToolId = widget.toolId;
+  }
+
+  @override
+  void dispose() {
+    final sessions = _data?.sessions;
+    if (sessions != null) {
+      sessions.record(widget.toolId, defer: true);
+      if (sessions.activeToolId == widget.toolId) sessions.activeToolId = null;
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -40,10 +74,18 @@ class _ToolPageState extends State<ToolPage> {
     final expanded = WindowSize.of(context) == WindowSize.expanded;
     final key = _bodyKeys.putIfAbsent(tool.id, () => GlobalKey());
 
-    final page = _ToolScaffold(
-      tool: tool,
-      showBack: !expanded,
-      body: _ToolBody(tool: tool, bodyKey: key),
+    final data = _data!;
+    final page = ListenableBuilder(
+      listenable: data.sessions,
+      builder: (context, _) {
+        final form = data.sessions.formFor(tool.id);
+        return _ToolScaffold(
+          tool: tool,
+          form: form,
+          showBack: !expanded,
+          body: _ToolBody(tool: tool, form: form, bodyKey: key),
+        );
+      },
     );
     return PopScope(
       // In list-detail the list is always visible, so "back" leaves the app.
@@ -59,11 +101,13 @@ class _ToolPageState extends State<ToolPage> {
 class _ToolScaffold extends StatefulWidget {
   const _ToolScaffold({
     required this.tool,
+    required this.form,
     required this.showBack,
     required this.body,
   });
 
   final ToolDefinition tool;
+  final ToolForm form;
   final bool showBack;
   final Widget body;
 
@@ -93,10 +137,17 @@ class _ToolScaffoldState extends State<_ToolScaffold> {
         leadingWidth: showBack ? AppBarBackButton.leadingWidth : 0,
         leading: showBack ? const AppBarBackButton() : null,
         titleSpacing: showBack ? Gap.s : Gap.l,
-        title: Text(tool.title(l10n)),
+        // Shrinks, not truncates: three buttons leave little room on a phone.
+        title: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: AlignmentDirectional.centerStart,
+          child: Text(tool.title(l10n)),
+        ),
         actionsPadding: const EdgeInsetsDirectional.only(end: Gap.l),
         actions: [
           FavouriteStar(toolId: tool.id),
+          const SizedBox(width: Gap.xs),
+          _Overflow(tool: tool, form: widget.form),
           // In list-detail the list pane has the settings button.
           if (showBack) ...[
             const SizedBox(width: Gap.xs),
@@ -122,14 +173,56 @@ class _ToolScaffoldState extends State<_ToolScaffold> {
   }
 }
 
-class _ToolBody extends StatelessWidget {
-  const _ToolBody({required this.tool, required this.bodyKey});
+/// Copy summary, in the app bar.
+class _Overflow extends StatelessWidget {
+  const _Overflow({required this.tool, required this.form});
 
   final ToolDefinition tool;
+  final ToolForm form;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final format = context.numberFormat;
+    final data = AppDataScope.of(context);
+    return SquareMenuButton<String>(
+      tooltip: l10n.actionMoreActions,
+      onSelected: (text) async {
+        final messenger = ScaffoldMessenger.of(context);
+        data.sessions.record(tool.id);
+        await Clipboard.setData(ClipboardData(text: text));
+        messenger
+          ..hideCurrentSnackBar()
+          ..showSnackBar(SnackBar(content: Text(l10n.actionCopied)));
+      },
+      itemBuilder: (context) {
+        final summary = tool.summarise(form, l10n, format);
+        return [
+          PopupMenuItem(
+            value: summary?.shareText,
+            enabled: summary != null,
+            child: Text(l10n.actionCopySummary),
+          ),
+        ];
+      },
+    );
+  }
+}
+
+class _ToolBody extends StatelessWidget {
+  const _ToolBody({
+    required this.tool,
+    required this.form,
+    required this.bodyKey,
+  });
+
+  final ToolDefinition tool;
+  final ToolForm form;
   final GlobalKey bodyKey;
 
   @override
   Widget build(BuildContext context) {
+    final data = AppDataScope.of(context);
     return SafeArea(
       top: false,
       child: Align(
@@ -138,10 +231,36 @@ class _ToolBody extends StatelessWidget {
           constraints: BoxConstraints(maxWidth: tool.maxBodyWidth),
           child: KeyedSubtree(
             key: bodyKey,
-            child: Builder(builder: tool.builder),
+            child: ListenableBuilder(
+              listenable: Listenable.merge([form, data.history]),
+              builder: (context, child) => ResultActions(
+                isSaved:
+                    data.history.savedMatch(tool.id, form.toJson()) != null,
+                onCopied: () => data.sessions.record(tool.id),
+                onSave: () => toggleSaved(context, tool, form),
+                onShare: () => _share(context, data),
+                child: child!,
+              ),
+              // A replaced form starts the screen afresh.
+              child: KeyedSubtree(
+                key: ObjectKey(form),
+                child: tool.builder(form),
+              ),
+            ),
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _share(BuildContext context, AppData data) async {
+    final summary = tool.summarise(
+      form,
+      AppLocalizations.of(context),
+      context.numberFormat,
+    );
+    if (summary == null) return;
+    data.sessions.record(tool.id);
+    await data.share(summary.shareText);
   }
 }

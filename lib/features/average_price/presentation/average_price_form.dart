@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import '../../../core/tools/tool_form.dart';
 
 /// Which question the Average price tool answers.
 enum AveragePriceMode { buys, target }
@@ -15,7 +15,7 @@ class BuyEntry {
 ///
 /// Both modes keep their own values. [revision] goes up whenever values are
 /// set from code (reset, add / remove row), so fields re-read them.
-class AveragePriceForm extends ChangeNotifier {
+class AveragePriceForm extends ToolForm {
   AveragePriceForm({
     this.mode = AveragePriceMode.buys,
     List<BuyEntry>? buys,
@@ -90,6 +90,7 @@ class AveragePriceForm extends ChangeNotifier {
   bool get canRemove => _buys.length > minBuys;
 
   /// True when nothing differs from a fresh form.
+  @override
   bool get isDefault =>
       mode == AveragePriceMode.buys &&
       _buys.length == defaultBuys &&
@@ -162,6 +163,7 @@ class AveragePriceForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   void reset() {
     mode = AveragePriceMode.buys;
     _buys
@@ -177,6 +179,7 @@ class AveragePriceForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   Map<String, Object?> toJson() => {
     'mode': mode.name,
     'buys': [

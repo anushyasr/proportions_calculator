@@ -57,7 +57,12 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
         final error = outcome is domain.ProfitLossFailure
             ? outcome.error
             : null;
+        final f = context.numberFormat;
         return CalculatorLayout(
+          jumpToResult: true,
+          jumpValue: outcome is domain.ProfitLoss
+              ? f.signedAmount(outcome.netPnl, withCurrency: true)
+              : null,
           mode: ChoiceSegment<domain.TradeDirection>(
             selected: _form.direction,
             onChanged: _form.setDirection,

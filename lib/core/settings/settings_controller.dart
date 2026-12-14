@@ -10,6 +10,12 @@ import '../format/number_style.dart';
 /// `runApp` so the first frame already uses the right theme.
 class SettingsController extends ChangeNotifier {
   SettingsController._(this._prefs) {
+    _load();
+  }
+
+  void _load() {
+    rememberInputs = _readFlag(_kRemember);
+    keepHistory = _readFlag(_kHistory);
     themeMode = _readTheme(_read(_kTheme));
     currency = _readCurrency(_read(_kCurrency));
     numberStyle = NumberStyle.parse(_read(_kStyle));
@@ -20,6 +26,8 @@ class SettingsController extends ChangeNotifier {
   static Future<SettingsController> load([SharedPreferences? prefs]) async =>
       SettingsController._(prefs ?? await SharedPreferences.getInstance());
 
+  static const _kRemember = 'settings.rememberInputs';
+  static const _kHistory = 'settings.keepHistory';
   static const _kTheme = 'settings.theme';
   static const _kCurrency = 'settings.currency';
   static const _kStyle = 'settings.numberStyle';
@@ -27,6 +35,8 @@ class SettingsController extends ChangeNotifier {
 
   final SharedPreferences _prefs;
 
+  late bool rememberInputs;
+  late bool keepHistory;
   late ThemeMode themeMode;
   late CurrencyChoice currency;
   late NumberStyle numberStyle;
@@ -41,6 +51,43 @@ class SettingsController extends ChangeNotifier {
     } catch (_) {
       return null;
     }
+  }
+
+  /// A stored switch; on unless it was turned off.
+  bool _readFlag(String key) {
+    try {
+      return _prefs.getBool(key) ?? true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  Future<void> setRememberInputs(bool v) async {
+    rememberInputs = v;
+    notifyListeners();
+    await _prefs.setBool(_kRemember, v);
+  }
+
+  Future<void> setKeepHistory(bool v) async {
+    keepHistory = v;
+    notifyListeners();
+    await _prefs.setBool(_kHistory, v);
+  }
+
+  /// Forgets every setting, as on first launch.
+  Future<void> resetAll() async {
+    for (final key in const [
+      _kRemember,
+      _kHistory,
+      _kTheme,
+      _kCurrency,
+      _kStyle,
+      _kDecimals,
+    ]) {
+      await _prefs.remove(key);
+    }
+    _load();
+    notifyListeners();
   }
 
   static ThemeMode _readTheme(String? v) => ThemeMode.values.firstWhere(

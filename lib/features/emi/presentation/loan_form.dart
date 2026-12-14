@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart';
+import '../../../core/tools/tool_form.dart';
 
 import '../domain/emi.dart';
 
@@ -15,7 +15,7 @@ const int maxTenureYears = maxEmiMonths ~/ 12;
 ///
 /// [revision] goes up whenever a value is set from code (reset, unit switch),
 /// so the fields know to show it.
-class LoanForm extends ChangeNotifier {
+class LoanForm extends ToolForm {
   LoanForm({
     this.principal,
     this.rate,
@@ -76,6 +76,7 @@ class LoanForm extends ChangeNotifier {
   }
 
   /// True when nothing differs from a fresh form.
+  @override
   bool get isDefault =>
       principal == null &&
       rate == null &&
@@ -135,6 +136,7 @@ class LoanForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  @override
   void reset() {
     principal = null;
     rate = null;
@@ -146,6 +148,11 @@ class LoanForm extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// The schedule view is how the result is looked at, not an input.
+  @override
+  Map<String, Object?> get identity => toJson()..remove('scheduleView');
+
+  @override
   Map<String, Object?> toJson() => {
     'principal': principal,
     'rate': rate,
