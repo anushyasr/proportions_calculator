@@ -70,6 +70,6 @@ Product decisions (name, audience, versioning, scope) are in [decisions.md](deci
 | 07 | New tools, set 1 (trading): Average price, Profit & loss, Position size; fixes from review 06 | Done ([review](reviews/07-trading-tools.review.md)) |
 | 08 | Persistence & history: remember inputs, recent and saved calculations, share/copy summary | Done ([review](reviews/08-persistence-history.review.md)) |
 | 09 | New tools, set 2 (investing & everyday): CAGR, Compound interest, Recurring investment (SIP, with step-up), Percentage | Done ([review](reviews/09-investing-tools.review.md)) |
-| 10 | Brand assets in the Berry palette: name/launcher label, icon (adaptive + monochrome), splash, feature graphic | Planned · **device review after this** |
+| 10 | [Brand assets: "Rising chart" launcher icon (adaptive + monochrome), "Stock & Finance" label, splash, store icon and feature graphic](10-brand-assets.md) | **Ready** · **device review after this** |
 | 11 | Store listing: screenshots (phone + tablet, light/dark), descriptions, README | Planned |
 | 12 | Quality & release: widget/golden tests, CI, release signing fallback, version 2.0.0+11, release checklist | Planned |
