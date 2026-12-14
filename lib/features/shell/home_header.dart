@@ -16,15 +16,19 @@ class HomeHeader extends StatelessWidget {
   /// History and settings.
   static const double _actionsWidth = minTouchTarget * 2 + Gap.xs;
 
+  /// The headline is already large; beyond this it would fill the screen.
+  static const double _maxHeadlineScale = 1.5;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final top = MediaQuery.paddingOf(context).top;
-    final scaler = MediaQuery.textScalerOf(context);
+    final scaler = MediaQuery.textScalerOf(context)
+        .clamp(maxScaleFactor: _maxHeadlineScale);
     final style = theme.textTheme.headlineMedium!;
 
-    // Room for the headline (up to 3 lines) beside the settings button.
+    // Room for every line of the headline beside the settings button.
     final textWidth =
         MediaQuery.sizeOf(context).width -
         Gap.l * 2 -
@@ -35,7 +39,6 @@ class HomeHeader extends StatelessWidget {
       text: TextSpan(text: l10n.homeHeadline, style: style),
       textDirection: Directionality.of(context),
       textScaler: scaler,
-      maxLines: 3,
     )..layout(maxWidth: math.max(textWidth, 100));
     // Always taller than the collapsed bar: on a wide screen the headline is
     // one line (about 52 dp), which used to equal the collapsed height and
@@ -85,7 +88,11 @@ class HomeHeader extends StatelessWidget {
                     alignment: AlignmentDirectional.centerStart,
                     child: Semantics(
                       header: true,
-                      child: Text(l10n.homeHeadline, style: style),
+                      child: Text(
+                        l10n.homeHeadline,
+                        style: style,
+                        textScaler: scaler,
+                      ),
                     ),
                   ),
                 ),
@@ -99,11 +106,13 @@ class HomeHeader extends StatelessWidget {
                   opacity: t,
                   child: Align(
                     alignment: AlignmentDirectional.centerStart,
-                    child: Text(
-                      appName,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.appBarTheme.titleTextStyle,
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        appName,
+                        maxLines: 1,
+                        style: theme.appBarTheme.titleTextStyle,
+                      ),
                     ),
                   ),
                 ),

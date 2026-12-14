@@ -86,6 +86,9 @@ class _FinancialCalculatorAppState extends State<FinancialCalculatorApp>
                     // Tapping outside a field hides the keyboard, everywhere.
                     child: GestureDetector(
                       behavior: HitTestBehavior.translucent,
+                      // Not a control: screen readers would announce the
+                      // whole screen as an unnamed button.
+                      excludeFromSemantics: true,
                       onTap: () =>
                           FocusManager.instance.primaryFocus?.unfocus(),
                       child: child,

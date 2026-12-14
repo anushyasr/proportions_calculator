@@ -126,12 +126,60 @@ class _ToolScaffoldState extends State<_ToolScaffold> {
     return false;
   }
 
+  /// Above this text scale a title that does not fit beside the buttons gets
+  /// its own line(s) under the toolbar, instead of shrinking.
+  static const double _moveTitleFrom = 1.3;
+
+  /// The height the title needs under a toolbar [width] wide, or `null` when
+  /// it stays in the toolbar.
+  double? _titleBelow(BuildContext context, double width, String title) {
+    final scaler = MediaQuery.textScalerOf(context);
+    if (scaler.scale(1) <= _moveTitleFrom) return null;
+    final theme = Theme.of(context);
+    TextPainter painter(TextScaler scaler, double maxWidth) => TextPainter(
+      text: TextSpan(
+        text: title,
+        style: theme.appBarTheme.titleTextStyle ?? theme.textTheme.titleLarge,
+      ),
+      textDirection: Directionality.of(context),
+      textScaler: scaler,
+      maxLines: 2,
+    )..layout(maxWidth: maxWidth);
+
+    // Back, the two or three buttons and their spacing.
+    final buttons = widget.showBack
+        ? AppBarBackButton.leadingWidth +
+              Gap.s +
+              3 * minTouchTarget +
+              2 * Gap.xs +
+              Gap.l
+        : Gap.l + 2 * minTouchTarget + Gap.xs + Gap.l;
+    // The app bar itself caps its title at 1.34.
+    final inline = painter(scaler.clamp(maxScaleFactor: 1.34), double.infinity);
+    final fits = inline.width <= width - buttons;
+    inline.dispose();
+    if (fits) return null;
+    final below = painter(
+      scaler.clamp(maxScaleFactor: _maxTitleScale),
+      width - Gap.l * 2,
+    );
+    final height = below.height + Gap.s;
+    below.dispose();
+    return height;
+  }
+
+  static const double _maxTitleScale = 1.6;
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) =>
+      LayoutBuilder(builder: (context, c) => _scaffold(context, c.maxWidth));
+
+  Widget _scaffold(BuildContext context, double width) {
     final tool = widget.tool;
     final showBack = widget.showBack;
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final titleHeight = _titleBelow(context, width, tool.title(l10n));
     return Scaffold(
       appBar: AppBar(
         automaticallyImplyLeading: false,
@@ -139,11 +187,36 @@ class _ToolScaffoldState extends State<_ToolScaffold> {
         leading: showBack ? const AppBarBackButton() : null,
         titleSpacing: showBack ? Gap.s : Gap.l,
         // Shrinks, not truncates: three buttons leave little room on a phone.
-        title: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: AlignmentDirectional.centerStart,
-          child: Text(tool.title(l10n)),
-        ),
+        title: titleHeight != null
+            ? null
+            : FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(tool.title(l10n)),
+              ),
+        bottom: titleHeight == null
+            ? null
+            : PreferredSize(
+                preferredSize: Size.fromHeight(titleHeight),
+                child: Container(
+                  height: titleHeight,
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: Gap.l),
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: _maxTitleScale,
+                    child: Semantics(
+                      header: true,
+                      child: Text(
+                        tool.title(l10n),
+                        maxLines: 2,
+                        style:
+                            theme.appBarTheme.titleTextStyle ??
+                            theme.textTheme.titleLarge,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
         actionsPadding: const EdgeInsetsDirectional.only(end: Gap.l),
         actions: [
           FavouriteStar(toolId: tool.id),

@@ -498,6 +498,7 @@ class _LegendRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Gap.xs),
       child: Semantics(
+        container: true,
         label: '$name: $percent, $amount',
         excludeSemantics: true,
         child: Row(

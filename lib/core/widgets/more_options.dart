@@ -42,7 +42,9 @@ class MoreOptions extends StatelessWidget {
           ),
         ),
         children: [
-          const SizedBox(height: Gap.xs),
+          // Room for the first field's floating label, which grows with the
+          // text and would be clipped by the tile.
+          SizedBox(height: MediaQuery.textScalerOf(context).scale(10) - 6),
           for (var i = 0; i < children.length; i++) ...[
             if (i > 0) const SizedBox(height: Gap.m),
             children[i],

@@ -186,10 +186,13 @@ class _ToolBrowserState extends State<ToolBrowser> {
       builder: (context, c) {
         final inset = MediaQuery.paddingOf(context);
         final isCards = widget.style == ToolListStyle.cards;
+        // One column fewer at large text, so names do not break mid-word.
+        final large = MediaQuery.textScalerOf(context).scale(1) > 1.3;
         final columns =
-            isCards && WindowSize.fromWidth(c.maxWidth) != WindowSize.compact
-            ? 3
-            : 2;
+            (isCards && WindowSize.fromWidth(c.maxWidth) != WindowSize.compact
+                ? 3
+                : 2) -
+            (large ? 1 : 0);
         final side = isCards ? (c.maxWidth - _maxContentWidth) / 2 : 0.0;
         final left = math.max(Gap.l + inset.left, side);
         final right = math.max(Gap.l + inset.right, side);

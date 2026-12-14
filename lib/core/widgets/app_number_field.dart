@@ -252,7 +252,8 @@ class _AppNumberFieldState extends State<AppNumberField> {
         fillColor: widget.highlighted ? scheme.primaryContainer : null,
         helperText: widget.helperText,
         errorText: _error(l10n),
-        errorMaxLines: 2,
+        helperMaxLines: 4,
+        errorMaxLines: 4,
         prefixText:
             widget.prefix ?? (widget.currency ? fmt.currencyPrefix : null),
         suffixText:
