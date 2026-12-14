@@ -1,5 +1,7 @@
 # Stock & Finance Calculator
 
+[![CI](https://github.com/anushyasr/proportions_calculator/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/anushyasr/proportions_calculator/actions/workflows/ci.yml)
+
 A Flutter app with 11 calculators for stocks, investing, loans and everyday maths, for Android phones and tablets (iOS builds, but is not tested).
 
 <p>
@@ -30,7 +32,9 @@ flutter pub get
 flutter run
 ```
 
-Release signing reads `android/key.properties` (not in git).
+Release signing reads `android/key.properties` (not in git). Without that file the release build is signed with the debug key, which Play rejects. See [docs/release-checklist.md](docs/release-checklist.md).
+
+The privacy policy is in [docs/privacy-policy.md](docs/privacy-policy.md).
 
 ## Test
 
