@@ -24,8 +24,26 @@ if (flutterVersionName == null) {
 
 def keystoreProperties = new Properties()
 def keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+// Without key.properties (CI, other machines) release builds use the debug key.
+// With it, all four properties must be there. Never log their values.
+def hasReleaseKey = keystorePropertiesFile.exists()
+if (hasReleaseKey) {
+    keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
+    def missing = ["keyAlias", "keyPassword", "storeFile", "storePassword"].findAll {
+        !keystoreProperties.getProperty(it)?.trim()
+    }
+    if (missing) {
+        throw new GradleException("android/key.properties is missing: ${missing.join(', ')}")
+    }
+    if (!file(keystoreProperties["storeFile"]).isFile()) {
+        throw new GradleException("android/key.properties: the file named by storeFile does not exist")
+    }
+} else {
+    gradle.taskGraph.whenReady { graph ->
+        if (graph.allTasks.any { it.project == project && it.name.endsWith("Release") }) {
+            logger.warn("WARNING: key.properties not found: release build is signed with the DEBUG key and cannot be uploaded to Play")
+        }
+    }
 }
 
 android {
@@ -51,17 +69,19 @@ android {
     }
 
     signingConfigs {
-        release {
-            keyAlias keystoreProperties["keyAlias"]
-            keyPassword keystoreProperties["keyPassword"]
-            storeFile keystoreProperties["storeFile"] ? file(keystoreProperties["storeFile"]) : null
-            storePassword keystoreProperties["storePassword"]
+        if (hasReleaseKey) {
+            release {
+                keyAlias keystoreProperties["keyAlias"]
+                keyPassword keystoreProperties["keyPassword"]
+                storeFile file(keystoreProperties["storeFile"])
+                storePassword keystoreProperties["storePassword"]
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            signingConfig hasReleaseKey ? signingConfigs.release : signingConfigs.debug
         }
     }
 }
