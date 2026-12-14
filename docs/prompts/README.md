@@ -67,8 +67,8 @@ Product decisions (name, audience, versioning, scope) are in [decisions.md](deci
 | 04 | Redesign: Price change & Split | Done ([review](reviews/04-price-change-split.review.md)) |
 | 05 | Redesign: Rule of three & Loan instalment | Done ([review](reviews/05-rule-of-three-loan.review.md)) |
 | 06 | Visual refresh: "Soft · Berry" theme, components, home tiles, tool pages | Done ([review](reviews/06-visual-refresh.review.md)) |
-| 07 | [New tools, set 1 (trading): Average price, Profit & loss with fees + break-even, Position size & risk/reward; fixes from review 06](07-trading-tools.md) | **Ready** |
-| 08 | Persistence & history: remember inputs, recent and saved calculations, copy/share result | Planned |
+| 07 | New tools, set 1 (trading): Average price, Profit & loss, Position size; fixes from review 06 | Done ([review](reviews/07-trading-tools.review.md)) |
+| 08 | [Persistence & history: remember inputs, recent and saved calculations, share/copy summary](08-persistence-history.md) | **Ready** |
 | 09 | New tools, set 2 (investing & everyday): CAGR, Compound growth & recurring investment (SIP, with step-up), Percentage calculator | Planned |
 | 10 | Brand assets in the Berry palette: name/launcher label, icon (adaptive + monochrome), splash, feature graphic | Planned · **device review after this** |
 | 11 | Store listing: screenshots (phone + tablet, light/dark), descriptions, README | Planned |
