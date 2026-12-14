@@ -10,6 +10,7 @@ import '../../core/format/currency_data.dart';
 import '../../core/format/number_style.dart';
 import '../../core/settings/settings_scope.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/choice_segment.dart';
 import '../../core/widgets/section_card.dart';
 import '../../core/widgets/square_icon_button.dart';
@@ -161,13 +162,21 @@ class SettingsScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: Gap.s),
             child: Column(
               children: [
-                const ListTile(title: Text(appName), subtitle: _VersionText()),
+                const ListTile(
+                  leading: BrandMark(size: 40),
+                  title: Text(appName),
+                  subtitle: _VersionText(),
+                ),
                 ListTile(
                   title: Text(l10n.aboutLicences),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => showLicensePage(
                     context: context,
                     applicationName: appName,
+                    applicationIcon: const Padding(
+                      padding: EdgeInsets.all(Gap.s),
+                      child: BrandMark(size: 48),
+                    ),
                   ),
                 ),
                 Padding(

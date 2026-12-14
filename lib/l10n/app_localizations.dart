@@ -2968,6 +2968,12 @@ abstract class AppLocalizations {
   /// **'Y can\'t be 0: nothing is a percentage of zero'**
   String get pctZeroWhole;
 
+  /// No description provided for @pctOverHundred.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t take off more than 100%'**
+  String get pctOverHundred;
+
   /// No description provided for @pctEmptyNegative.
   ///
   /// In en, this message translates to:

@@ -244,4 +244,15 @@ void main() {
       expect(t.takeException(), isNull);
     });
   }
+
+  testWidgets('taking off over 100% shows a message, not a result', (t) async {
+    await openWith(t, 'percentage', {
+      'mode': 'change',
+      'x': 150,
+      'y': 200,
+      'subtract': true,
+    });
+    expect(find.text("You can't take off more than 100%"), findsOneWidget);
+    expect(find.byType(ResultHero), findsNothing);
+  });
 }

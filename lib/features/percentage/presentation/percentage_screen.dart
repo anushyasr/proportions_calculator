@@ -75,6 +75,12 @@ class _PercentageScreenState extends State<PercentageScreen> {
     if (error == PercentageError.zeroWhole) {
       return InlineMessage(kind: MessageKind.warning, text: l10n.pctZeroWhole);
     }
+    if (error == PercentageError.overHundred) {
+      return InlineMessage(
+        kind: MessageKind.warning,
+        text: l10n.pctOverHundred,
+      );
+    }
     final mode = _form.mode;
     return SectionCard(
       child: EmptyState(
@@ -90,6 +96,7 @@ class _PercentageScreenState extends State<PercentageScreen> {
           },
           PercentageError.negative => l10n.pctEmptyNegative,
           PercentageError.zeroWhole => l10n.pctZeroWhole,
+          PercentageError.overHundred => l10n.pctOverHundred,
           PercentageError.tooLarge => l10n.errorTooLarge,
         },
       ),

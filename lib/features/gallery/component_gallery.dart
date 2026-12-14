@@ -6,6 +6,7 @@ import '../../core/settings/settings_scope.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_number_field.dart';
+import '../../core/widgets/brand_mark.dart';
 import '../../core/widgets/calculator_layout.dart';
 import '../../core/widgets/change_badge.dart';
 import '../../core/widgets/choice_segment.dart';
@@ -50,6 +51,17 @@ class _ComponentGalleryState extends State<ComponentGallery> {
       body: ListView(
         padding: const EdgeInsets.all(Gap.l),
         children: [
+          h('BrandMark'),
+          const Wrap(
+            spacing: Gap.l,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              BrandMark(size: 40),
+              BrandMark(size: 96),
+              BrandMark(size: 96, monochrome: true),
+            ],
+          ),
+
           h('SectionCard'),
           const SectionCard(title: 'With title', child: Text('Body text')),
           const SizedBox(height: Gap.s),

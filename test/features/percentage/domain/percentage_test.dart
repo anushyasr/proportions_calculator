@@ -41,6 +41,19 @@ void main() {
     expect(r.before, isNull);
   });
 
+  test('more than 100% cannot be taken off, but can be added', () {
+    expect(
+      (run(
+        PercentageMode.change,
+        150,
+        200,
+        subtract: true,
+      ) as PercentageFailure).error,
+      PercentageError.overHundred,
+    );
+    expect((run(PercentageMode.change, 150, 200) as Percentage).result, 500);
+  });
+
   test('negatives are not allowed when adding or subtracting', () {
     expect(
       (run(PercentageMode.change, -1, 200) as PercentageFailure).error,

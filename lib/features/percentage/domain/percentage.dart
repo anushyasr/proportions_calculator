@@ -11,7 +11,14 @@ enum PercentageMode {
   change,
 }
 
-enum PercentageError { xMissing, yMissing, zeroWhole, negative, tooLarge }
+enum PercentageError {
+  xMissing,
+  yMissing,
+  zeroWhole,
+  negative,
+  overHundred,
+  tooLarge,
+}
 
 sealed class PercentageOutcome {
   const PercentageOutcome();
@@ -54,6 +61,7 @@ PercentageOutcome calculatePercentage({
       r = Percentage(x / y * 100);
     case PercentageMode.change:
       if (x < 0 || y < 0) return fail(PercentageError.negative);
+      if (subtract && x > 100) return fail(PercentageError.overHundred);
       final difference = y * x / 100;
       final factor = 1 + (subtract ? -x : x) / 100;
       r = Percentage(

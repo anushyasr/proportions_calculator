@@ -635,5 +635,6 @@
   "pctEmptyWhole": "Enter a number (Y) to compare with",
   "pctEmptyAmount": "Enter an amount (Y)",
   "pctZeroWhole": "Y can't be 0: nothing is a percentage of zero",
+  "pctOverHundred": "You can't take off more than 100%",
   "pctEmptyNegative": "Amount and percent can't be below 0 here"
 }

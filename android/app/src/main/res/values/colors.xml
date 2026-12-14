@@ -2,4 +2,7 @@
 <resources>
     <!-- Matches the app's page colour (surface), light. -->
     <color name="launch_background">#F5F5F7</color>
+    <!-- Brand mark: the light primary and the Berry tile tint. -->
+    <color name="ic_launcher_background">#A0185E</color>
+    <color name="ic_launcher_foreground_soft">#FFE0EF</color>
 </resources>
