@@ -168,6 +168,11 @@ class SettingsScreen extends StatelessWidget {
                   subtitle: _VersionText(),
                 ),
                 ListTile(
+                  title: Text(l10n.privacyTitle),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.push('/settings/privacy'),
+                ),
+                ListTile(
                   title: Text(l10n.aboutLicences),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => showLicensePage(

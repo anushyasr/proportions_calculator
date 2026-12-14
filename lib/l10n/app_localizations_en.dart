@@ -1757,4 +1757,63 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pctEmptyNegative => 'Amount and percent can\'t be below 0 here';
+
+  @override
+  String get privacyTitle => 'Privacy policy';
+
+  @override
+  String get privacyEffective => 'Effective date: 14 December 2026';
+
+  @override
+  String get privacyIntro =>
+      'This policy covers the Stock & Finance Calculator app for Android. In short: your data stays on your device, and the developer does not receive any of it.';
+
+  @override
+  String get privacyCollectHeading => 'What the app collects';
+
+  @override
+  String get privacyCollectBody =>
+      'Nothing is collected by the developer. There is no account, no advertising and no analytics. The app has no network access: it does not ask for the internet permission.';
+
+  @override
+  String get privacyStoreHeading => 'What is stored on your device';
+
+  @override
+  String get privacyStoreBody =>
+      'Your inputs, calculation history, saved calculations, favourites and settings are stored on your device, so the app can show them again.';
+
+  @override
+  String get privacyBackupHeading => 'Android backup';
+
+  @override
+  String get privacyBackupBody =>
+      'If backup is turned on for your device, Android Auto Backup may copy this data to your Google account. Google handles that copy under its own terms, and the developer cannot read it.';
+
+  @override
+  String get privacyShareHeading => 'Sharing and copying';
+
+  @override
+  String get privacyShareBody =>
+      'A result leaves the app only when you tap Share or Copy. Share opens the Android share sheet and you choose where it goes. Copy puts the text on your clipboard.';
+
+  @override
+  String get privacyDeleteHeading => 'Deleting your data';
+
+  @override
+  String get privacyDeleteBody =>
+      'In the app, open Settings, then Your data, then Delete all app data. Uninstalling the app also removes it from your device. A copy in an Android backup is managed in your Google account.';
+
+  @override
+  String get privacyChangesHeading => 'Changes to this policy';
+
+  @override
+  String get privacyChangesBody =>
+      'If the app changes how it handles data, this policy will be updated with a new effective date.';
+
+  @override
+  String get privacyContactHeading => 'Contact';
+
+  @override
+  String get privacyContactBody =>
+      'Questions about this policy: [OWNER CONTACT EMAIL]';
 }

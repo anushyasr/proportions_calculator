@@ -2985,6 +2985,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Amount and percent can\'t be below 0 here'**
   String get pctEmptyNegative;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyEffective.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective date: 14 December 2026'**
+  String get privacyEffective;
+
+  /// No description provided for @privacyIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'This policy covers the Stock & Finance Calculator app for Android. In short: your data stays on your device, and the developer does not receive any of it.'**
+  String get privacyIntro;
+
+  /// No description provided for @privacyCollectHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What the app collects'**
+  String get privacyCollectHeading;
+
+  /// No description provided for @privacyCollectBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is collected by the developer. There is no account, no advertising and no analytics. The app has no network access: it does not ask for the internet permission.'**
+  String get privacyCollectBody;
+
+  /// No description provided for @privacyStoreHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'What is stored on your device'**
+  String get privacyStoreHeading;
+
+  /// No description provided for @privacyStoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your inputs, calculation history, saved calculations, favourites and settings are stored on your device, so the app can show them again.'**
+  String get privacyStoreBody;
+
+  /// No description provided for @privacyBackupHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Android backup'**
+  String get privacyBackupHeading;
+
+  /// No description provided for @privacyBackupBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If backup is turned on for your device, Android Auto Backup may copy this data to your Google account. Google handles that copy under its own terms, and the developer cannot read it.'**
+  String get privacyBackupBody;
+
+  /// No description provided for @privacyShareHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing and copying'**
+  String get privacyShareHeading;
+
+  /// No description provided for @privacyShareBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A result leaves the app only when you tap Share or Copy. Share opens the Android share sheet and you choose where it goes. Copy puts the text on your clipboard.'**
+  String get privacyShareBody;
+
+  /// No description provided for @privacyDeleteHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your data'**
+  String get privacyDeleteHeading;
+
+  /// No description provided for @privacyDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'In the app, open Settings, then Your data, then Delete all app data. Uninstalling the app also removes it from your device. A copy in an Android backup is managed in your Google account.'**
+  String get privacyDeleteBody;
+
+  /// No description provided for @privacyChangesHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes to this policy'**
+  String get privacyChangesHeading;
+
+  /// No description provided for @privacyChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If the app changes how it handles data, this policy will be updated with a new effective date.'**
+  String get privacyChangesBody;
+
+  /// No description provided for @privacyContactHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get privacyContactHeading;
+
+  /// No description provided for @privacyContactBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions about this policy: [OWNER CONTACT EMAIL]'**
+  String get privacyContactBody;
 }
 
 class _AppLocalizationsDelegate

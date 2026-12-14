@@ -5,11 +5,12 @@ import 'package:material_ui/material_ui.dart';
 import 'core/tools/tool_registry.dart';
 import 'features/gallery/component_gallery.dart';
 import 'features/history/history_screen.dart';
+import 'features/settings/privacy_screen.dart';
 import 'features/settings/settings_screen.dart';
 import 'features/shell/home_page.dart';
 import 'features/shell/tool_page.dart';
 
-/// `/` home, `/tool/:id`, `/history`, `/settings`, and (debug only) `/settings/gallery`.
+/// `/` home, `/tool/:id`, `/history`, `/settings`, `/settings/privacy`, and (debug only) `/settings/gallery`.
 ///
 /// Tool and settings are children of `/`, so the stack under them is always
 /// home and back returns to it. Anything unknown goes home.
@@ -40,6 +41,10 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
           path: 'settings',
           builder: (context, state) => const SettingsScreen(),
           routes: [
+            GoRoute(
+              path: 'privacy',
+              builder: (context, state) => const PrivacyScreen(),
+            ),
             if (kDebugMode)
               GoRoute(
                 path: 'gallery',
