@@ -71,5 +71,5 @@ Product decisions (name, audience, versioning, scope) are in [decisions.md](deci
 | 08 | Persistence & history: remember inputs, recent and saved calculations, share/copy summary | Done ([review](reviews/08-persistence-history.review.md)) |
 | 09 | New tools, set 2 (investing & everyday): CAGR, Compound interest, Recurring investment (SIP, with step-up), Percentage | Done ([review](reviews/09-investing-tools.review.md)) |
 | 10 | Brand assets: "Rising chart" launcher icon, label, splash, store icon and feature graphic; device review of 07–10 | Done ([review](reviews/10-brand-assets.review.md)) |
-| 11 | [Fixes from the device review; store listing: framed screenshots (phone + tablet, light/dark), listing texts, data-safety draft, README](11-store-listing.md) | **Ready** |
-| 12 | Quality & release: widget/golden tests, CI, release signing fallback, version 2.0.0+11, release checklist | Planned |
+| 11 | Fixes from the device review; store listing: framed screenshots (phone + tablet, light/dark), listing texts, data-safety draft, README | Done ([review](reviews/11-store-listing.review.md)) |
+| 12 | [Quality & release: version 2.0.0+11, release signing fallback, CI, large-text sweep of every tool, privacy policy, release checklist](12-quality-release.md) | **Ready** · **final device review on the release build after this** |
