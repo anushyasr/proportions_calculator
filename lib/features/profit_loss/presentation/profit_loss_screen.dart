@@ -89,7 +89,7 @@ class _ProfitLossScreenState extends State<ProfitLossScreen> {
       domain.ProfitLossError.exitMissing ||
       domain.ProfitLossError.exitNegative =>
         long ? l10n.plEmptySell : l10n.plEmptyBuyBack,
-      domain.ProfitLossError.notFinite => l10n.ruleTooLarge,
+      domain.ProfitLossError.notFinite => l10n.errorTooLarge,
       _ => l10n.plEmptyQuantity,
     };
   }

@@ -1,9 +1,8 @@
 import '../../../core/tools/tool_form.dart';
-
+import '../../../core/widgets/tenure_field.dart';
 import '../domain/emi.dart';
 
-/// The unit of the tenure input.
-enum TenureUnit { years, months }
+export '../../../core/widgets/tenure_field.dart' show TenureUnit;
 
 /// Which view of the repayment schedule is shown.
 enum ScheduleView { yearly, monthly }
@@ -69,11 +68,7 @@ class LoanForm extends ToolForm {
   bool get hasStart => startMonth != null && startYear != null;
 
   /// Tenure in whole months (years are rounded), or `null` when empty.
-  int? get tenureMonths {
-    final t = tenure;
-    if (t == null) return null;
-    return unit == TenureUnit.years ? (t * 12).round() : t.round();
-  }
+  int? get tenureMonths => tenureInMonths(tenure, unit);
 
   /// True when nothing differs from a fresh form.
   @override
@@ -105,12 +100,7 @@ class LoanForm extends ToolForm {
   /// Switches the unit and converts the value: 2.5 years ↔ 30 months.
   void setUnit(TenureUnit value) {
     if (value == unit) return;
-    final t = tenure;
-    if (t != null) {
-      tenure = value == TenureUnit.months
-          ? (t * 12).roundToDouble()
-          : (t / 12 * 10).round() / 10;
-    }
+    tenure = convertTenure(tenure, value);
     unit = value;
     _revision++;
     notifyListeners();

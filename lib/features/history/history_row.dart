@@ -33,6 +33,8 @@ void openEntry(BuildContext context, HistoryEntry entry) {
   final next = tool.createForm(entry.form);
   final replaced =
       !previous.isDefault && !jsonEquals(previous.identity, next.identity);
+  // The inputs being replaced stay findable after the Undo is gone.
+  if (replaced) sessions.record(tool.id);
   sessions.replaceForm(tool.id, next);
   context.go('/tool/${tool.id}');
   messenger.hideCurrentSnackBar();

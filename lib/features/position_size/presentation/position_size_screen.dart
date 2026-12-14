@@ -73,7 +73,7 @@ class _PositionSizeScreenState extends State<PositionSizeScreen> {
         domain.PositionSizeError.riskPercentOver100 => l10n.psEmptyRisk,
         domain.PositionSizeError.entryMissing ||
         domain.PositionSizeError.entryNotPositive => l10n.psEmptyEntry,
-        domain.PositionSizeError.notFinite => l10n.ruleTooLarge,
+        domain.PositionSizeError.notFinite => l10n.errorTooLarge,
         _ => l10n.psEmptyStop,
       };
 

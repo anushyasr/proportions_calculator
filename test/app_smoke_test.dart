@@ -5,22 +5,24 @@ import 'helpers/pump_app.dart';
 
 void main() {
   testWidgets('home lists the tools by category and no bottom bar', (t) async {
-    await pumpShell(t, size: const Size(360, 1400));
+    await pumpShell(t, size: const Size(360, 2400));
     expect(find.text('What do you want to work out?'), findsOneWidget);
     for (final title in [
       'Price change',
       'Split an amount',
       'Rule of three',
       'Loan instalment (EMI)',
+      'CAGR',
+      'Compound interest',
+      'Recurring investment (SIP)',
+      'Percentage',
     ]) {
       expect(find.text(title), findsOneWidget);
     }
-    // Investing has no tools yet, so its header is hidden.
     // Each used category is a filter chip and a section header.
-    expect(find.text('Trading'), findsNWidgets(2));
-    expect(find.text('Loans'), findsNWidgets(2));
-    expect(find.text('Everyday'), findsNWidgets(2));
-    expect(find.text('Investing'), findsNothing);
+    for (final category in ['Trading', 'Investing', 'Loans', 'Everyday']) {
+      expect(find.text(category), findsNWidgets(2));
+    }
   });
 
   testWidgets('settings button opens the settings screen', (t) async {

@@ -21,6 +21,18 @@ import '../../features/proportion/presentation/rule_of_three_form.dart';
 import '../../features/proportion/presentation/rule_of_three_summary.dart';
 import '../../features/emi/presentation/loan_form.dart';
 import '../../features/emi/presentation/loan_summary.dart';
+import '../../features/cagr/presentation/cagr_form.dart';
+import '../../features/cagr/presentation/cagr_screen.dart';
+import '../../features/cagr/presentation/cagr_summary.dart';
+import '../../features/compound_interest/presentation/compound_interest_form.dart';
+import '../../features/compound_interest/presentation/compound_interest_screen.dart';
+import '../../features/compound_interest/presentation/compound_interest_summary.dart';
+import '../../features/recurring_investment/presentation/recurring_investment_form.dart';
+import '../../features/recurring_investment/presentation/recurring_investment_screen.dart';
+import '../../features/recurring_investment/presentation/recurring_investment_summary.dart';
+import '../../features/percentage/presentation/percentage_form.dart';
+import '../../features/percentage/presentation/percentage_screen.dart';
+import '../../features/percentage/presentation/percentage_summary.dart';
 import 'tool_category.dart';
 import 'tool_definition.dart';
 
@@ -79,6 +91,46 @@ final List<ToolDefinition> toolRegistry = [
     maxBodyWidth: 1040,
   ),
   ToolDefinition(
+    id: 'cagr',
+    title: (l) => l.toolCagrTitle,
+    description: (l) => l.toolCagrDescription,
+    keywords: (l) => l.toolCagrKeywords,
+    category: ToolCategory.investing,
+    icon: Icons.show_chart,
+    createForm: ([json]) => CagrForm.fromJson(json),
+    summarise: (form, l, f) => summariseCagr(form as CagrForm, l, f),
+    builder: (form) => CagrScreen(form: form as CagrForm),
+    maxBodyWidth: 1040,
+  ),
+  ToolDefinition(
+    id: 'compound-interest',
+    title: (l) => l.toolCompoundTitle,
+    description: (l) => l.toolCompoundDescription,
+    keywords: (l) => l.toolCompoundKeywords,
+    category: ToolCategory.investing,
+    icon: Icons.savings_outlined,
+    createForm: ([json]) => CompoundInterestForm.fromJson(json),
+    summarise: (form, l, f) =>
+        summariseCompoundInterest(form as CompoundInterestForm, l, f),
+    builder: (form) =>
+        CompoundInterestScreen(form: form as CompoundInterestForm),
+    maxBodyWidth: 1040,
+  ),
+  ToolDefinition(
+    id: 'recurring-investment',
+    title: (l) => l.toolSipTitle,
+    description: (l) => l.toolSipDescription,
+    keywords: (l) => l.toolSipKeywords,
+    category: ToolCategory.investing,
+    icon: Icons.event_repeat_outlined,
+    createForm: ([json]) => RecurringInvestmentForm.fromJson(json),
+    summarise: (form, l, f) =>
+        summariseRecurringInvestment(form as RecurringInvestmentForm, l, f),
+    builder: (form) =>
+        RecurringInvestmentScreen(form: form as RecurringInvestmentForm),
+    maxBodyWidth: 1040,
+  ),
+  ToolDefinition(
     id: 'split',
     title: (l) => l.toolSplitTitle,
     description: (l) => l.toolSplitDescription,
@@ -113,6 +165,19 @@ final List<ToolDefinition> toolRegistry = [
     createForm: ([json]) => LoanForm.fromJson(json),
     summarise: (form, l, f) => summariseLoan(form as LoanForm, l, f),
     builder: (form) => LoanScreen(form: form as LoanForm),
+    maxBodyWidth: 1040,
+  ),
+  ToolDefinition(
+    id: 'percentage',
+    title: (l) => l.toolPercentageTitle,
+    description: (l) => l.toolPercentageDescription,
+    keywords: (l) => l.toolPercentageKeywords,
+    category: ToolCategory.everyday,
+    icon: Icons.percent,
+    createForm: ([json]) => PercentageForm.fromJson(json),
+    summarise: (form, l, f) =>
+        summarisePercentage(form as PercentageForm, l, f),
+    builder: (form) => PercentageScreen(form: form as PercentageForm),
     maxBodyWidth: 1040,
   ),
 ];

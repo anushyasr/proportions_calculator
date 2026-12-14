@@ -33,6 +33,27 @@ const cases = <String, (List<(String, String)>, String)>{
     [('Loan amount', '1000000'), ('Interest rate', '8.5'), ('Tenure', '20')],
     '\$8,678.23',
   ),
+  'cagr': (
+    [('Start value', '10000'), ('End value', '25000'), ('Period', '5')],
+    '+20.11%',
+  ),
+  'compound-interest': (
+    [
+      ('Amount invested', '10000'),
+      ('Annual interest rate', '8'),
+      ('Period', '10'),
+    ],
+    '\$22,196.40',
+  ),
+  'recurring-investment': (
+    [
+      ('Monthly amount', '5000'),
+      ('Expected annual return', '12'),
+      ('Period', '10'),
+    ],
+    '\$1,161,695.38',
+  ),
+  'percentage': ([('Percent (X)', '15'), ('Number (Y)', '200')], '30'),
 };
 
 Future<void> go(WidgetTester t, String location) async {

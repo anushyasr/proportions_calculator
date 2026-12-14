@@ -26,6 +26,15 @@ const valid = <String, Map<String, Object>>{
   'split': {'total': 1000},
   'rule-of-three': {'a': 2, 'b': 4, 'c': 5},
   'loan-emi': {'principal': 1000000, 'rate': 8.5, 'tenure': 20},
+  'cagr': {'start': 10000, 'end': 25000, 'period': 5},
+  'compound-interest': {'amount': 10000, 'rate': 8, 'period': 10},
+  'recurring-investment': {
+    'monthly': 5000,
+    'annualReturn': 12,
+    'period': 10,
+    'stepUp': 10,
+  },
+  'percentage': {'mode': 'change', 'x': 18, 'y': 200},
 };
 
 const headlines = {
@@ -36,6 +45,10 @@ const headlines = {
   'split': '\$1,000 in 3 shares',
   'rule-of-three': 'D = 10',
   'loan-emi': '\$8,678.23 / month',
+  'cagr': '+20.11% CAGR',
+  'compound-interest': '\$22,196.40',
+  'recurring-investment': '\$1,687,163.13',
+  'percentage': '236',
 };
 
 void main() {
@@ -76,6 +89,34 @@ Tax: \$100.00
 Net profit: +\$400.00
 Return: +8.00%
 Break-even sell price: \$50.00
+— Stock & Finance Calculator''');
+  });
+
+  test('every tool has a case', () {
+    expect(valid.keys.toSet(), toolRegistry.map((t) => t.id).toSet());
+  });
+
+  test('recurring investment share text with step-up', () {
+    expect(share('recurring-investment'), '''
+Recurring investment (SIP)
+Monthly amount: \$5,000.00
+Expected annual return: 12% per year
+Period: 10 years
+Annual step-up: 10%
+When you invest: Start of each month
+Future value: \$1,687,163.13
+Total invested: \$956,245.48
+Estimated gains: \$730,917.65
+Final monthly amount: \$11,789.74
+— Stock & Finance Calculator''');
+  });
+
+  test('percentage add / subtract share text', () {
+    expect(share('percentage'), '''
+Percentage
+Result: 200 plus 18% is 236
+Amount added: 36
+If 200 already includes +18%: before was 169.49
 — Stock & Finance Calculator''');
   });
 }

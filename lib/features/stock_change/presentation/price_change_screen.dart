@@ -87,7 +87,7 @@ class _PriceChangeScreenState extends State<PriceChangeScreen> {
       domain.StockChangeError.percentMissing ||
       domain.StockChangeError.percentBelowMinus100 =>
         l10n.priceChangeEmptyPercent,
-      _ => l10n.priceChangeEmptyHuge,
+      _ => l10n.errorTooLarge,
     };
   }
 

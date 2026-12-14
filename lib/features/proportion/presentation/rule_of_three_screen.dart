@@ -90,7 +90,7 @@ class _RuleOfThreeScreenState extends State<RuleOfThreeScreen> {
                 kind: MessageKind.warning,
                 text: zero
                     ? l10n.ruleDivideByZero(_termName(l10n, divisor))
-                    : l10n.ruleTooLarge,
+                    : l10n.errorTooLarge,
               ),
             );
           case domain.ProportionError.tooFewValues:

@@ -5,12 +5,12 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/widgets/app_number_field.dart';
 import '../../../core/widgets/calculator_layout.dart';
-import '../../../core/widgets/choice_segment.dart';
 import '../../../core/widgets/donut_chart.dart';
 import '../../../core/widgets/empty_state.dart';
 import '../../../core/widgets/result_hero.dart';
 import '../../../core/widgets/section_card.dart';
 import '../../../core/widgets/stat_tile.dart';
+import '../../../core/widgets/tenure_field.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/emi.dart' as domain;
 import 'loan_balance_chart.dart';
@@ -106,7 +106,7 @@ class _LoanScreenState extends State<LoanScreen> {
     if (r == null || r < 0 || r > 100) return l10n.loanEmptyRate;
     final months = _form.tenureMonths;
     if (months != null && months >= 1 && months <= domain.maxEmiMonths) {
-      return l10n.ruleTooLarge;
+      return l10n.errorTooLarge;
     }
     return l10n.loanEmptyTenure;
   }
@@ -120,28 +120,9 @@ class _Inputs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final f = context.numberFormat;
     final rev = form.revision;
     final principal = form.principal;
     final rate = form.rate;
-    final years = form.unit == TenureUnit.years;
-    final months = form.tenureMonths;
-
-    String? tenureError;
-    String? tenureHelper;
-    if (form.tenure != null && months != null) {
-      if (months < 1) {
-        tenureError = l10n.loanTenureErrorMin;
-      } else if (months > domain.maxEmiMonths) {
-        tenureError = years
-            ? l10n.loanTenureErrorMaxYears
-            : l10n.loanTenureErrorMaxMonths;
-      } else {
-        tenureHelper = years
-            ? l10n.loanTenureAsMonths(months)
-            : l10n.loanTenureAsYears(f.plain(months / 12, maxDecimals: 2));
-      }
-    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -167,24 +148,17 @@ class _Inputs extends StatelessWidget {
           onChanged: form.setRate,
         ),
         const SizedBox(height: Gap.m),
-        AppNumberField(
+        TenureField(
           key: ValueKey('tenure-$rev'),
           label: l10n.loanTenureLabel,
-          maxDecimals: years ? 1 : 0,
-          initialValue: form.tenure,
-          helperText: tenureHelper,
-          errorText: tenureError,
-          textInputAction: TextInputAction.done,
+          value: form.tenure,
+          unit: form.unit,
           onChanged: form.setTenure,
-        ),
-        const SizedBox(height: Gap.s),
-        ChoiceSegment<TenureUnit>(
-          selected: form.unit,
-          onChanged: form.setUnit,
-          options: [
-            ChoiceOption(TenureUnit.years, l10n.loanUnitYears),
-            ChoiceOption(TenureUnit.months, l10n.loanUnitMonths),
-          ],
+          onUnitChanged: form.setUnit,
+          maxMonths: domain.maxEmiMonths,
+          errorMin: l10n.loanTenureErrorMin,
+          errorMaxYears: l10n.loanTenureErrorMaxYears,
+          errorMaxMonths: l10n.loanTenureErrorMaxMonths,
         ),
         const SizedBox(height: Gap.s),
         _MoreOptions(form: form),

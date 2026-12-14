@@ -378,9 +378,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter a % change (−100 or more) to see the new price';
 
   @override
-  String get priceChangeEmptyHuge => 'These numbers are too large to calculate';
-
-  @override
   String get splitModePercent => 'By percentage';
 
   @override
@@ -540,9 +537,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String ruleDivideByZero(String term) {
     return 'Can\'t solve: this would divide by zero. $term is 0.';
   }
-
-  @override
-  String get ruleTooLarge => 'These numbers are too large to calculate';
 
   @override
   String ruleEmptyMore(int count) {
@@ -1407,5 +1401,354 @@ class AppLocalizationsEn extends AppLocalizations {
       'This removes your settings, pinned tools, saved and recent calculations, and remembered inputs.';
 
   @override
-  String get dataOnDevice => 'Stored only on this device.';
+  String get dataOnDevice =>
+      'Stored on this device. Android may include it in your device backup.';
+
+  @override
+  String get errorTooLarge => 'These numbers are too large to calculate';
+
+  @override
+  String get periodLabel => 'Period';
+
+  @override
+  String get periodErrorMin => 'Period must be at least 1 month';
+
+  @override
+  String get periodErrorMaxYears => 'Period can\'t be more than 100 years';
+
+  @override
+  String get periodErrorMaxMonths => 'Period can\'t be more than 1,200 months';
+
+  @override
+  String get errorRateRange => 'Must be between 0 and 100';
+
+  @override
+  String get growthTitle => 'Growth over time';
+
+  @override
+  String growthSemantics(String first, String last, int count) {
+    return 'Growth over time: $first after year 1, $last after year $count';
+  }
+
+  @override
+  String get growthInvested => 'Invested';
+
+  @override
+  String get growthGrowth => 'Growth';
+
+  @override
+  String investedDonutSemantics(String invested, String growth) {
+    return 'Invested $invested percent, growth $growth percent';
+  }
+
+  @override
+  String get toolCagrTitle => 'CAGR';
+
+  @override
+  String get toolCagrDescription =>
+      'Compound annual growth rate between a start and an end value';
+
+  @override
+  String get toolCagrKeywords =>
+      'growth rate annual return annualised annualized compound annual investment';
+
+  @override
+  String get cagrStartLabel => 'Start value';
+
+  @override
+  String get cagrEndLabel => 'End value';
+
+  @override
+  String cagrHeroSub(String period) {
+    return 'per year over $period';
+  }
+
+  @override
+  String cagrSemantics(String value, String period) {
+    return 'CAGR: $value per year over $period';
+  }
+
+  @override
+  String get cagrStatTotal => 'Total growth';
+
+  @override
+  String get cagrStatChange => 'Absolute change';
+
+  @override
+  String get cagrStatMultiple => 'Multiple';
+
+  @override
+  String get cagrEmptyStart => 'Enter a start value above 0 to begin';
+
+  @override
+  String get cagrEmptyEnd => 'Enter an end value';
+
+  @override
+  String get cagrEmptyPeriod => 'Enter a period of 1 month to 100 years';
+
+  @override
+  String cagrHeadline(String value) {
+    return '$value CAGR';
+  }
+
+  @override
+  String get toolCompoundTitle => 'Compound interest';
+
+  @override
+  String get toolCompoundDescription =>
+      'What a one-off amount grows to, with interest on interest';
+
+  @override
+  String get toolCompoundKeywords =>
+      'savings deposit fd fixed deposit future value interest compounding investment';
+
+  @override
+  String get compoundAmountLabel => 'Amount invested';
+
+  @override
+  String get compoundRateLabel => 'Annual interest rate';
+
+  @override
+  String get compoundFrequencyLabel => 'Compounding';
+
+  @override
+  String get compoundYearly => 'Yearly';
+
+  @override
+  String get compoundHalfYearly => 'Half-yearly';
+
+  @override
+  String get compoundQuarterly => 'Quarterly';
+
+  @override
+  String get compoundMonthly => 'Monthly';
+
+  @override
+  String get compoundDaily => 'Daily (365 a year)';
+
+  @override
+  String get compoundHeroLabel => 'Future value';
+
+  @override
+  String compoundHeroSub(String period, String rate, String frequency) {
+    return 'after $period at $rate% compounded $frequency';
+  }
+
+  @override
+  String get compoundEveryYearly => 'yearly';
+
+  @override
+  String get compoundEveryHalfYearly => 'half-yearly';
+
+  @override
+  String get compoundEveryQuarterly => 'quarterly';
+
+  @override
+  String get compoundEveryMonthly => 'monthly';
+
+  @override
+  String get compoundEveryDaily => 'daily';
+
+  @override
+  String get compoundStatInterest => 'Total interest';
+
+  @override
+  String get compoundStatEffective => 'Effective annual rate';
+
+  @override
+  String get compoundEmptyAmount => 'Enter an amount above 0 to begin';
+
+  @override
+  String get compoundEmptyRate =>
+      'Enter an interest rate (0 to 100) to continue';
+
+  @override
+  String get compoundEmptyPeriod => 'Enter a period of 1 month to 100 years';
+
+  @override
+  String get toolSipTitle => 'Recurring investment (SIP)';
+
+  @override
+  String get toolSipDescription =>
+      'What a monthly investment could grow to, with optional yearly step-up';
+
+  @override
+  String get toolSipKeywords =>
+      'sip monthly investment step-up stepup mutual fund savings plan recurring';
+
+  @override
+  String get sipMonthlyLabel => 'Monthly amount';
+
+  @override
+  String get sipRateLabel => 'Expected annual return';
+
+  @override
+  String get sipStepUpLabel => 'Annual step-up';
+
+  @override
+  String get sipStepUpHelper =>
+      'The monthly amount grows by this every 12 months';
+
+  @override
+  String get sipLumpLabel => 'One-off amount at the start';
+
+  @override
+  String get sipTimingStart => 'Start of each month';
+
+  @override
+  String get sipTimingEnd => 'End of each month';
+
+  @override
+  String get sipTimingLabel => 'When you invest';
+
+  @override
+  String get sipNote =>
+      'Returns are compounded monthly (annual rate ÷ 12) and are not guaranteed.';
+
+  @override
+  String get sipHeroLabel => 'Future value';
+
+  @override
+  String sipHeroSub(String period) {
+    return 'after $period';
+  }
+
+  @override
+  String get sipStatInvested => 'Total invested';
+
+  @override
+  String get sipStatGains => 'Estimated gains';
+
+  @override
+  String get sipStatFinal => 'Final monthly amount';
+
+  @override
+  String get sipEmptyMonthly => 'Enter a monthly amount above 0 to begin';
+
+  @override
+  String get sipEmptyRate => 'Enter an expected return (0 to 100) to continue';
+
+  @override
+  String get sipEmptyPeriod => 'Enter a period of 1 month to 100 years';
+
+  @override
+  String get sipEmptyOptions =>
+      'Check the step-up and one-off amount under More options';
+
+  @override
+  String sipPerMonth(String amount) {
+    return '$amount a month';
+  }
+
+  @override
+  String get toolPercentageTitle => 'Percentage';
+
+  @override
+  String get toolPercentageDescription =>
+      'X% of a number, what % one is of another, or add and take off a %';
+
+  @override
+  String get toolPercentageKeywords =>
+      'percent discount tax vat gst tip markup sale';
+
+  @override
+  String get pctModeOf => 'X% of Y';
+
+  @override
+  String get pctModeAs => 'X as % of Y';
+
+  @override
+  String get pctModeChangeName => 'Add or subtract X%';
+
+  @override
+  String get pctModeChange => 'Y ± X%';
+
+  @override
+  String get pctAdd => '+ Add';
+
+  @override
+  String get pctSubtract => '− Subtract';
+
+  @override
+  String get pctPercentLabel => 'Percent (X)';
+
+  @override
+  String get pctNumberLabel => 'Number (Y)';
+
+  @override
+  String get pctPartLabel => 'Number (X)';
+
+  @override
+  String get pctWholeLabel => 'Of number (Y)';
+
+  @override
+  String get pctBaseLabel => 'Amount (Y)';
+
+  @override
+  String get pctResultLabel => 'Result';
+
+  @override
+  String get pctPercentResultLabel => 'Percentage';
+
+  @override
+  String pctSentenceOf(String x, String y, String result) {
+    return '$x% of $y is $result';
+  }
+
+  @override
+  String pctSentenceAs(String x, String y, String result) {
+    return '$x is $result of $y';
+  }
+
+  @override
+  String pctSentenceAdd(String x, String y, String result) {
+    return '$y plus $x% is $result';
+  }
+
+  @override
+  String pctSentenceSubtract(String x, String y, String result) {
+    return '$y minus $x% is $result';
+  }
+
+  @override
+  String get pctStatAdded => 'Amount added';
+
+  @override
+  String get pctStatTaken => 'Amount taken off';
+
+  @override
+  String pctReverseAdd(String x, String y) {
+    return 'If $y already includes +$x%';
+  }
+
+  @override
+  String pctReverseSubtract(String x, String y) {
+    return 'If $y is after −$x%';
+  }
+
+  @override
+  String pctReverseValue(String value) {
+    return 'before was $value';
+  }
+
+  @override
+  String get pctEmptyPercent => 'Enter a percent (X)';
+
+  @override
+  String get pctEmptyNumber => 'Enter a number (Y)';
+
+  @override
+  String get pctEmptyPart => 'Enter a number (X)';
+
+  @override
+  String get pctEmptyWhole => 'Enter a number (Y) to compare with';
+
+  @override
+  String get pctEmptyAmount => 'Enter an amount (Y)';
+
+  @override
+  String get pctZeroWhole => 'Y can\'t be 0: nothing is a percentage of zero';
+
+  @override
+  String get pctEmptyNegative => 'Amount and percent can\'t be below 0 here';
 }

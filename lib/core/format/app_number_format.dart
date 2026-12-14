@@ -188,6 +188,12 @@ class AppNumberFormat {
     return '$_minus$text';
   }
 
+  /// [total] − [part] as they are shown, so the three figures on screen add up.
+  double shownDifference(num total, num part) {
+    double shown(num v) => double.parse(v.toStringAsFixed(amountDecimals));
+    return shown(total) - shown(part);
+  }
+
   /// Parses text in this style (see [NumberCodec.parse]).
   double? parse(String text) => codec.parse(text);
 

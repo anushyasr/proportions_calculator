@@ -111,7 +111,7 @@ class _AveragePriceScreenState extends State<AveragePriceScreen> {
     domain.AveragePriceError.targetOutsideDown ||
     domain.AveragePriceError.targetOutsideUp ||
     domain.AveragePriceError.samePrice => l10n.averageEmptyTarget,
-    domain.AveragePriceError.notFinite => l10n.ruleTooLarge,
+    domain.AveragePriceError.notFinite => l10n.errorTooLarge,
     _ => l10n.averageEmptyBuys,
   };
 

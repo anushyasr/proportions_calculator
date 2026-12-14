@@ -46,7 +46,7 @@ void main() {
     });
 
     testWidgets('tapping a tile opens the tool; back returns', (t) async {
-      await pumpShell(t, size: const Size(360, 1200));
+      await pumpShell(t, size: const Size(360, 2400));
       await t.tap(find.text('Split an amount'));
       await t.pumpAndSettle();
       expect(inAppBar('Split an amount'), findsOneWidget);
@@ -92,7 +92,7 @@ void main() {
     testWidgets('compact: home is one column of cards, no list pane', (
       t,
     ) async {
-      await pumpShell(t, size: phone);
+      await pumpShell(t, size: const Size(360, 2800));
       expect(find.byType(ListDetail), findsNothing);
       final a = t.getTopLeft(find.text('Price change'));
       final b = t.getTopLeft(find.text('Loan instalment (EMI)'));
@@ -101,7 +101,7 @@ void main() {
     });
 
     testWidgets('medium: home is a two-column grid', (t) async {
-      await pumpShell(t, size: tabletPortrait);
+      await pumpShell(t, size: Size(tabletPortrait.width, 2000));
       expect(find.byType(ListDetail), findsNothing);
       // Two "Everyday" cards sit side by side.
       final a = t.getTopLeft(find.text('Split an amount'));
@@ -223,7 +223,7 @@ void main() {
 
   group('home', () {
     testWidgets('search filters by title, description and keyword', (t) async {
-      await pumpShell(t, size: const Size(360, 1200));
+      await pumpShell(t, size: const Size(360, 2400));
       await t.enterText(find.byType(TextField), 'emi');
       await t.pump();
       expect(find.text('Loan instalment (EMI)'), findsOneWidget);
@@ -297,7 +297,7 @@ void main() {
     testWidgets('favourites: star in the tool, shown on home, persisted', (
       t,
     ) async {
-      await pumpShell(t, size: const Size(360, 1200));
+      await pumpShell(t, size: const Size(360, 2400));
       expect(find.text('Pinned'), findsNothing);
 
       await t.tap(find.text('Rule of three'));
@@ -323,7 +323,7 @@ void main() {
     });
 
     testWidgets('long press opens the favourites menu', (t) async {
-      await pumpShell(t, size: const Size(360, 2000));
+      await pumpShell(t, size: const Size(360, 2800));
       await t.longPress(find.text('Split an amount'));
       await t.pumpAndSettle();
       await t.tap(find.text('Add to favourites'));
@@ -340,16 +340,20 @@ void main() {
   });
 
   group('home: chips, grid and pinned', () {
-    const tall = Size(412, 2000);
+    const tall = Size(412, 2800);
     final tiles = [
       for (final id in [
         'price-change',
         'average-price',
         'profit-loss',
         'position-size',
+        'cagr',
+        'compound-interest',
+        'recurring-investment',
         'split',
         'rule-of-three',
         'loan-emi',
+        'percentage',
       ])
         find.byKey(ValueKey('tile-$id')),
     ];
@@ -358,19 +362,23 @@ void main() {
       t,
     ) async {
       await pumpShell(t, size: tall);
-      expect(find.byType(ToolTile), findsNWidgets(7));
+      expect(find.byType(ToolTile), findsNWidgets(11));
       // "All": a header per category as well as the chip.
       expect(find.text('Loans'), findsNWidgets(2));
 
+      await t.ensureVisible(find.widgetWithText(ChoiceChip, 'Loans'));
+      await t.pumpAndSettle();
       await t.tap(find.widgetWithText(ChoiceChip, 'Loans'));
       await t.pump();
       expect(find.byType(ToolTile), findsOneWidget);
       expect(find.text('Loan instalment (EMI)'), findsOneWidget);
       expect(find.text('Loans'), findsOneWidget); // the chip only
 
+      await t.ensureVisible(find.widgetWithText(ChoiceChip, 'All'));
+      await t.pumpAndSettle();
       await t.tap(find.widgetWithText(ChoiceChip, 'All'));
       await t.pump();
-      expect(find.byType(ToolTile), findsNWidgets(7));
+      expect(find.byType(ToolTile), findsNWidgets(11));
     });
 
     testWidgets('chips are All, then one per used category', (t) async {
@@ -379,11 +387,13 @@ void main() {
         for (final c in t.widgetList<ChoiceChip>(find.byType(ChoiceChip)))
           (c.label as Text).data,
       ];
-      expect(labels, ['All', 'Trading', 'Loans', 'Everyday']);
+      expect(labels, ['All', 'Trading', 'Investing', 'Loans', 'Everyday']);
     });
 
     testWidgets('searching ignores the chip, and the chips stay', (t) async {
       await pumpShell(t, size: tall);
+      await t.ensureVisible(find.widgetWithText(ChoiceChip, 'Loans'));
+      await t.pumpAndSettle();
       await t.tap(find.widgetWithText(ChoiceChip, 'Loans'));
       await t.pump();
       expect(find.byType(ToolTile), findsOneWidget);
@@ -392,7 +402,7 @@ void main() {
       await t.pump();
       expect(find.text('Split an amount'), findsOneWidget);
       expect(find.text('Loan instalment (EMI)'), findsNothing);
-      expect(find.byType(ChoiceChip), findsNWidgets(4));
+      expect(find.byType(ChoiceChip), findsNWidgets(5));
 
       // Clearing the search returns to the selected chip.
       await t.tap(find.byTooltip('Clear'));
@@ -430,9 +440,10 @@ void main() {
       for (final f in tiles) {
         expect(t.getSize(f).height, greaterThanOrEqualTo(150));
       }
-      final colors = Theme.of(t.element(tiles.last)).extension<AppColors>()!;
+      final loan = find.byKey(const ValueKey('tile-loan-emi'));
+      final colors = Theme.of(t.element(loan)).extension<AppColors>()!;
       final material = t.widget<Material>(
-        find.descendant(of: tiles.last, matching: find.byType(Material)).first,
+        find.descendant(of: loan, matching: find.byType(Material)).first,
       );
       expect(material.color, colors.loansTint.tile);
     });
@@ -488,6 +499,10 @@ void main() {
       'split',
       'rule-of-three',
       'loan-emi',
+      'cagr',
+      'compound-interest',
+      'recurring-investment',
+      'percentage',
     ]) {
       testWidgets('tool page $id at 2.0x on 360x800 has no overflow', (
         t,

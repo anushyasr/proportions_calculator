@@ -108,8 +108,9 @@ class ToolSessions extends ChangeNotifier {
   static final _checkStrings = lookupAppLocalizations(const Locale('en'));
   static final _checkFormat = AppNumberFormat.resolve(deviceLocale: 'en-US');
 
-  /// Records the tool's inputs as a recent, if they give a result. The inputs
-  /// are read now; with [defer] they are added after the current frame.
+  /// Records the tool's inputs as a recent, if they give a result and history
+  /// is on. The inputs are read now; with [defer] they are added in a
+  /// microtask, so listeners are not notified while the tree is changing.
   void record(String toolId, {bool defer = false}) {
     final form = _forms[toolId];
     if (form == null || !_settings.keepHistory) return;

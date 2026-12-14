@@ -736,12 +736,6 @@ abstract class AppLocalizations {
   /// **'Enter a % change (−100 or more) to see the new price'**
   String get priceChangeEmptyPercent;
 
-  /// No description provided for @priceChangeEmptyHuge.
-  ///
-  /// In en, this message translates to:
-  /// **'These numbers are too large to calculate'**
-  String get priceChangeEmptyHuge;
-
   /// No description provided for @splitModePercent.
   ///
   /// In en, this message translates to:
@@ -989,12 +983,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can\'t solve: this would divide by zero. {term} is 0.'**
   String ruleDivideByZero(String term);
-
-  /// No description provided for @ruleTooLarge.
-  ///
-  /// In en, this message translates to:
-  /// **'These numbers are too large to calculate'**
-  String get ruleTooLarge;
 
   /// No description provided for @ruleEmptyMore.
   ///
@@ -2371,8 +2359,620 @@ abstract class AppLocalizations {
   /// No description provided for @dataOnDevice.
   ///
   /// In en, this message translates to:
-  /// **'Stored only on this device.'**
+  /// **'Stored on this device. Android may include it in your device backup.'**
   String get dataOnDevice;
+
+  /// No description provided for @errorTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'These numbers are too large to calculate'**
+  String get errorTooLarge;
+
+  /// No description provided for @periodLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Period'**
+  String get periodLabel;
+
+  /// No description provided for @periodErrorMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Period must be at least 1 month'**
+  String get periodErrorMin;
+
+  /// No description provided for @periodErrorMaxYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Period can\'t be more than 100 years'**
+  String get periodErrorMaxYears;
+
+  /// No description provided for @periodErrorMaxMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Period can\'t be more than 1,200 months'**
+  String get periodErrorMaxMonths;
+
+  /// No description provided for @errorRateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be between 0 and 100'**
+  String get errorRateRange;
+
+  /// No description provided for @growthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth over time'**
+  String get growthTitle;
+
+  /// No description provided for @growthSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth over time: {first} after year 1, {last} after year {count}'**
+  String growthSemantics(String first, String last, int count);
+
+  /// No description provided for @growthInvested.
+  ///
+  /// In en, this message translates to:
+  /// **'Invested'**
+  String get growthInvested;
+
+  /// No description provided for @growthGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth'**
+  String get growthGrowth;
+
+  /// No description provided for @investedDonutSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Invested {invested} percent, growth {growth} percent'**
+  String investedDonutSemantics(String invested, String growth);
+
+  /// No description provided for @toolCagrTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CAGR'**
+  String get toolCagrTitle;
+
+  /// No description provided for @toolCagrDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Compound annual growth rate between a start and an end value'**
+  String get toolCagrDescription;
+
+  /// No description provided for @toolCagrKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'growth rate annual return annualised annualized compound annual investment'**
+  String get toolCagrKeywords;
+
+  /// No description provided for @cagrStartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Start value'**
+  String get cagrStartLabel;
+
+  /// No description provided for @cagrEndLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'End value'**
+  String get cagrEndLabel;
+
+  /// No description provided for @cagrHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'per year over {period}'**
+  String cagrHeroSub(String period);
+
+  /// No description provided for @cagrSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'CAGR: {value} per year over {period}'**
+  String cagrSemantics(String value, String period);
+
+  /// No description provided for @cagrStatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total growth'**
+  String get cagrStatTotal;
+
+  /// No description provided for @cagrStatChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Absolute change'**
+  String get cagrStatChange;
+
+  /// No description provided for @cagrStatMultiple.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiple'**
+  String get cagrStatMultiple;
+
+  /// No description provided for @cagrEmptyStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a start value above 0 to begin'**
+  String get cagrEmptyStart;
+
+  /// No description provided for @cagrEmptyEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an end value'**
+  String get cagrEmptyEnd;
+
+  /// No description provided for @cagrEmptyPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a period of 1 month to 100 years'**
+  String get cagrEmptyPeriod;
+
+  /// No description provided for @cagrHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} CAGR'**
+  String cagrHeadline(String value);
+
+  /// No description provided for @toolCompoundTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compound interest'**
+  String get toolCompoundTitle;
+
+  /// No description provided for @toolCompoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What a one-off amount grows to, with interest on interest'**
+  String get toolCompoundDescription;
+
+  /// No description provided for @toolCompoundKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'savings deposit fd fixed deposit future value interest compounding investment'**
+  String get toolCompoundKeywords;
+
+  /// No description provided for @compoundAmountLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount invested'**
+  String get compoundAmountLabel;
+
+  /// No description provided for @compoundRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual interest rate'**
+  String get compoundRateLabel;
+
+  /// No description provided for @compoundFrequencyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Compounding'**
+  String get compoundFrequencyLabel;
+
+  /// No description provided for @compoundYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get compoundYearly;
+
+  /// No description provided for @compoundHalfYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Half-yearly'**
+  String get compoundHalfYearly;
+
+  /// No description provided for @compoundQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Quarterly'**
+  String get compoundQuarterly;
+
+  /// No description provided for @compoundMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get compoundMonthly;
+
+  /// No description provided for @compoundDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily (365 a year)'**
+  String get compoundDaily;
+
+  /// No description provided for @compoundHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Future value'**
+  String get compoundHeroLabel;
+
+  /// No description provided for @compoundHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'after {period} at {rate}% compounded {frequency}'**
+  String compoundHeroSub(String period, String rate, String frequency);
+
+  /// No description provided for @compoundEveryYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'yearly'**
+  String get compoundEveryYearly;
+
+  /// No description provided for @compoundEveryHalfYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'half-yearly'**
+  String get compoundEveryHalfYearly;
+
+  /// No description provided for @compoundEveryQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'quarterly'**
+  String get compoundEveryQuarterly;
+
+  /// No description provided for @compoundEveryMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'monthly'**
+  String get compoundEveryMonthly;
+
+  /// No description provided for @compoundEveryDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'daily'**
+  String get compoundEveryDaily;
+
+  /// No description provided for @compoundStatInterest.
+  ///
+  /// In en, this message translates to:
+  /// **'Total interest'**
+  String get compoundStatInterest;
+
+  /// No description provided for @compoundStatEffective.
+  ///
+  /// In en, this message translates to:
+  /// **'Effective annual rate'**
+  String get compoundStatEffective;
+
+  /// No description provided for @compoundEmptyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount above 0 to begin'**
+  String get compoundEmptyAmount;
+
+  /// No description provided for @compoundEmptyRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an interest rate (0 to 100) to continue'**
+  String get compoundEmptyRate;
+
+  /// No description provided for @compoundEmptyPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a period of 1 month to 100 years'**
+  String get compoundEmptyPeriod;
+
+  /// No description provided for @toolSipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring investment (SIP)'**
+  String get toolSipTitle;
+
+  /// No description provided for @toolSipDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'What a monthly investment could grow to, with optional yearly step-up'**
+  String get toolSipDescription;
+
+  /// No description provided for @toolSipKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'sip monthly investment step-up stepup mutual fund savings plan recurring'**
+  String get toolSipKeywords;
+
+  /// No description provided for @sipMonthlyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly amount'**
+  String get sipMonthlyLabel;
+
+  /// No description provided for @sipRateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected annual return'**
+  String get sipRateLabel;
+
+  /// No description provided for @sipStepUpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual step-up'**
+  String get sipStepUpLabel;
+
+  /// No description provided for @sipStepUpHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'The monthly amount grows by this every 12 months'**
+  String get sipStepUpHelper;
+
+  /// No description provided for @sipLumpLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'One-off amount at the start'**
+  String get sipLumpLabel;
+
+  /// No description provided for @sipTimingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start of each month'**
+  String get sipTimingStart;
+
+  /// No description provided for @sipTimingEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End of each month'**
+  String get sipTimingEnd;
+
+  /// No description provided for @sipTimingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'When you invest'**
+  String get sipTimingLabel;
+
+  /// No description provided for @sipNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Returns are compounded monthly (annual rate ÷ 12) and are not guaranteed.'**
+  String get sipNote;
+
+  /// No description provided for @sipHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Future value'**
+  String get sipHeroLabel;
+
+  /// No description provided for @sipHeroSub.
+  ///
+  /// In en, this message translates to:
+  /// **'after {period}'**
+  String sipHeroSub(String period);
+
+  /// No description provided for @sipStatInvested.
+  ///
+  /// In en, this message translates to:
+  /// **'Total invested'**
+  String get sipStatInvested;
+
+  /// No description provided for @sipStatGains.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated gains'**
+  String get sipStatGains;
+
+  /// No description provided for @sipStatFinal.
+  ///
+  /// In en, this message translates to:
+  /// **'Final monthly amount'**
+  String get sipStatFinal;
+
+  /// No description provided for @sipEmptyMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a monthly amount above 0 to begin'**
+  String get sipEmptyMonthly;
+
+  /// No description provided for @sipEmptyRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an expected return (0 to 100) to continue'**
+  String get sipEmptyRate;
+
+  /// No description provided for @sipEmptyPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a period of 1 month to 100 years'**
+  String get sipEmptyPeriod;
+
+  /// No description provided for @sipEmptyOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the step-up and one-off amount under More options'**
+  String get sipEmptyOptions;
+
+  /// No description provided for @sipPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} a month'**
+  String sipPerMonth(String amount);
+
+  /// No description provided for @toolPercentageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage'**
+  String get toolPercentageTitle;
+
+  /// No description provided for @toolPercentageDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'X% of a number, what % one is of another, or add and take off a %'**
+  String get toolPercentageDescription;
+
+  /// No description provided for @toolPercentageKeywords.
+  ///
+  /// In en, this message translates to:
+  /// **'percent discount tax vat gst tip markup sale'**
+  String get toolPercentageKeywords;
+
+  /// No description provided for @pctModeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'X% of Y'**
+  String get pctModeOf;
+
+  /// No description provided for @pctModeAs.
+  ///
+  /// In en, this message translates to:
+  /// **'X as % of Y'**
+  String get pctModeAs;
+
+  /// No description provided for @pctModeChangeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Add or subtract X%'**
+  String get pctModeChangeName;
+
+  /// No description provided for @pctModeChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Y ± X%'**
+  String get pctModeChange;
+
+  /// No description provided for @pctAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'+ Add'**
+  String get pctAdd;
+
+  /// No description provided for @pctSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'− Subtract'**
+  String get pctSubtract;
+
+  /// No description provided for @pctPercentLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Percent (X)'**
+  String get pctPercentLabel;
+
+  /// No description provided for @pctNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number (Y)'**
+  String get pctNumberLabel;
+
+  /// No description provided for @pctPartLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Number (X)'**
+  String get pctPartLabel;
+
+  /// No description provided for @pctWholeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Of number (Y)'**
+  String get pctWholeLabel;
+
+  /// No description provided for @pctBaseLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount (Y)'**
+  String get pctBaseLabel;
+
+  /// No description provided for @pctResultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get pctResultLabel;
+
+  /// No description provided for @pctPercentResultLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Percentage'**
+  String get pctPercentResultLabel;
+
+  /// No description provided for @pctSentenceOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{x}% of {y} is {result}'**
+  String pctSentenceOf(String x, String y, String result);
+
+  /// No description provided for @pctSentenceAs.
+  ///
+  /// In en, this message translates to:
+  /// **'{x} is {result} of {y}'**
+  String pctSentenceAs(String x, String y, String result);
+
+  /// No description provided for @pctSentenceAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'{y} plus {x}% is {result}'**
+  String pctSentenceAdd(String x, String y, String result);
+
+  /// No description provided for @pctSentenceSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'{y} minus {x}% is {result}'**
+  String pctSentenceSubtract(String x, String y, String result);
+
+  /// No description provided for @pctStatAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount added'**
+  String get pctStatAdded;
+
+  /// No description provided for @pctStatTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount taken off'**
+  String get pctStatTaken;
+
+  /// No description provided for @pctReverseAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'If {y} already includes +{x}%'**
+  String pctReverseAdd(String x, String y);
+
+  /// No description provided for @pctReverseSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'If {y} is after −{x}%'**
+  String pctReverseSubtract(String x, String y);
+
+  /// No description provided for @pctReverseValue.
+  ///
+  /// In en, this message translates to:
+  /// **'before was {value}'**
+  String pctReverseValue(String value);
+
+  /// No description provided for @pctEmptyPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percent (X)'**
+  String get pctEmptyPercent;
+
+  /// No description provided for @pctEmptyNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number (Y)'**
+  String get pctEmptyNumber;
+
+  /// No description provided for @pctEmptyPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number (X)'**
+  String get pctEmptyPart;
+
+  /// No description provided for @pctEmptyWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a number (Y) to compare with'**
+  String get pctEmptyWhole;
+
+  /// No description provided for @pctEmptyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount (Y)'**
+  String get pctEmptyAmount;
+
+  /// No description provided for @pctZeroWhole.
+  ///
+  /// In en, this message translates to:
+  /// **'Y can\'t be 0: nothing is a percentage of zero'**
+  String get pctZeroWhole;
+
+  /// No description provided for @pctEmptyNegative.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount and percent can\'t be below 0 here'**
+  String get pctEmptyNegative;
 }
 
 class _AppLocalizationsDelegate
